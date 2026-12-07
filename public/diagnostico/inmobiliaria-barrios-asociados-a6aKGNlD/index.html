@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Diagnóstico Digital — Inmobiliaria Barrios &amp; Asociados | VASTTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b1120;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+      --brand: #0284c7;
+      --brand-dark: #0369a1;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--slate-50); color: var(--slate-900); line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--brand); text-decoration: none; }
+    .demo-banner {
+      background: #fef3c7; color: #92400e; border-bottom: 2px solid #f59e0b;
+      padding: 12px 20px; text-align: center; font-size: 0.86rem;
+    }
+    /* 1. Portada */
+    .hero {
+      background: radial-gradient(circle at top right, #0c4a6e 0%, var(--navy) 62%);
+      color: #f8fafc; padding: 56px 24px 64px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .brand-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-bottom: 40px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; color: #ffffff; }
+    .brand-logo span { color: #38bdf8; }
+    .brand-meta { font-size: 0.82rem; color: #cbd5e1; }
+    .hero-kicker {
+      display: inline-block; background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .hero-sub { font-size: 1.05rem; color: #cbd5e1; max-width: 740px; margin-bottom: 28px; }
+    .hero-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px 20px;
+    }
+    .hero-meta-item span { display: block; font-size: 0.72rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
+    .hero-meta-item strong { font-size: 0.94rem; color: #f8fafc; }
+
+    /* Sections */
+    main { padding: 40px 24px 72px; }
+    section {
+      background: #ffffff; border: 1px solid var(--slate-200); border-radius: 14px;
+      padding: 28px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .sec-kicker { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--brand); margin-bottom: 4px; }
+    h2 { font-size: 1.4rem; font-weight: 800; color: var(--slate-900); margin-bottom: 12px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.05rem; font-weight: 700; color: var(--slate-900); margin-bottom: 6px; }
+    .lead { color: var(--slate-700); font-size: 0.96rem; margin-bottom: 18px; }
+    .muted-note { color: var(--slate-500); font-size: 0.84rem; }
+
+    /* Executive Grid */
+    .exec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .exec-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px; }
+    .exec-card .label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); margin-bottom: 6px; }
+    .exec-card p { font-size: 0.9rem; color: var(--slate-900); }
+
+    /* KPI Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 14px 16px; }
+    .kpi-box span { display: block; font-size: 0.74rem; font-weight: 600; color: var(--slate-500); }
+    .kpi-box strong { font-size: 1.35rem; font-weight: 800; color: var(--slate-900); }
+
+    /* Checklist & Findings */
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .check-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.85rem;
+    }
+    .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .finding-col h3 { margin-bottom: 10px; font-size: 0.95rem; }
+    .finding-card { border-radius: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--slate-200); }
+    .finding-confirmed { background: #fef2f2; border-color: #fecaca; }
+    .finding-opp { background: #fffbeb; border-color: #fde68a; }
+    .finding-unavail { background: var(--slate-50); border-color: var(--slate-200); }
+    .finding-area { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); }
+    .finding-title { font-size: 0.88rem; font-weight: 700; color: var(--slate-900); margin: 2px 0 4px; }
+    .finding-ev { font-size: 0.8rem; color: var(--slate-700); }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .badge-ok { background: #d1fae5; color: #065f46; }
+    .badge-warn { background: #fee2e2; color: #991b1b; }
+    .badge-muted { background: #e2e8f0; color: #475569; }
+    .pill-target { background: var(--brand); color: #fff; font-size: 0.66rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; vertical-align: middle; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--slate-200); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 680px; }
+    th { background: var(--navy); color: #f8fafc; text-align: left; padding: 11px 12px; font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+    .row-target { background: #f0f9ff; }
+    .sub-cell { font-size: 0.74rem; color: var(--slate-500); }
+    .ext-link { color: var(--brand); text-decoration: underline; word-break: break-all; }
+    .link-btn { font-size: 0.76rem; font-weight: 700; color: var(--brand); white-space: nowrap; }
+
+    /* Lists & Callouts */
+    .insight-list { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; color: var(--slate-700); margin-top: 8px; }
+    .notice-box {
+      background: #f0f9ff; border-left: 4px solid var(--brand); padding: 12px 16px; border-radius: 6px;
+      font-size: 0.84rem; color: var(--slate-700); margin: 14px 0;
+    }
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+    .mini-kpi { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 12px; }
+    .mini-label { display: block; font-size: 0.72rem; color: var(--slate-500); text-transform: uppercase; font-weight: 700; }
+    .sub-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 14px; margin: 12px 0; font-size: 0.86rem; }
+    .opp-mini { border-left: 3px solid var(--brand); padding: 8px 12px; background: var(--slate-50); border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 0.86rem; }
+
+    /* Top 3 & Action Plan */
+    .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .top-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .top-card-primary { background: #f0f9ff; border: 2px solid var(--brand); }
+    .top-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--brand-dark); }
+    .top-just { font-size: 0.88rem; color: var(--slate-700); flex: 1; }
+    .top-ev { font-size: 0.78rem; color: var(--slate-500); border-top: 1px solid var(--slate-200); padding-top: 8px; }
+
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .stage-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 18px; }
+    .stage-pill { display: inline-block; background: var(--navy); color: #38bdf8; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .stage-card ul { padding-left: 18px; font-size: 0.86rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+    /* VASTTO Services */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
+    .srv-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 14px; }
+    .srv-card strong { display: block; font-size: 0.9rem; color: var(--slate-900); margin-bottom: 4px; }
+    .srv-card span { font-size: 0.82rem; color: var(--slate-500); }
+
+    /* CTA Final */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #0c4a6e 100%);
+      color: #f8fafc; border: none; text-align: center; padding: 40px 24px;
+    }
+    .cta-section h2 { color: #ffffff; margin-bottom: 10px; }
+    .cta-section p { color: #cbd5e1; max-width: 640px; margin: 0 auto 24px; font-size: 0.96rem; }
+    .cta-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
+    .btn-wa { background: #10b981; color: #ffffff; }
+    .btn-mail { background: #0284c7; color: #ffffff; }
+    .btn-web { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+
+    footer { text-align: center; padding: 24px 16px; color: var(--slate-500); font-size: 0.78rem; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 34px 16px 40px; }
+      main { padding: 22px 14px 48px; }
+      section { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  
+
+  <!-- 1. PORTADA PERSONALIZADA -->
+  <header class="hero">
+    <div class="container">
+      <div class="brand-bar">
+        <div class="brand-logo">VAST<span>TO</span></div>
+        <div class="brand-meta">Consultoría Digital, Desarrollo Web &amp; Automatizaciones · San Rafael, Mendoza</div>
+      </div>
+      <div class="hero-kicker">Diagnóstico Digital Personalizado</div>
+      <h1>Análisis de presencia digital y oportunidades de crecimiento</h1>
+      <p class="hero-sub">
+        Informe técnico-comercial preparado específicamente para <strong>Inmobiliaria Barrios &amp; Asociados</strong> a partir de información pública observable, análisis de experiencia digital y contexto competitivo local.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="hero-meta-item"><span>Empresa</span><strong>Inmobiliaria Barrios &amp; Asociados</strong></div>
+        <div class="hero-meta-item"><span>Rubro</span><strong style="text-transform:capitalize;">inmobiliaria</strong></div>
+        <div class="hero-meta-item"><span>Localidad</span><strong>San Rafael, Mendoza, Argentina</strong></div>
+        <div class="hero-meta-item"><span>Fecha del diagnóstico</span><strong>2026-12-07</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 2. RESUMEN EJECUTIVO -->
+    <section>
+      <div class="sec-kicker">01 · Resumen Ejecutivo</div>
+      <h2>Situación digital observada y foco de crecimiento</h2>
+      <p class="lead">A partir de la inspección pública en vivo del sitio oficial de Inmobiliaria Barrios &amp; Asociados en San Rafael, se identificaron 0 problema(s) técnico(s) confirmado(s) y 5 oportunidad(es) de mejora observables.</p>
+      <div class="exec-grid">
+        <div class="exec-card">
+          <div class="label">Principal fortaleza observada</div>
+          <p>Presencia digital verificada en San Rafael con sitio oficial con cifrado HTTPS activo, estructura responsive detectada.</p>
+        </div>
+        <div class="exec-card">
+          <div class="label">Principal oportunidad detectada</div>
+          <p>Tiempo de respuesta HTTP elevado — Implementación de Sistema de Captura y Calificación de Leads por WhatsApp con ID de ficha.</p>
+        </div>
+        <div class="exec-card">
+          <div class="label">Hipótesis de impacto comercial</div>
+          <p>Hipótesis basada en señales técnicas observables: reducir fricciones en la captación móvil y medir cada consulta suele mejorar el aprovechamiento del tráfico existente, sin garantizar resultados comerciales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DIAGNÓSTICO DE PRESENCIA DIGITAL -->
+    <section>
+      <div class="sec-kicker">02 · Diagnóstico de Presencia Digital</div>
+      <h2>Sitio web, rendimiento, SEO y captación de consultas</h2>
+      <p class="lead">
+        Sitio oficial analizado:
+        <a href="https://inmobiliariabarrios.com.ar" target="_blank" rel="noopener" class="ext-link">https://inmobiliariabarrios.com.ar</a>
+        <br /><span class="muted-note">Redes sociales públicas observadas en el sitio: <a href="https://www.instagram.com/inmobiliaria.barriosyasoc/" target="_blank" rel="noopener" class="ext-link">Instagram</a> · <a href="https://www.facebook.com/ventas.sanrafael1" target="_blank" rel="noopener" class="ext-link">Facebook</a></span>
+      </p>
+      <div class="notice-box">
+        <strong>Metodología transparente:</strong> Este informe distingue explícitamente entre <strong>datos comprobados</strong> (extraídos del HTML y encabezados públicos del sitio), <strong>observaciones</strong> (oportunidades técnicas visibles), <strong>hipótesis comerciales</strong> (impacto potencial, sin garantizar resultados) y <strong>datos no disponibles</strong> (métricas privadas que nunca estimamos ni inventamos).
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box"><span>Latencia HTTP medida</span><strong>1228 ms</strong></div>
+        <div class="kpi-box"><span>Problemas confirmados</span><strong style="color:var(--danger);">0</strong></div>
+        <div class="kpi-box"><span>Oportunidades de mejora</span><strong style="color:var(--warn);">5</strong></div>
+        <div class="kpi-box"><span>Datos no disponibles</span><strong style="color:var(--slate-500);">1</strong></div>
+      </div>
+
+      <div class="check-grid"><div class="check-item"><span>Certificado HTTPS / SSL</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Adaptabilidad Móvil (Viewport)</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>WhatsApp Directo</span><span class="badge badge-warn">No</span></div><div class="check-item"><span>Formulario Web</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Meta Pixel Instalado</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Google Analytics (GA4)</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>SEO Local en Título</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Datos Estructurados Schema.org</span><span class="badge badge-warn">No</span></div></div>
+
+      <div class="findings-grid">
+        <div class="finding-col">
+          <h3>Problemas confirmados</h3>
+          <p class="muted-note">No se confirmaron bloqueos críticos en las páginas revisadas.</p>
+        </div>
+        <div class="finding-col">
+          <h3>Oportunidades de mejora</h3>
+          <div class="finding-card finding-opp"><div class="finding-area">LATENCIA</div><div class="finding-title">Tiempo de respuesta HTTP elevado</div><p class="finding-ev">Latencia HTTP medida: 1228 ms (&gt; 1200 ms).</p></div>
+<div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Título SEO mejorable</div><p class="finding-ev">Título actual: &#x27;Inmobiliaria Barrios &amp; Asociados – Tu inmobiliaria en San Rafael,Mendoza.&#x27; (Título demasiado extenso (73 caracteres, Google truncará a ~60).).</p></div>
+<div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Falta meta description</div><p class="finding-ev">No se detectó &lt;meta name=&#x27;description&#x27;&gt; en el documento.</p></div>
+<div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Sin datos estructurados Schema.org (JSON-LD)</div><p class="finding-ev">No se detectaron bloques &lt;script type=&#x27;application/ld+json&#x27;&gt;.</p></div>
+<div class="finding-card finding-opp"><div class="finding-area">CAPTACION</div><div class="finding-title">Sin enlace directo a WhatsApp</div><p class="finding-ev">No se encontraron enlaces wa.me o api.whatsapp.com en el HTML analizado.</p></div>
+        </div>
+        <div class="finding-col">
+          <h3>Datos no disponibles</h3>
+          <div class="finding-card finding-unavail"><div class="finding-area">ENLACES</div><div class="finding-title">Verificación de enlaces rotos no ejecutada</div><p class="finding-ev">No se realizó muestreo HTTP HEAD sobre enlaces internos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTELIGENCIA COMPETITIVA -->
+    <section>
+      <div class="sec-kicker">03 · Inteligencia Competitiva Local</div>
+      <h2>Comparación observable frente a referentes del rubro</h2>
+      <p class="lead">
+        Comparación elaborada exclusivamente con señales técnicas públicas visibles en sitios oficiales y bibliotecas abiertas. No se estiman ni afirman ventas, tráfico ni tasas de conversión privadas.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Empresa y Sitio</th>
+              <th>SSL</th>
+              <th>Móvil</th>
+              <th>WhatsApp</th>
+              <th>Formulario</th>
+              <th>Meta Pixel</th>
+              <th>SEO Local</th>
+              <th>Publicidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr class="row-target">
+                <td><strong><span class="pill-target">SU EMPRESA</span> Inmobiliaria Barrios &amp; Asociados</strong><br><span class="sub-cell"><a href="https://inmobiliariabarrios.com.ar" target="_blank" rel="noopener" class="ext-link">https://inmobiliariabarrios.com.ar</a></span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Barrios%20%26%20Asociados&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+              <tr class="">
+                <td><strong>Aguirre Inmobiliaria</strong><br><span class="sub-cell"><a href="https://aguirreinmobiliaria.com.ar" target="_blank" rel="noopener" class="ext-link">https://aguirreinmobiliaria.com.ar</a></span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Aguirre%20Inmobiliaria&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+              <tr class="">
+                <td><strong>Cumbrein Inversiones Inmobiliarias</strong><br><span class="sub-cell"><a href="https://cumbrein.com" target="_blank" rel="noopener" class="ext-link">https://cumbrein.com</a></span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Cumbrein%20Inversiones%20Inmobiliarias&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+              <tr class="">
+                <td><strong>Inmobiliaria Valdez</strong><br><span class="sub-cell"><a href="https://valdezinmobiliaria.com.ar" target="_blank" rel="noopener" class="ext-link">https://valdezinmobiliaria.com.ar</a></span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-ok">Sí</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><span class="badge badge-warn">No</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Valdez&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+              <tr class="">
+                <td><strong>Fincas &amp; Viñedos del Diamante</strong><br><span class="sub-cell"><a href="https://fincasdiamante.com.ar" target="_blank" rel="noopener" class="ext-link">https://fincasdiamante.com.ar</a></span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Fincas%20%26%20Vi%C3%B1edos%20del%20Diamante&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+              <tr class="">
+                <td><strong>Inmobiliaria Excluida SRL</strong><br><span class="sub-cell"><span class="muted-note">N/D</span></span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><span class="badge badge-muted">N/D</span></td>
+                <td><a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Excluida%20SRL&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="link-btn">Ver Biblioteca &rarr;</a></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <h3>Diferencias y oportunidades competitivas observables</h3>
+      <ul class="insight-list"><li><strong>[BRECHA_COMPETITIVA] CAPTACION_WHATSAPP:</strong> Competidores locales ofrecen acceso directo a WhatsApp en su web; incorporar captación contextual reduciría fricción frente a la competencia.</li><li><strong>[VENTAJA_DIFERENCIAL] CAPTACION_WHATSAPP:</strong> Ninguno de los competidores locales auditados utiliza WhatsApp con referencia contextual del inmueble/consulta: oportunidad clara de diferenciación inmediata.</li></ul>
+      <div class="notice-box">
+        <strong>Nota metodológica:</strong> Tráfico web, ventas, facturación, cartera de clientes y tasas de conversión no son observables públicamente y no se estiman.
+      </div>
+    </section>
+
+    <!-- 5. PUBLICIDAD Y META ADS -->
+    <section>
+      <div class="sec-kicker">04 · Publicidad Digital y Meta Ads</div>
+      <h2>Visibilidad publicitaria, medición y oportunidades de pauta</h2>
+      <p class="lead">
+        Consulta pública en Meta Ad Library:
+        <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Barrios%20%26%20Asociados&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="ext-link">Abrir Biblioteca de Anuncios de Meta para Inmobiliaria Barrios &amp; Asociados &rarr;</a>
+        <span class="muted-note"> (Fecha: 2026-12-07 22:35 UTC)</span>
+      </p>
+      
+            <div class="sub-box">
+              <strong>Estado de consulta en Meta Ad Library:</strong> REQUIERE_CONSULTA_DIRECTA_META_AD_LIBRARY
+              <ul class="insight-list"><li>Meta Ad Library requiere renderizado interactivo protegido para listar creatividades; CUYOPROSPECT no evade protecciones ni inventa anuncios. Utilice el enlace oficial adjunto para inspección visual directa.</li></ul>
+            </div>
+            
+      <div class="notice-box">
+        <strong>Transparencia sobre inversión publicitaria:</strong> El importe de inversión publicitaria no está disponible en las fuentes públicas consultadas.<br />
+        <strong>Alcance de la observación:</strong> La ausencia de anuncios encontrados no demuestra por sí sola que una empresa nunca haya hecho publicidad.
+      </div>
+      <h3>Recomendaciones de campañas y medición</h3>
+      <div class="opp-mini"><strong>Optimización de embudo entre anuncios y WhatsApp</strong><p class="muted-note">Evidencia: El sitio cuenta con etiquetas de analítica base; el siguiente salto está en vincular creatividades con captación pre-calificada.</p><p>Alinear mensajes de campañas con una landing dedicada y respuestas automatizadas de seguimiento en WhatsApp.</p></div>
+    </section>
+
+    <!-- 6. TOP 3 OPORTUNIDADES DETECTADAS -->
+    <section>
+      <div class="sec-kicker">05 · Priorización Comercial</div>
+      <h2>Las 3 oportunidades de mayor impacto potencial</h2>
+      <p class="lead">En lugar de proponer cambios dispersos, priorizamos una solución principal y dos acciones complementarias respaldadas por evidencia observable.</p>
+      <div class="top3-grid">
+            <div class="top-card top-card-primary">
+              <div class="top-tag">Prioridad 1 — Solución Principal</div>
+              <h3>Tiempo de respuesta HTTP elevado</h3>
+              <p class="top-just">Implementación de Sistema de Captura y Calificación de Leads por WhatsApp con ID de ficha.</p>
+              <div class="top-ev"><strong>Evidencia:</strong> Latencia HTTP medida: 1228 ms (&gt; 1200 ms).</div>
+            </div>
+            
+            <div class="top-card ">
+              <div class="top-tag">Prioridad 2</div>
+              <h3>Título SEO mejorable</h3>
+              <p class="top-just">Optimizar el área de SEO reduce fricciones observables en el recorrido de nuevos interesados.</p>
+              <div class="top-ev"><strong>Evidencia:</strong> Título actual: &#x27;Inmobiliaria Barrios &amp; Asociados – Tu inmobiliaria en San Rafael,Mendoza.&#x27; (Título demasiado extenso (73 caracteres, Google truncará a ~60).).</div>
+            </div>
+            
+            <div class="top-card ">
+              <div class="top-tag">Prioridad 3</div>
+              <h3>Optimización de embudo entre anuncios y WhatsApp</h3>
+              <p class="top-just">Alinear mensajes de campañas con una landing dedicada y respuestas automatizadas de seguimiento en WhatsApp.</p>
+              <div class="top-ev"><strong>Evidencia:</strong> El sitio cuenta con etiquetas de analítica base; el siguiente salto está en vincular creatividades con captación pre-calificada.</div>
+            </div>
+            </div>
+    </section>
+
+    <!-- 7. PLAN DE ACCIÓN PROPUESTO -->
+    <section>
+      <div class="sec-kicker">06 · Hoja de Ruta</div>
+      <h2>Plan de acción propuesto en 3 etapas</h2>
+      <div class="plan-grid">
+            <div class="stage-card">
+              <div class="stage-pill">Etapa 1 · Semanas 1–2</div>
+              <h3>Captación móvil ultrarrápida y WhatsApp con referencia de propiedad</h3>
+              <ul><li>Optimizar landing/catálogo para carga instantánea en smartphones.</li><li>Implementar botones de WhatsApp con código/título de inmueble precargado y formulario ágil de tasaciones.</li></ul>
+            </div>
+            
+            <div class="stage-card">
+              <div class="stage-pill">Etapa 2 · Semanas 3–4</div>
+              <h3>Medición real, SEO local y campañas Meta Ads segmentadas</h3>
+              <ul><li>Instalar Meta Pixel, GA4 y eventos de conversión sobre clics a WhatsApp y formularios.</li><li>Lanzar campañas locales en San Rafael y distritos con creatividades diferenciadas por tipo de propiedad.</li></ul>
+            </div>
+            
+            <div class="stage-card">
+              <div class="stage-pill">Etapa 3 · Mes 2</div>
+              <h3>CRM inmobiliario y automatización de seguimiento</h3>
+              <ul><li>Centralizar consultas en CRM con calificación inicial (presupuesto, zona, operación).</li><li>Activar recordatorios automáticos de seguimiento y recuperación de interesados sin respuesta.</li></ul>
+            </div>
+            </div>
+    </section>
+
+    <!-- 8. SERVICIOS DE VASTTO RECOMENDADOS A MEDIDA -->
+    <section>
+      <div class="sec-kicker">07 · Servicios VASTTO Recomendados</div>
+      <h2>Qué soluciones de VASTTO tienen mayor sentido para Inmobiliaria Barrios &amp; Asociados</h2>
+      <p class="lead">
+        En lugar de ofrecer un paquete genérico, seleccionamos únicamente las capacidades de VASTTO que responden a los hallazgos observados en Inmobiliaria Barrios &amp; Asociados para mejorar su captación, presencia digital y procesos comerciales con tecnología moderna.
+      </p>
+      <div class="services-grid">
+        <div class="srv-card"><strong>Desarrollo web y landing pages</strong><span>Arquitectura web ultrarrápida orientada a celulares para reducir tiempos de espera y mejorar la conversión.</span></div><div class="srv-card"><strong>Captación y seguimiento de leads</strong><span>Formularios ágiles y WhatsApp contextual con referencia exacta del producto, inmueble o unidad consultada.</span></div><div class="srv-card"><strong>Meta Ads y campañas digitales</strong><span>Campañas locales segmentadas en San Rafael y Cuyo con creatividades diferenciadas y medición por consulta.</span></div><div class="srv-card"><strong>SEO</strong><span>SEO técnico local, etiquetas optimizadas y marcado Schema.org para búsquedas de intención en San Rafael.</span></div><div class="srv-card"><strong>CRM</strong><span>Seguimiento ordenado de interesados por operación, zona y presupuesto sin depender de chats sueltos.</span></div>
+      </div>
+    </section>
+
+    <!-- Fuentes y Trazabilidad -->
+    <section>
+      <div class="sec-kicker">Fuentes Públicas y Trazabilidad</div>
+      <h2>Respaldo de las observaciones</h2>
+      <ul class="insight-list"><li><strong>Inspección técnica (HOME) — SHA-256: a49bcd7e5eed...:</strong> <a href="https://www.inmobiliariabarrios.com.ar/" target="_blank" rel="noopener" class="ext-link">https://www.inmobiliariabarrios.com.ar/</a> <span class="muted-note">(2026-12-07 22:34 UTC)</span></li><li><strong>Inspección técnica (CONTACT) — SHA-256: 815334ac3d19...:</strong> <a href="https://www.inmobiliariabarrios.com.ar/nosotros/" target="_blank" rel="noopener" class="ext-link">https://www.inmobiliariabarrios.com.ar/nosotros/</a> <span class="muted-note">(2026-12-07 22:34 UTC)</span></li><li><strong>Meta Ad Library (consulta pública oficial):</strong> <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Barrios%20%26%20Asociados&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="ext-link">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=Inmobiliaria%20Barrios%20%26%20Asociados&amp;search_type=keyword_unordered</a> <span class="muted-note">(2026-12-07 22:35 UTC)</span></li></ul>
+    </section>
+
+    <!-- 9. INVITACIÓN COMERCIAL -->
+    <section class="cta-section">
+      <h2>¿Conversamos 15 minutos sobre este diagnóstico?</h2>
+      <p>
+        Soy <strong>Andrés Carrizo (VASTTO)</strong>, radicado en San Rafael, Mendoza. Podemos revisar juntos estos hallazgos en persona o por videollamada y definir una propuesta a medida, sin compromiso.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/5492406033660?text=Hola%20Andr%C3%A9s%2C%20revis%C3%A9%20el%20diagn%C3%B3stico%20digital%20de%20VASTTO%20para%20Inmobiliaria%20Barrios%20%26%20Asociados%20%28Ref%3A%20inmobiliaria-barrios-asociados-a6aKGNlD%29%20y%20me%20gustar%C3%ADa%20coordinar%20una%20breve%20reuni%C3%B3n." target="_blank" rel="noopener" class="btn btn-wa">Contactar por WhatsApp</a>
+        <a href="mailto:carrizo226@gmail.com?subject=Consulta%20sobre%20Diagn%C3%B3stico%20Digital%20VASTTO%20%E2%80%94%20Inmobiliaria%20Barrios%20%26%20Asociados" class="btn btn-mail">Enviar Correo (carrizo226@gmail.com)</a>
+        <a href="https://redesign-vastto-2.vastto-web.pages.dev" target="_blank" rel="noopener" class="btn btn-web">Conocer VASTTO &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Diagnóstico elaborado por VASTTO · San Rafael, Mendoza, Argentina · Basado exclusivamente en fuentes públicas observables (2026-12-07) · Ref: inmobiliaria-barrios-asociados-a6aKGNlD
+  </footer>
+</body>
+</html>
