@@ -19,14 +19,11 @@ const capabilities = [
   {
     num: '01',
     area: 'Captación y crecimiento digital',
-    tagline: 'Visibilidad medible y demanda calificada.',
-    summary:
-      'Alineamos arquitectura web, posicionamiento orgánico y pauta paga con medición real para que cada peso invertido genere consultas verificables.',
-    modules: [
-      'SEO técnico local y nacional (Schema.org, velocidad y sitemaps limpios)',
-      'Meta Ads & Google Ads asistidos vía MCP con borradores PAUSED y alertas 24/7',
-      'Retroalimentación Meta CAPI desde CRM y eventos reales en GA4',
-      'Email marketing B2B y secuencias de seguimiento sin spam',
+    summary: 'Posicionamiento técnico y pauta inteligente para generar consultas reales y medibles.',
+    bullets: [
+      'SEO técnico local y nacional con arquitectura rápida y Schema.org',
+      'Meta & Google Ads con monitoreo 24/7, borradores PAUSED y señal CAPI',
+      'Analítica de conversión real (GA4) y seguimiento B2B sin spam',
     ],
     links: [
       { label: 'SEO & Meta Ads', href: '/marketing-digital' },
@@ -37,14 +34,11 @@ const capabilities = [
   {
     num: '02',
     area: 'Automatización e inteligencia artificial',
-    tagline: 'Flujos autónomos con supervisión humana.',
-    summary:
-      'Eliminamos la transcripción manual entre chats, audios y planillas mediante agentes IA aplicados y pipelines que ordenan cada consulta en segundos.',
-    modules: [
-      'Bots de WhatsApp con IA que transcriben notas de voz y califican leads',
-      'Triaje semántico de consultas, turnos 24/7 y borradores de presupuestos',
-      'Automatización de pedidos B2B, alertas operativas e ingesta multicanal',
-      'Control humano obligatorio (Human-in-the-Loop) y privacidad por diseño',
+    summary: 'Agentes y flujos que responden, clasifican y ordenan consultas en segundos bajo control humano.',
+    bullets: [
+      'Bots de WhatsApp con IA que transcriben notas de voz hasta el cierre',
+      'Triaje automático de interesados, turnos 24/7 y borradores de presupuestos',
+      'Captura estructurada de pedidos B2B sin transcripción manual',
     ],
     links: [
       { label: 'Automatización', href: '/automatizacion' },
@@ -55,14 +49,11 @@ const capabilities = [
   {
     num: '03',
     area: 'Software y sistemas comerciales',
-    tagline: 'Infraestructura propia que acompaña tu operación.',
-    summary:
-      'Construimos sitios de alta conversión, paneles CRM a medida e integraciones entre APIs adaptadas a la dinámica real de tu industria.',
-    modules: [
-      'Desarrollo web rápido y responsive en Astro, TypeScript y Python / FastAPI',
-      'CRM comercial a medida con pipeline visual, historial y alertas sin olvidos',
-      'Integraciones con WhatsApp, correo corporativo, hojas de cálculo y webhooks',
-      'Soluciones especializadas para Inmobiliarias, Concesionarias y Distribuidoras',
+    summary: 'Webs de alta conversión, CRM a medida e integraciones propias adaptadas a tu rubro.',
+    bullets: [
+      'Sitios y aplicaciones web rápidas en Astro, TypeScript y Python',
+      'CRM visual con historial unificado, prioridades y alertas sin olvidos',
+      'Soluciones por industria: Inmobiliarias, Concesionarias y Distribuidoras',
     ],
     links: [
       { label: 'Desarrollo a medida', href: '/desarrollo' },
@@ -75,35 +66,35 @@ const capabilities = [
 ];
 
 const processSteps = [
-  { num: '01', title: 'Diagnóstico', desc: 'Auditamos tu web, canales comerciales y cuellos de botella operativos reales.' },
-  { num: '02', title: 'Prototipo', desc: 'Validás el flujo o interfaz interactiva antes de escribir la integración final.' },
-  { num: '03', title: 'Implementación', desc: 'Construcción modular integrada a tu WhatsApp, correo, pauta o CRM.' },
-  { num: '04', title: 'Medición', desc: 'Analítica verificable configurada y código 100% propiedad de tu empresa.' },
+  { num: '01', title: 'Diagnóstico', desc: 'Detectamos qué frena hoy tus consultas o tu orden comercial.' },
+  { num: '02', title: 'Prototipo', desc: 'Probás el flujo o interfaz antes de avanzar con el desarrollo.' },
+  { num: '03', title: 'Implementación', desc: 'Integramos el sistema a tu WhatsApp, web, pauta o CRM.' },
+  { num: '04', title: 'Medición', desc: 'Dejamos analítica real activa y el código 100% bajo tu propiedad.' },
 ];
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
   <!-- =====================================================================
-       A. HERO IMPACTANTE — INDEPENDENT TECHNOLOGY STUDIO
+       A. HERO — IMPACTO INMEDIATO + SIMULADOR COMERCIAL ENTENDIBLE
        ===================================================================== -->
   <section class="hero-studio bg-tech-grid">
-    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-atmosphere" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-meta-row">
+        <div class="hero-kicker">
           <span class="studio-pill">
             <span class="pulse-dot"></span>
             INDEPENDENT TECHNOLOGY STUDIO
           </span>
-          <span class="hero-geo">SAN RAFAEL, MENDOZA → ARGENTINA</span>
+          <span class="hero-geo">SAN RAFAEL → ARGENTINA</span>
         </div>
 
         <h1 class="hero-headline">
-          Construimos tecnología que convierte <span class="headline-accent">oportunidades</span> en <span class="headline-lime">resultados.</span>
+          Construimos tecnología que convierte <em class="serif-accent">oportunidades</em> en resultados<span class="headline-dot">.</span>
         </h1>
 
         <p class="hero-sub">
-          Automatización comercial, inteligencia artificial aplicada, desarrollo de software a medida y sistemas de crecimiento digital diseñados para operar sin fricción.
+          Estudio de ingeniería digital enfocado en automatización comercial, bots de WhatsApp con IA, software a medida y sistemas de captación para que tu empresa venda con orden.
         </p>
 
         <div class="hero-cta-row">
@@ -112,7 +103,7 @@ const processSteps = [
               href={getWhatsAppLink(WA_MESSAGES.home)}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-whatsapp btn-lg hero-primary-cta"
+              class="btn btn-whatsapp btn-lg"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
@@ -121,99 +112,98 @@ const processSteps = [
             </a>
           )}
           <a href="/demos" class="btn btn-secondary btn-lg">
-            <span>Explorar demos en vivo</span>
+            <span>Probar demos en vivo</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="hero-specs">
-          <div class="spec-item">
-            <span class="spec-k">ARQUITECTURA</span>
-            <span class="spec-v">Astro · Python · FastAPI</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">AUTOMATIZACIÓN</span>
-            <span class="spec-v">WhatsApp IA · CRM · MCP</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">PRINCIPIO</span>
-            <span class="spec-v">Control humano · Código propio</span>
-          </div>
+        <div class="hero-proof-strip">
+          <span><strong>Webs &amp; CRM</strong> a medida</span>
+          <span class="proof-sep">/</span>
+          <span><strong>WhatsApp IA</strong> con audios</span>
+          <span class="proof-sep">/</span>
+          <span><strong>Código 100% propio</strong></span>
         </div>
       </div>
 
-      <!-- Visual Central Animado: Sistema Comercial en Vivo -->
+      <!-- Visual Central Animado: Flujo Comercial Entendible por Empresarios -->
       <div class="hero-engine-wrap">
-        <div class="engine-frame shimmer-ring" id="vastto-engine">
-          <div class="engine-topbar">
-            <div class="engine-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="engine-title">VASTTO_OS // COMMERCIAL_ENGINE</div>
-            <span class="engine-mode-tag">SIMULACIÓN EN VIVO</span>
-          </div>
-
-          <!-- Pipeline Stepper Interactivo -->
-          <div class="engine-pipeline" role="tablist" aria-label="Etapas del sistema comercial VASTTO">
-            <button type="button" role="tab" aria-selected="true" class="pipe-node active" data-stage="captacion">
-              <span class="pipe-num">01</span>
-              <span class="pipe-name">Captación</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="whatsapp">
-              <span class="pipe-num">02</span>
-              <span class="pipe-name">WhatsApp IA</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="crm">
-              <span class="pipe-num">03</span>
-              <span class="pipe-name">CRM Pipeline</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="cierre">
-              <span class="pipe-num">04</span>
-              <span class="pipe-name">Cierre + CAPI</span>
-            </button>
-          </div>
-
-          <!-- Progress Track -->
-          <div class="engine-progress-track" aria-hidden="true">
-            <div class="engine-progress-fill" id="engine-progress-fill"></div>
-          </div>
-
-          <!-- Stage Display -->
-          <div class="engine-viewport">
-            <div class="engine-status-row">
-              <span class="engine-channel" id="engine-channel">META ADS MCP + LANDING WEB</span>
-              <span class="engine-latency" id="engine-badge">SEÑAL ACTIVA</span>
+        <div class="studio-beam-frame" id="vastto-engine">
+          <div class="studio-beam-inner">
+            <div class="engine-topbar">
+              <div class="engine-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="engine-title">CÓMO OPERA UN SISTEMA VASTTO</div>
+              <span class="engine-mode-tag">DEMO INTERACTIVA</span>
             </div>
 
-            <div class="engine-event-card" id="engine-event-card">
-              <div class="event-label" id="engine-input-label">EVENTO ENTRANTE</div>
-              <p class="event-quote" id="engine-input-text">
-                Consulta generada desde campaña local con formulario optimizado y botón contextual de WhatsApp.
-              </p>
-              <div class="engine-waveform" id="engine-waveform" hidden aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                <em class="wave-time">AUDIO 0:18 · TRANSCRIPCIÓN IA</em>
-              </div>
+            <!-- 4 Pasos Entendibles para Negocios -->
+            <div class="engine-pipeline" role="tablist" aria-label="Recorrido de una oportunidad comercial">
+              <button type="button" role="tab" aria-selected="true" class="pipe-node active" data-stage="captacion">
+                <span class="pipe-num">01</span>
+                <span class="pipe-name">Consulta recibida</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="whatsapp">
+                <span class="pipe-num">02</span>
+                <span class="pipe-name">IA interpreta</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="crm">
+                <span class="pipe-num">03</span>
+                <span class="pipe-name">CRM organiza</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="cierre">
+                <span class="pipe-num">04</span>
+                <span class="pipe-name">Equipo cierra</span>
+              </button>
             </div>
 
-            <div class="engine-telemetry" id="engine-telemetry">
-              <div class="tel-row">
-                <span class="tel-key">modulo_activo</span>
-                <span class="tel-val cyan">ads_guardian_mcp</span>
-              </div>
-              <div class="tel-row">
-                <span class="tel-key">regla_seguridad</span>
-                <span class="tel-val">borradores_PAUSED_control_humano</span>
-              </div>
-              <div class="tel-row">
-                <span class="tel-key">siguiente_accion</span>
-                <span class="tel-val lime">enrutar_consulta_whatsapp_ia</span>
-              </div>
+            <div class="engine-progress-track" aria-hidden="true">
+              <div class="engine-progress-fill" id="engine-progress-fill"></div>
             </div>
 
-            <div class="engine-footer-bar">
-              <span class="engine-footnote">Flujo ilustrativo con datos sintéticos · Arquitectura integrable a tu operación.</span>
-              <a href="/demos" class="engine-open-link" id="engine-demo-link">Probar demo →</a>
+            <div class="engine-viewport">
+              <div class="engine-status-row">
+                <span class="engine-channel" id="engine-channel">PASO 01 · CAPTACIÓN DESDE WEB O ANUNCIO</span>
+                <span class="engine-badge" id="engine-badge">OPORTUNIDAD ENTRANTE</span>
+              </div>
+
+              <!-- Tarjeta visual de escenario empresarial -->
+              <div class="engine-scenario-card">
+                <div class="scenario-head" id="engine-input-label">LO QUE OCURRE EN TU EMPRESA</div>
+                <p class="scenario-quote" id="engine-input-text">
+                  Un potencial cliente llega desde Google o Meta Ads, encuentra una web clara y escribe por WhatsApp o formulario sin fricción.
+                </p>
+                <div class="engine-waveform" id="engine-waveform" hidden aria-hidden="true">
+                  <div class="wave-play">▶</div>
+                  <div class="wave-bars">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <em class="wave-time">NOTA DE VOZ 0:18 · TRANSCRIPCIÓN IA</em>
+                </div>
+              </div>
+
+              <!-- Beneficios claros en 3 filas legibles -->
+              <div class="engine-outcomes" id="engine-outcomes">
+                <div class="outcome-row">
+                  <span class="out-k">Qué detecta</span>
+                  <span class="out-v cyan">Interés real y canal de origen</span>
+                </div>
+                <div class="outcome-row">
+                  <span class="out-k">Qué hace</span>
+                  <span class="out-v">Captura la consulta al instante sin depender de horarios</span>
+                </div>
+                <div class="outcome-row">
+                  <span class="out-k">Beneficio</span>
+                  <span class="out-v lime">Cero consultas perdidas antes del primer contacto</span>
+                </div>
+              </div>
+
+              <!-- Capa técnica secundaria -->
+              <div class="engine-tech-strip">
+                <span class="tech-meta" id="engine-tech-note">Capa técnica: Landing veloz · Meta/Google Ads MCP · Control humano</span>
+                <a href="/demos/ads-guardian" class="engine-open-link" id="engine-demo-link">Probar demo →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -222,34 +212,33 @@ const processSteps = [
   </section>
 
   <!-- =====================================================================
-       B. CAPACIDADES — 3 GRANDES ÁREAS UNIFICADAS
+       B. CAPACIDADES — LEDGER EDITORIAL ABIERTO (SIN TARJETAS REPETITIVAS)
        ===================================================================== -->
-  <section class="section studio-section-bordered" id="servicios">
+  <section class="section ledger-section" id="servicios">
     <div class="container">
       <div class="section-head-asymmetric v4-reveal">
         <div>
           <span class="studio-index">01 // CAPACIDADES</span>
-          <h2 class="section-display-title">Tres áreas de ingeniería.<br />Un mismo sistema comercial.</h2>
+          <h2 class="section-display-title">Tres áreas integradas.<br />Un sistema que vende con orden.</h2>
         </div>
         <p class="section-head-copy">
-          Unificamos captación, automatización e infraestructura de software para resolver cuellos de botella concretos sin sumar herramientas desconectadas.
+          Diseñamos cada pieza para que funcione en conjunto: atraer demanda calificada, atender rápido con IA y organizar cada oportunidad hasta el cierre.
         </p>
       </div>
 
-      <div class="pillars-stack">
+      <div class="editorial-ledger">
         {capabilities.map((cap) => (
-          <article class="pillar-row v4-reveal">
-            <div class="pillar-index-col">
-              <span class="pillar-num">{cap.num}</span>
-              <span class="pillar-tagline">{cap.tagline}</span>
+          <article class="ledger-row v4-reveal">
+            <div class="ledger-num-col">
+              <span class="ledger-num">{cap.num}</span>
             </div>
 
-            <div class="pillar-main-col">
-              <h3 class="pillar-title">{cap.area}</h3>
-              <p class="pillar-summary">{cap.summary}</p>
-              <div class="pillar-links">
+            <div class="ledger-title-col">
+              <h3>{cap.area}</h3>
+              <p>{cap.summary}</p>
+              <div class="ledger-links">
                 {cap.links.map((lnk) => (
-                  <a href={lnk.href} class="pillar-chip-link">
+                  <a href={lnk.href} class="ledger-link-pill">
                     <span>{lnk.label}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -257,11 +246,10 @@ const processSteps = [
               </div>
             </div>
 
-            <div class="pillar-list-col">
-              <span class="pillar-list-label">ALCANCE TÉCNICO</span>
-              <ul class="pillar-ul">
-                {cap.modules.map((mod) => (
-                  <li>{mod}</li>
+            <div class="ledger-bullets-col">
+              <ul>
+                {cap.bullets.map((b) => (
+                  <li>{b}</li>
                 ))}
               </ul>
             </div>
@@ -272,297 +260,324 @@ const processSteps = [
   </section>
 
   <!-- =====================================================================
-       C. DEMOSTRACIONES — SHOWCASE PROTAGONISTA DE LAS 6 DEMOS EXISTENTES
+       C. DEMOSTRACIONES — ESCENARIO DE PRODUCTOS REALES (DOT MATRIX + SPOTLIGHT)
        ===================================================================== -->
-  <section class="section demos-showcase-section" id="demos">
+  <section class="section demos-stage bg-dot-matrix" id="demos">
     <div class="container">
       <div class="section-head-asymmetric v4-reveal">
         <div>
           <span class="studio-index">02 // DEMOSTRACIONES EN VIVO</span>
-          <h2 class="section-display-title">Interfaces reales que podés<br />probar ahora en tu navegador.</h2>
+          <h2 class="section-display-title">Probá nuestros sistemas<br />como un producto real.</h2>
         </div>
         <div class="section-head-right">
           <p class="section-head-copy">
-            Seis prototipos interactivos con datos sintéticos (DEMO) para evaluar flujos de WhatsApp IA, pauta con MCP, CRM y verticales antes de implementar.
+            Seis interfaces interactivas con datos sintéticos (DEMO) para evaluar la experiencia directamente en tu navegador antes de implementar.
           </p>
-          <a href="/demos" class="inline-studio-link">Abrir centro completo de demos →</a>
+          <a href="/demos" class="inline-studio-link">Explorar centro completo de demos →</a>
         </div>
       </div>
 
       <div class="demos-bento">
-        <!-- 1. WhatsApp Audios IA (Featured Wide) -->
-        <a href="/demos/whatsapp-audios" class="demo-tile demo-tile-wide v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 01 // WHATSAPP AUDIOS IA</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
-          </div>
-          <div class="demo-preview-ui ui-whatsapp">
-            <div class="mini-audio-bar">
-              <span class="mini-play">▶</span>
-              <div class="mini-bars" aria-hidden="true">
-                <i style="--h:42%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:90%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i>
+        <!-- 1. WhatsApp Audios IA (Featured 7 cols) -->
+        <a href="/demos/whatsapp-audios" class="product-tile tile-span-7 spotlight-card v4-reveal">
+          <div class="product-window">
+            <div class="pw-bar">
+              <span class="pw-dots"><i></i><i></i><i></i></span>
+              <span class="pw-title">whatsapp-audios-ia.vastto</span>
+              <span class="pw-badge lime">EN VIVO · DEMO</span>
+            </div>
+            <div class="pw-body pw-whatsapp">
+              <div class="wa-bubble-in">
+                <div class="wa-audio-row">
+                  <span class="wa-play-btn">▶</span>
+                  <div class="wa-bars" aria-hidden="true">
+                    <i style="--h:42%"></i><i style="--h:88%"></i><i style="--h:55%"></i><i style="--h:96%"></i><i style="--h:48%"></i><i style="--h:78%"></i><i style="--h:92%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:82%"></i>
+                  </div>
+                  <span class="wa-time">0:19</span>
+                </div>
+                <p class="wa-trans">"¿Tienen cuotas sin interés y envío a Mendoza?"</p>
               </div>
-              <span class="mini-dur">0:19</span>
-            </div>
-            <div class="mini-transcript">
-              <span class="mini-tag-lime">TRANSCRIPCIÓN + RESPUESTA IA</span>
-              <p>"¿Tienen cuotas sin interés y envío a Mendoza?" → Responde condiciones y genera link de cierre + registro CRM.</p>
+              <div class="wa-bubble-out">
+                <span class="wa-ai-tag">RESPUESTA IA + CIERRE</span>
+                <p>Sí, 6 cuotas sin interés y despacho en 24 h. Te envío el link de reserva y registro tu pedido en el CRM.</p>
+              </div>
             </div>
           </div>
-          <h3>Bot de Ventas WhatsApp con Audios</h3>
-          <p>Escucha notas de voz, resuelve objeciones comerciales y acompaña la consulta hasta el cierre.</p>
+          <div class="product-meta">
+            <div class="product-meta-top">
+              <span class="demo-code">01 · WHATSAPP AUDIOS IA</span>
+              <span class="demo-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Bot de Ventas WhatsApp con Audios</h3>
+            <p>Transcribe notas de voz, resuelve objeciones frecuentes y acompaña al cliente hasta el cierre.</p>
+          </div>
         </a>
 
-        <!-- 2. Ads Guardian (Featured) -->
-        <a href="/demos/ads-guardian" class="demo-tile demo-tile-accent v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 02 // MCP + CAPI</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
+        <!-- 2. Ads Guardian (Featured 5 cols) -->
+        <a href="/demos/ads-guardian" class="product-tile tile-span-5 spotlight-card v4-reveal">
+          <div class="product-window">
+            <div class="pw-bar">
+              <span class="pw-dots"><i></i><i></i><i></i></span>
+              <span class="pw-title">ads-guardian.mcp</span>
+              <span class="pw-badge cyan">MCP + CAPI</span>
+            </div>
+            <div class="pw-body pw-ads">
+              <div class="ads-stat-row">
+                <span>Conjunto ABO #03</span>
+                <span class="pill-amber">Fatiga creativa</span>
+              </div>
+              <div class="ads-stat-row">
+                <span>Propuesta MCP</span>
+                <span class="pill-cyan">Borrador PAUSED</span>
+              </div>
+              <div class="ads-stat-row">
+                <span>Evento Meta CAPI</span>
+                <span class="pill-lime">Lead calificado</span>
+              </div>
+            </div>
           </div>
-          <div class="demo-preview-ui ui-ads">
-            <div class="mini-ads-row">
-              <span>ADSET_ABO_03</span>
-              <span class="mini-pill-amber">FATIGA DETECTADA</span>
+          <div class="product-meta">
+            <div class="product-meta-top">
+              <span class="demo-code">02 · PAUTA INTELIGENTE</span>
+              <span class="demo-arrow" aria-hidden="true">↗</span>
             </div>
-            <div class="mini-ads-row">
-              <span>ACCIÓN MCP</span>
-              <span class="mini-pill-cyan">BORRADOR PAUSED</span>
-            </div>
-            <div class="mini-ads-row">
-              <span>SEÑAL CAPI</span>
-              <span class="mini-pill-lime">LEAD CALIFICADO</span>
-            </div>
+            <h3>Ads Guardian 24/7</h3>
+            <p>Vigila anuncios fatigados, propone ajustes con aprobación humana y envía conversiones reales.</p>
           </div>
-          <h3>Ads Guardian 24/7</h3>
-          <p>Monitoreo de fatiga creativa, control de presupuesto ABO con aprobación humana y eventos CAPI.</p>
         </a>
 
-        <!-- 3. CRM Inteligente (Wide) -->
-        <a href="/demos/crm" class="demo-tile demo-tile-crm v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 03 // CRM INTELIGENTE</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
+        <!-- 3. CRM Inteligente (Full 12 cols Showcase) -->
+        <a href="/demos/crm" class="product-tile tile-span-12 spotlight-card v4-reveal">
+          <div class="crm-split-inner">
+            <div class="product-meta crm-meta-side">
+              <div class="product-meta-top">
+                <span class="demo-code">03 · CRM INTELIGENTE</span>
+                <span class="demo-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>CRM &amp; Pipeline Comercial</h3>
+              <p>Centraliza consultas de WhatsApp y web en un tablero visual con prioridades automáticas y recordatorios sin olvidos.</p>
+              <span class="crm-cta-text">Abrir tablero interactivo →</span>
+            </div>
+            <div class="product-window crm-window-side">
+              <div class="pw-bar">
+                <span class="pw-dots"><i></i><i></i><i></i></span>
+                <span class="pw-title">crm-pipeline // vista-kanban</span>
+                <span class="pw-badge lime">DEMO INTERACTIVA</span>
+              </div>
+              <div class="pw-body pw-kanban">
+                <div class="kb-col">
+                  <span class="kb-head">NUEVA CONSULTA</span>
+                  <div class="kb-item"><strong>Estudio Norte</strong><span>Web · Hoy</span></div>
+                  <div class="kb-item"><strong>Audio WhatsApp</strong><span>IA transcrito</span></div>
+                </div>
+                <div class="kb-col">
+                  <span class="kb-head cyan">CALIFICADO</span>
+                  <div class="kb-item active"><strong>Distribuidora Sur</strong><span>Presupuesto OK</span></div>
+                </div>
+                <div class="kb-col">
+                  <span class="kb-head lime">CIERRE + CAPI</span>
+                  <div class="kb-item done"><strong>Venta Confirmada</strong><span>Señal enviada</span></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="demo-preview-ui ui-kanban">
-            <div class="mini-col">
-              <span class="mini-col-h">NUEVO</span>
-              <div class="mini-card">Consulta Web</div>
-              <div class="mini-card">Audio WA</div>
-            </div>
-            <div class="mini-col">
-              <span class="mini-col-h cyan">CALIFICADO</span>
-              <div class="mini-card active">Presupuesto OK</div>
-            </div>
-            <div class="mini-col">
-              <span class="mini-col-h lime">CIERRE</span>
-              <div class="mini-card done">CAPI Enviado</div>
-            </div>
-          </div>
-          <h3>CRM &amp; Pipeline Comercial</h3>
-          <p>Tablero visual, priorización automática de oportunidades y alertas de seguimiento sin olvidos.</p>
         </a>
 
-        <!-- 4. Inmobiliaria -->
-        <a href="/demos/inmobiliaria" class="demo-tile v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 04 // INMOBILIARIA</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
+        <!-- 4, 5, 6: Verticales (4 cols cada una) -->
+        <a href="/demos/inmobiliaria" class="product-tile tile-span-4 spotlight-card v4-reveal">
+          <div class="mini-vertical-ui">
+            <div class="mv-row"><span>OPERACIÓN</span><strong>Compra · Lote / Casa</strong></div>
+            <div class="mv-row"><span>ZONA</span><strong>Las Paredes · USD 60k</strong></div>
           </div>
-          <div class="demo-preview-ui ui-compact">
-            <div class="mini-kv"><span>OPERACIÓN</span><strong>Compra · Lote / Casa</strong></div>
-            <div class="mini-kv"><span>ZONA</span><strong>Las Paredes · USD 60k</strong></div>
+          <div class="product-meta">
+            <div class="product-meta-top">
+              <span class="demo-code">04 · INMOBILIARIA</span>
+              <span class="demo-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Calificador Inmobiliario</h3>
+            <p>Filtra interesados por zona, tipo de propiedad y presupuesto antes de derivar al asesor.</p>
           </div>
-          <h3>Calificador Inmobiliario</h3>
-          <p>Triaje de interesados por operación, zona y presupuesto estimado antes de derivar a un asesor.</p>
         </a>
 
-        <!-- 5. Concesionaria -->
-        <a href="/demos/automotriz" class="demo-tile v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 05 // CONCESIONARIA</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
+        <a href="/demos/automotriz" class="product-tile tile-span-4 spotlight-card v4-reveal">
+          <div class="mini-vertical-ui">
+            <div class="mv-row"><span>VEHÍCULO</span><strong>Pick-up 2021 · Usado</strong></div>
+            <div class="mv-row"><span>FINANCIACIÓN</span><strong>Entrega 2016 + Saldo</strong></div>
           </div>
-          <div class="demo-preview-ui ui-compact">
-            <div class="mini-kv"><span>UNIDAD</span><strong>Pick-up 2021 · Usado</strong></div>
-            <div class="mini-kv"><span>PERMUTA</span><strong>Entrega 2016 + Saldo</strong></div>
+          <div class="product-meta">
+            <div class="product-meta-top">
+              <span class="demo-code">05 · CONCESIONARIA</span>
+              <span class="demo-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Gestor Automotriz</h3>
+            <p>Precualifica consultas de 0km, usados, permutas y financiación para equipos de venta.</p>
           </div>
-          <h3>Gestor Automotriz</h3>
-          <p>Precualificación de consultas de 0km, usados, permutas y financiación para agencias.</p>
         </a>
 
-        <!-- 6. Distribuidoras -->
-        <a href="/demos/distribuidoras" class="demo-tile v4-reveal">
-          <div class="demo-tile-head">
-            <span class="demo-code">DEMO 06 // DISTRIBUIDORAS B2B</span>
-            <span class="demo-arrow" aria-hidden="true">↗</span>
+        <a href="/demos/distribuidoras" class="product-tile tile-span-4 spotlight-card v4-reveal">
+          <div class="mini-vertical-ui">
+            <div class="mv-row"><span>PEDIDO B2B</span><strong>Comercio Minorista</strong></div>
+            <div class="mv-row"><span>SALIDA</span><strong>Lista + Borrador ERP</strong></div>
           </div>
-          <div class="demo-preview-ui ui-compact">
-            <div class="mini-kv"><span>COMERCIO</span><strong>Pedido Mayorista SKU</strong></div>
-            <div class="mini-kv"><span>SALIDA</span><strong>Lista + Borrador ERP</strong></div>
+          <div class="product-meta">
+            <div class="product-meta-top">
+              <span class="demo-code">06 · DISTRIBUIDORAS B2B</span>
+              <span class="demo-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Captura B2B de Pedidos</h3>
+            <p>Estructura pedidos mayoristas y solicitudes de listas de precios para administración.</p>
           </div>
-          <h3>Captura B2B de Pedidos</h3>
-          <p>Ordena solicitudes de listas de precios y pedidos mayoristas para administración y depósito.</p>
         </a>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       D. PROYECTOS — INGENIERÍA PROPIA VERIFICABLE
+       D. PROYECTOS PROPIOS — PRESENTACIÓN EDITORIAL DE INGENIERÍA
        ===================================================================== -->
-  <section class="section studio-section-bordered" id="proyectos">
+  <section class="section projects-editorial-band" id="proyectos">
     <div class="container">
       <div class="section-head-asymmetric v4-reveal">
         <div>
           <span class="studio-index">03 // PROYECTOS PROPIOS</span>
-          <h2 class="section-display-title">Software real construido,<br />probado y en operación.</h2>
+          <h2 class="section-display-title">Ingeniería real verificable,<br />sin métricas inventadas.</h2>
         </div>
         <div class="section-head-right">
           <p class="section-head-copy">
-            No publicamos testimonios fabricados ni métricas inventadas. Mostramos la arquitectura y el software real que desarrollamos y mantenemos.
+            En lugar de testimonios fabricados, mostramos los sistemas completos que diseñamos, probamos y operamos.
           </p>
-          <a href="/proyectos" class="inline-studio-link">Ver fichas técnicas completas →</a>
+          <a href="/proyectos" class="inline-studio-link">Ver documentación de proyectos →</a>
         </div>
       </div>
 
-      <div class="projects-editorial">
-        <!-- Proyecto Protagonista: CUYOPROSPECT -->
-        <article class="project-feature-card v4-reveal">
-          <div class="project-feature-copy">
+      <!-- Proyecto Protagonista: CUYOPROSPECT -->
+      <article class="proj-hero-split v4-reveal">
+        <div class="proj-hero-left">
+          <div class="proj-eyebrow-row">
+            <span class="proj-index">P.01</span>
             <span class="badge badge-cyan">MOTOR B2B LOCAL-FIRST</span>
-            <h3>CUYOPROSPECT</h3>
-            <p>
-              Plataforma propia de investigación comercial ética, auditoría técnica de sitios web, diagnósticos personalizados en HTML/PDF, sincronización con Gmail y CRM asistido por agentes bajo control humano obligatorio.
-            </p>
-            <div class="project-spec-grid">
-              <div>
-                <span class="spec-label">STACK VERIFICADO</span>
-                <span class="spec-value">Python 3.10 · FastAPI · SQLite WAL · Playwright · ReportLab</span>
-              </div>
-              <div>
-                <span class="spec-label">CALIDAD &amp; SEGURIDAD</span>
-                <span class="spec-value">Suite de pruebas automatizadas · Mitigación anti-SSRF · Ley 25.326</span>
-              </div>
+          </div>
+          <h3>CUYOPROSPECT</h3>
+          <p>
+            Plataforma propia de investigación comercial ética, auditoría técnica de webs, diagnósticos personalizados en HTML/PDF, sincronización Gmail y CRM asistido con control humano obligatorio.
+          </p>
+          <div class="proj-tech-line">
+            <span>Python 3.10</span><span>FastAPI</span><span>SQLite WAL</span><span>Playwright</span><span>Suite E2E</span>
+          </div>
+        </div>
+
+        <div class="proj-hero-visual" aria-hidden="true">
+          <div class="pv-window">
+            <div class="pw-bar">
+              <span class="pw-dots"><i></i><i></i><i></i></span>
+              <span class="pw-title">cuyoprospect // local-first-engine</span>
+              <span class="pw-badge lime">ACTIVO</span>
+            </div>
+            <div class="pv-grid">
+              <div class="pv-step"><span class="pv-n">01</span><div><strong>Auditoría Web</strong><small>SEO, formularios, WhatsApp y velocidad</small></div></div>
+              <div class="pv-step"><span class="pv-n">02</span><div><strong>Diagnóstico HTML + PDF</strong><small>Privado noindex por token único</small></div></div>
+              <div class="pv-step"><span class="pv-n">03</span><div><strong>CRM Supervisado</strong><small>Borradores humanos · 0 spam automático</small></div></div>
             </div>
           </div>
+        </div>
+      </article>
 
-          <!-- Interfaz representativa de arquitectura CUYOPROSPECT -->
-          <div class="project-visual-mock" aria-hidden="true">
-            <div class="mock-header">
-              <span>cuyoprospect // pipeline_local_first</span>
-              <span class="mock-status">WAL · ACTIVE</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-line"><span class="m-dim">01</span> <strong>DISCOVERY</strong> <span class="m-cyan">robots.txt OK · dominio normalizado</span></div>
-              <div class="mock-line"><span class="m-dim">02</span> <strong>WEB_AUDIT</strong> <span class="m-text">SEO, formularios, WhatsApp, velocidad</span></div>
-              <div class="mock-line"><span class="m-dim">03</span> <strong>DIAGNOSTIC</strong> <span class="m-lime">HTML privado noindex + PDF ejecutivo</span></div>
-              <div class="mock-line"><span class="m-dim">04</span> <strong>CRM_HUMAN</strong> <span class="m-text">Borrador supervisado · 0 envíos sin aprobación</span></div>
-            </div>
+      <!-- P.02 & P.03 en Separación Editorial Limpia -->
+      <div class="proj-duo-strip">
+        <article class="proj-duo-item v4-reveal">
+          <div class="proj-eyebrow-row">
+            <span class="proj-index">P.02</span>
+            <span class="badge badge-lime">EN PRODUCCIÓN</span>
+          </div>
+          <h3>VASTTO Web &amp; Diagnósticos</h3>
+          <p>
+            Plataforma en Cloudflare Pages y Pages Functions con 6 demos client-side, captura serverless <code>/api/lead</code> y separación estricta de diagnósticos privados <code>noindex</code>.
+          </p>
+          <div class="proj-tech-line">
+            <span>Astro SSG</span><span>TypeScript</span><span>Cloudflare Pages</span>
           </div>
         </article>
 
-        <!-- Proyectos Secundarios en 2 Columnas -->
-        <div class="projects-secondary-grid">
-          <article class="project-sub-card v4-reveal">
-            <div class="project-sub-top">
-              <span class="badge badge-lime">EN PRODUCCIÓN</span>
-              <span class="project-stack-mini">Astro SSG · TypeScript · Cloudflare Pages</span>
-            </div>
-            <h3>VASTTO Web &amp; Diagnósticos</h3>
-            <p>
-              Plataforma pública de ultra-baja latencia en Cloudflare Pages y Pages Functions. Combina páginas comerciales B2B, 6 demos client-side interactivas, captura serverless <code>/api/lead</code> y diagnósticos privados <code>noindex</code> por token.
-            </p>
-            <div class="project-sub-foot">
-              <span>Dominio canónico www.vastto.com.ar · Separación estricta de datos CRM</span>
-            </div>
-          </article>
-
-          <article class="project-sub-card v4-reveal">
-            <div class="project-sub-top">
-              <span class="badge badge-cyan">PLATAFORMA EDITORIAL SSG</span>
-              <span class="project-stack-mini">Astro SSG · Markdown / MDX · Schema.org</span>
-            </div>
-            <h3>Razón y Asombro</h3>
-            <p>
-              Publicación editorial digital construida con generación estática pura para lectura prolongada sin distracciones. Cero JavaScript innecesario en el cliente, tipografía proporcional cuidada, SEO semántico y entrega global en CDN.
-            </p>
-            <div class="project-sub-foot">
-              <span>Optimización de lectura profunda · Carga instantánea en móviles</span>
-            </div>
-          </article>
-        </div>
+        <article class="proj-duo-item v4-reveal">
+          <div class="proj-eyebrow-row">
+            <span class="proj-index">P.03</span>
+            <span class="badge badge-cyan">EDITORIAL SSG</span>
+          </div>
+          <h3>Razón y Asombro</h3>
+          <p>
+            Publicación digital construida en estático puro para lectura profunda, jerarquía tipográfica cuidada, SEO semántico Schema.org y carga instantánea en móviles.
+          </p>
+          <div class="proj-tech-line">
+            <span>Astro SSG</span><span>Markdown / MDX</span><span>Schema.org</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       E. PRESENTACIÓN DEL ESTUDIO — INDEPENDENT STUDIO & PROCESO
+       E. EL ESTUDIO — MANIFIESTO + RAIL HORIZONTAL DE 4 FASES
        ===================================================================== -->
-  <section class="section studio-manifesto-section" id="sobre-mi">
+  <section class="section studio-band" id="sobre-mi">
     <div class="container">
-      <div class="studio-split v4-reveal">
-        <div class="studio-about-col">
+      <div class="manifesto-top v4-reveal">
+        <div class="manifesto-left">
           <span class="studio-index">04 // EL ESTUDIO</span>
-          <h2 class="section-display-title">Un estudio independiente.<br />Trato directo con ingeniería.</h2>
-          <p class="studio-lead">
-            VASTTO es un estudio tecnológico independiente liderado por <strong>{FOUNDER_NAME}</strong>, {FOUNDER_ROLE.toLowerCase()} desde {FOUNDER_LOCATION}, trabajando con empresas locales y de toda Argentina.
-          </p>
-          <p class="studio-body-copy">
-            Sin intermediarios comerciales ni promesas infladas: trabajamos directo sobre el problema operativo real, construyendo software comprensible, automatizaciones auditables y sistemas que quedan 100% bajo control de tu empresa.
-          </p>
+          <h2 class="section-display-title">Trato directo con quien<br />diseña y programa tu sistema.</h2>
+        </div>
 
-          <div class="studio-principles">
-            <div class="principle-item">
-              <span class="p-mark">+</span>
-              <span><strong>Sin afirmaciones infladas:</strong> solvencia demostrable en código y prototipos reales.</span>
-            </div>
-            <div class="principle-item">
-              <span class="p-mark">+</span>
-              <span><strong>Propiedad total del cliente:</strong> sin dependencias cautivas ni licencias opacas.</span>
-            </div>
-            <div class="principle-item">
-              <span class="p-mark">+</span>
-              <span><strong>Pragmatismo técnico:</strong> la arquitectura más simple que resuelva el cuello de botella.</span>
-            </div>
+        <div class="manifesto-right">
+          <p class="manifesto-lead">
+            VASTTO es un estudio tecnológico independiente liderado por <strong>{FOUNDER_NAME}</strong>, {FOUNDER_ROLE.toLowerCase()} desde {FOUNDER_LOCATION}, trabajando con empresas de toda Argentina.
+          </p>
+          <div class="manifesto-pillars">
+            <span><strong>+</strong> Sin intermediarios ni promesas infladas</span>
+            <span><strong>+</strong> Código y sistemas 100% propiedad de tu empresa</span>
+            <span><strong>+</strong> Soluciones prácticas antes que complejidad innecesaria</span>
           </div>
-
-          <div class="studio-links-row">
-            <a href="/sobre-mi" class="btn btn-secondary btn-sm">Perfil técnico completo →</a>
+          <div class="manifesto-actions">
+            <a href="/sobre-mi" class="btn btn-secondary btn-sm">Conocer el perfil técnico →</a>
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn ↗</a>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
           </div>
         </div>
+      </div>
 
-        <div class="studio-process-col">
-          <div class="process-header-label">MÉTODO DE TRABAJO // 4 FASES</div>
-          <div class="process-grid-4">
-            {processSteps.map((step) => (
-              <div class="process-cell">
-                <span class="process-num">{step.num}</span>
-                <h4>{step.title}</h4>
-                <p>{step.desc}</p>
+      <!-- Rail Horizontal Conectado (Rompe monotonía de tarjetas) -->
+      <div class="method-rail v4-reveal">
+        <div class="method-rail-label">CÓMO TRABAJAMOS // 4 ETAPAS CLARAS</div>
+        <div class="method-track">
+          {processSteps.map((step) => (
+            <div class="method-node">
+              <div class="method-dot-row">
+                <span class="method-num">{step.num}</span>
+                <span class="method-line" aria-hidden="true"></span>
               </div>
-            ))}
-          </div>
+              <h4>{step.title}</h4>
+              <p>{step.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       F. CTA FINAL + SOLICITUD DE DIAGNÓSTICO
+       F. CTA FINAL — CIERRE CONTUNDENTE + FORMULARIO REAL /api/lead
        ===================================================================== -->
-  <section class="section final-cta-section" id="contacto">
+  <section class="section final-canvas-section" id="contacto">
     <div class="container">
-      <div class="final-cta-grid v4-reveal">
-        <div class="final-cta-copy">
+      <div class="final-canvas v4-reveal">
+        <div class="final-canvas-left">
           <span class="studio-index">05 // INICIAR CONVERSACIÓN</span>
-          <h2 class="final-cta-title">¿Ordenamos el sistema comercial de tu empresa?</h2>
-          <p class="final-cta-desc">
-            Contame brevemente tu rubro y qué cuello de botella querés resolver (web, WhatsApp con audios IA, CRM, automatización o pauta). Te respondo personalmente en menos de 24 horas hábiles.
+          <h2 class="final-canvas-title">
+            ¿Construimos el próximo sistema comercial de <em class="serif-accent">tu empresa</em>?
+          </h2>
+          <p class="final-canvas-desc">
+            Contame brevemente tu rubro y qué querés ordenar (web, WhatsApp con audios IA, CRM, automatización o pauta). Te respondo personalmente en menos de 24 horas hábiles.
           </p>
 
-          <div class="final-direct-stack">
+          <div class="final-direct-actions">
             {WHATSAPP_ENABLED && (
               <a
                 href={getWhatsAppLink(WA_MESSAGES.home)}
@@ -574,7 +589,7 @@ const processSteps = [
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
                 </svg>
-                <span>Conversar por WhatsApp ({WHATSAPP_DISPLAY})</span>
+                <span>Hablar por WhatsApp ({WHATSAPP_DISPLAY})</span>
               </a>
             )}
             <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-secondary" style="width: 100%;">
@@ -586,7 +601,7 @@ const processSteps = [
         <div class="final-form-panel">
           <div class="form-panel-head">
             <span class="mono-tag" style="color: var(--accent-cyan);">SOLICITUD DE DIAGNÓSTICO</span>
-            <span class="mono-tag" style="color: var(--text-muted);">SIN COMPROMISO</span>
+            <span class="mono-tag" style="color: var(--text-muted);">RESPUESTA EN 24 H</span>
           </div>
 
           <form class="contact-form" id="home-contact-form">
@@ -643,65 +658,70 @@ const processSteps = [
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
+    // 1. Hero Commercial Flow Simulator (Business-first language + secondary tech layer)
     const stages = {
       captacion: {
         progress: '25%',
-        channel: 'META ADS MCP + LANDING WEB',
-        badge: 'SEÑAL ACTIVA',
-        label: 'EVENTO ENTRANTE',
-        quote: 'Consulta generada desde campaña local con formulario optimizado y acceso directo a WhatsApp.',
+        channel: 'PASO 01 · CAPTACIÓN DESDE WEB O ANUNCIO',
+        badge: 'OPORTUNIDAD ENTRANTE',
+        label: 'LO QUE OCURRE EN TU EMPRESA',
+        quote: 'Un potencial cliente llega desde Google o Meta Ads, encuentra una web clara y escribe por WhatsApp o formulario sin fricción.',
         waveform: false,
+        tech: 'Capa técnica: Landing veloz · Meta/Google Ads MCP · Control humano',
         demoHref: '/demos/ads-guardian',
-        demoText: 'Probar Ads Guardian →',
-        telemetry: [
-          ['modulo_activo', 'ads_guardian_mcp', 'cyan'],
-          ['regla_seguridad', 'borradores_PAUSED_control_humano', ''],
-          ['siguiente_accion', 'enrutar_consulta_whatsapp_ia', 'lime'],
+        demoText: 'Probar demo →',
+        outcomes: [
+          ['Qué detecta', 'Interés real y canal de origen', 'cyan'],
+          ['Qué hace', 'Captura la consulta al instante sin depender de horarios', ''],
+          ['Beneficio', 'Cero consultas perdidas antes del primer contacto', 'lime'],
         ],
       },
       whatsapp: {
         progress: '50%',
-        channel: 'WHATSAPP BUSINESS · AUDIOS IA',
-        badge: 'TRANSCRIBIENDO',
-        label: 'NOTA DE VOZ DETECTADA',
+        channel: 'PASO 02 · WHATSAPP CON AUDIOS IA',
+        badge: 'IA INTERPRETANDO',
+        label: 'MENSAJE O NOTA DE VOZ RECIBIDA',
         quote: '"Hola, busco financiar una camioneta 2021 entregando mi auto 2016, ¿qué anticipo necesitan?"',
         waveform: true,
+        tech: 'Capa técnica: Transcripción Whisper/LLM · Respuesta asistida 24/7',
         demoHref: '/demos/whatsapp-audios',
         demoText: 'Probar Audios IA →',
-        telemetry: [
-          ['intencion_detectada', 'FINANCIACION_Y_PERMUTA', 'cyan'],
-          ['respuesta_asistida', 'condiciones_enviadas_en_segundos', ''],
-          ['siguiente_accion', 'crear_oportunidad_en_crm', 'lime'],
+        outcomes: [
+          ['Qué detecta', 'Vehículo buscado, permuta y consulta de financiación', 'cyan'],
+          ['Qué hace', 'Responde en segundos con información clara y pide datos clave', ''],
+          ['Beneficio', 'Atención inmediata incluso cuando tu equipo está ocupado', 'lime'],
         ],
       },
       crm: {
         progress: '75%',
-        channel: 'CRM INTELIGENTE · PIPELINE',
-        badge: 'PRIORIDAD ALTA',
-        label: 'OPORTUNIDAD ESTRUCTURADA',
-        quote: 'Ficha creada con historial completo, presupuesto estimado, vehículo de interés y recordatorio automático.',
+        channel: 'PASO 03 · ORGANIZACIÓN EN CRM',
+        badge: 'LEAD CALIFICADO',
+        label: 'REGISTRO AUTOMÁTICO SIN PLANILLAS',
+        quote: 'La consulta queda cargada en tu CRM con nombre, resumen del audio, prioridad comercial y recordatorio de seguimiento.',
         waveform: false,
+        tech: 'Capa técnica: Pipeline CRM API · Historial unificado · Alertas',
         demoHref: '/demos/crm',
         demoText: 'Probar CRM →',
-        telemetry: [
-          ['etapa_pipeline', 'CALIFICADO_PARA_ASESOR', 'cyan'],
-          ['seguimiento', 'alerta_automatica_sin_olvidos', ''],
-          ['siguiente_accion', 'asignar_vendedor_y_registrar_cierre', 'lime'],
+        outcomes: [
+          ['Qué detecta', 'Nivel de intención y etapa exacta del comprador', 'cyan'],
+          ['Qué hace', 'Ordena el seguimiento y avisa a qué cliente responder hoy', ''],
+          ['Beneficio', 'Fin a chats olvidados y oportunidades perdidas', 'lime'],
         ],
       },
       cierre: {
         progress: '100%',
-        channel: 'CIERRE COMERCIAL + META CAPI',
-        badge: 'CONVERSIÓN REAL',
-        label: 'RETROALIMENTACIÓN ALGORÍTMICA',
-        quote: 'Cuando la consulta se califica o cierra en el CRM, el sistema dispara la señal CAPI para optimizar futuras campañas.',
+        channel: 'PASO 04 · SEGUIMIENTO Y CIERRE MEDIBLE',
+        badge: 'VENTA + MEDICIÓN',
+        label: 'DECISIÓN HUMANA + OPTIMIZACIÓN',
+        quote: 'Tu vendedor recibe el contexto completo para cerrar la operación y el sistema informa a las campañas qué anuncios trajeron ventas reales.',
         waveform: false,
+        tech: 'Capa técnica: Meta Conversions API (CAPI) · GA4 · Atribución real',
         demoHref: '/demos',
         demoText: 'Ver todas las demos →',
-        telemetry: [
-          ['evento_capi', 'QualifiedLead_enviado_server_side', 'cyan'],
-          ['atribucion', 'campana_origen_verificada', ''],
-          ['resultado', 'ciclo_comercial_medible_y_escalable', 'lime'],
+        outcomes: [
+          ['Qué detecta', 'Qué campaña y mensaje generaron clientes reales', 'cyan'],
+          ['Qué hace', 'Retroalimenta tus anuncios para atraer mejores compradores', ''],
+          ['Beneficio', 'Crecimiento comercial predecible y medible mes a mes', 'lime'],
         ],
       },
     };
@@ -714,7 +734,8 @@ const processSteps = [
     const labelEl = document.getElementById('engine-input-label');
     const quoteEl = document.getElementById('engine-input-text');
     const waveEl = document.getElementById('engine-waveform');
-    const telEl = document.getElementById('engine-telemetry');
+    const outcomesEl = document.getElementById('engine-outcomes');
+    const techEl = document.getElementById('engine-tech-note');
     const linkEl = document.getElementById('engine-demo-link');
     const engineFrame = document.getElementById('vastto-engine');
 
@@ -735,21 +756,22 @@ const processSteps = [
       if (labelEl) labelEl.textContent = s.label;
       if (quoteEl) quoteEl.textContent = s.quote;
       if (waveEl) waveEl.hidden = !s.waveform;
+      if (techEl) techEl.textContent = s.tech;
       if (linkEl) {
         linkEl.setAttribute('href', s.demoHref);
         linkEl.textContent = s.demoText;
       }
-      if (telEl) {
-        const rows = telEl.querySelectorAll('.tel-row');
-        s.telemetry.forEach(([k, v, cls], idx) => {
+      if (outcomesEl) {
+        const rows = outcomesEl.querySelectorAll('.outcome-row');
+        s.outcomes.forEach(([k, v, cls], idx) => {
           const row = rows[idx];
           if (!row) return;
-          const keyNode = row.querySelector('.tel-key');
-          const valNode = row.querySelector('.tel-val');
-          if (keyNode) keyNode.textContent = k;
-          if (valNode) {
-            valNode.textContent = v;
-            valNode.className = cls ? `tel-val ${cls}` : 'tel-val';
+          const kNode = row.querySelector('.out-k');
+          const vNode = row.querySelector('.out-v');
+          if (kNode) kNode.textContent = k;
+          if (vNode) {
+            vNode.textContent = v;
+            vNode.className = cls ? `out-v ${cls}` : 'out-v';
           }
         });
       }
@@ -776,10 +798,46 @@ const processSteps = [
         if (paused) return;
         currentIdx = (currentIdx + 1) % order.length;
         renderStage(order[currentIdx]);
-      }, 4600);
+      }, 4800);
     }
 
-    // Real Serverless Lead Capture (/api/lead)
+    // 2. Cursor Spotlight Micro-interaction on Demo Product Tiles (React Bits pattern)
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (ev) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${ev.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${ev.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Bulletproof Scroll Reveal (IntersectionObserver)
+    const reveals = document.querySelectorAll('.v4-reveal');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: '0px 0px 90px 0px' }
+      );
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 60) {
+          el.classList.add('is-visible');
+        } else {
+          el.classList.add('v4-will-reveal');
+          observer.observe(el);
+        }
+      });
+    }
+
+    // 4. Real Serverless Lead Capture (/api/lead)
     const homeForm = document.getElementById('home-contact-form');
     const homeFeedback = document.getElementById('home-form-feedback');
     const homeBtn = document.getElementById('home-submit-btn');
@@ -852,57 +910,24 @@ const processSteps = [
   });
 </script>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = document.querySelectorAll('.v4-reveal');
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      reveals.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
-    );
-
-    reveals.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 60) {
-        el.classList.add('is-visible');
-      } else {
-        el.classList.add('v4-will-reveal');
-        observer.observe(el);
-      }
-    });
-  });
-</script>
-
 <style>
   /* =====================================================================
-     A. HERO STUDIO
+     A. HERO STUDIO — EDITORIAL AUTHORITY + ABOVE-THE-FOLD BALANCE
      ===================================================================== */
   .hero-studio {
     position: relative;
-    padding: 5.5rem 0 6rem 0;
+    padding: 4.25rem 0 4.75rem 0;
     border-bottom: 1px solid var(--border-subtle);
     overflow: hidden;
   }
 
-  .hero-vignette {
+  .hero-atmosphere {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 55% at 78% 18%, rgba(0, 229, 255, 0.085), transparent 65%),
-      radial-gradient(ellipse 40% 45% at 12% 85%, rgba(184, 255, 44, 0.045), transparent 60%),
-      linear-gradient(180deg, rgba(6, 7, 9, 0.25) 0%, rgba(6, 7, 9, 0.92) 100%);
+      radial-gradient(ellipse 58% 58% at 74% 24%, rgba(0, 229, 255, 0.095), transparent 64%),
+      radial-gradient(ellipse 36% 42% at 14% 82%, rgba(184, 255, 44, 0.04), transparent 58%),
+      linear-gradient(180deg, rgba(6, 7, 9, 0.15) 0%, rgba(6, 7, 9, 0.94) 100%);
     pointer-events: none;
   }
 
@@ -910,8 +935,8 @@ const processSteps = [
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 3.25rem;
     align-items: center;
   }
 
@@ -921,112 +946,102 @@ const processSteps = [
     max-width: 100%;
   }
 
-  .hero-meta-row {
+  .hero-kicker {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
     flex-wrap: wrap;
-    margin-bottom: 1.65rem;
+    margin-bottom: 1.45rem;
   }
 
   .studio-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-medium);
-    padding: 0.34rem 0.72rem;
+    padding: 0.32rem 0.68rem;
     border-radius: var(--radius-xs);
   }
 
   .hero-geo {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
     color: var(--text-muted);
   }
 
   .hero-headline {
-    font-size: clamp(2.65rem, 5.1vw, 4.45rem);
-    line-height: 1.02;
+    font-size: clamp(2.55rem, 4.7vw, 4.2rem);
+    line-height: 1.03;
     letter-spacing: -0.04em;
-    margin-bottom: 1.5rem;
-    color: #ffffff;
+    margin-bottom: 1.35rem;
+    color: #f7f8fa;
   }
 
-  .headline-accent {
+  .serif-accent {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: -0.01em;
     color: var(--accent-cyan);
   }
 
-  .headline-lime {
+  .headline-dot {
     color: var(--accent-lime);
   }
 
   .hero-sub {
-    font-size: 1.12rem;
+    font-size: 1.06rem;
     line-height: 1.65;
     color: var(--text-secondary);
-    max-width: 560px;
-    margin-bottom: 2.15rem;
+    max-width: 540px;
+    margin-bottom: 1.85rem;
   }
 
   .hero-cta-row {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.85rem;
     flex-wrap: wrap;
-    margin-bottom: 2.75rem;
+    margin-bottom: 1.9rem;
   }
 
-  .hero-specs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .spec-item {
+  .hero-proof-strip {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .spec-k {
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
+    font-size: 0.74rem;
     color: var(--text-muted);
   }
 
-  .spec-v {
-    font-family: var(--font-display);
-    font-size: 0.86rem;
-    font-weight: 600;
+  .hero-proof-strip strong {
     color: var(--text-primary);
+    font-weight: 600;
   }
 
-  /* HERO LIVE ENGINE */
-  .engine-frame {
-    background: #0a0c11;
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.95);
+  .proof-sep {
+    color: var(--text-dim);
   }
 
+  /* HERO SIMULATOR */
   .engine-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.7rem 1rem;
-    background: #0f121a;
+    gap: 0.65rem;
+    padding: 0.68rem 1rem;
+    background: #0f131c;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -1048,8 +1063,8 @@ const processSteps = [
 
   .engine-title {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-muted);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
     letter-spacing: 0.08em;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1058,13 +1073,13 @@ const processSteps = [
 
   .engine-mode-tag {
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: var(--accent-cyan);
     background: var(--accent-cyan-soft);
     border: 1px solid var(--accent-cyan-border);
-    padding: 0.16rem 0.45rem;
+    padding: 0.15rem 0.44rem;
     border-radius: 3px;
     flex-shrink: 0;
   }
@@ -1072,39 +1087,31 @@ const processSteps = [
   .engine-pipeline {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-bottom: 1px solid var(--border-subtle);
     background: #0c0f16;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .pipe-node {
     background: transparent;
     border: none;
     border-right: 1px solid var(--border-subtle);
-    padding: 0.75rem 0.5rem;
+    padding: 0.7rem 0.55rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.18rem;
+    gap: 0.15rem;
     cursor: pointer;
     text-align: left;
     transition: background var(--transition-fast);
   }
 
-  .pipe-node:last-child {
-    border-right: none;
-  }
-
-  .pipe-node:hover {
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .pipe-node.active {
-    background: rgba(0, 229, 255, 0.07);
-  }
+  .pipe-node:last-child { border-right: none; }
+  .pipe-node:hover { background: rgba(255, 255, 255, 0.03); }
+  .pipe-node.active { background: rgba(0, 229, 255, 0.08); }
 
   .pipe-num {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: var(--text-muted);
   }
 
@@ -1115,19 +1122,17 @@ const processSteps = [
 
   .pipe-name {
     font-family: var(--font-display);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-secondary);
+    line-height: 1.2;
   }
 
-  .pipe-node.active .pipe-name {
-    color: #ffffff;
-  }
+  .pipe-node.active .pipe-name { color: #ffffff; }
 
   .engine-progress-track {
     height: 2px;
     background: rgba(255, 255, 255, 0.06);
-    width: 100%;
   }
 
   .engine-progress-fill {
@@ -1138,10 +1143,10 @@ const processSteps = [
   }
 
   .engine-viewport {
-    padding: 1.35rem;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .engine-status-row {
@@ -1154,74 +1159,92 @@ const processSteps = [
 
   .engine-channel {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--accent-cyan);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
-  .engine-latency {
+  .engine-badge {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
+    font-weight: 700;
     color: var(--accent-lime);
     background: var(--accent-lime-soft);
     border: 1px solid var(--accent-lime-border);
-    padding: 0.16rem 0.48rem;
+    padding: 0.14rem 0.45rem;
     border-radius: 3px;
   }
 
-  .engine-event-card {
-    background: #10141d;
+  .engine-scenario-card {
+    background: #111622;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 1rem;
+    padding: 0.95rem 1rem;
   }
 
-  .event-label {
+  .scenario-head {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.1em;
     color: var(--text-muted);
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.4rem;
   }
 
-  .event-quote {
-    font-size: 0.92rem;
-    color: var(--text-primary);
-    line-height: 1.55;
+  .scenario-quote {
+    font-size: 0.94rem;
+    color: #f4f6fa;
+    line-height: 1.52;
     margin: 0;
   }
 
-  .engine-waveform[hidden] {
-    display: none !important;
-  }
+  .engine-waveform[hidden] { display: none !important; }
 
   .engine-waveform {
-    margin-top: 0.85rem;
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-subtle);
+    gap: 0.6rem;
   }
 
-  .engine-waveform span {
-    width: 3px;
-    height: 16px;
+  .wave-play {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     background: var(--accent-lime);
-    border-radius: 2px;
-    animation: eq-bounce 1.1s ease-in-out infinite alternate;
+    color: #060709;
+    font-size: 0.68rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .engine-waveform span:nth-child(2n) { animation-delay: 0.18s; height: 22px; background: var(--accent-cyan); }
-  .engine-waveform span:nth-child(3n) { animation-delay: 0.35s; height: 11px; }
-  .engine-waveform span:nth-child(5n) { animation-delay: 0.52s; height: 20px; }
+  .wave-bars {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    height: 20px;
+  }
+
+  .wave-bars span {
+    width: 3px;
+    height: 14px;
+    background: var(--accent-cyan);
+    border-radius: 2px;
+    animation: eq-bounce 1.05s ease-in-out infinite alternate;
+  }
+
+  .wave-bars span:nth-child(2n) { animation-delay: 0.18s; height: 20px; background: var(--accent-lime); }
+  .wave-bars span:nth-child(3n) { animation-delay: 0.34s; height: 10px; }
 
   .wave-time {
     margin-left: auto;
     font-family: var(--font-mono);
     font-style: normal;
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: var(--accent-cyan);
   }
 
@@ -1230,51 +1253,53 @@ const processSteps = [
     to { transform: scaleY(1); }
   }
 
-  .engine-telemetry {
+  .engine-outcomes {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    background: #07090d;
+    gap: 0.48rem;
+    background: #07090e;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.85rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+    padding: 0.85rem 0.95rem;
   }
 
-  .tel-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .outcome-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
     gap: 0.75rem;
-    flex-wrap: wrap;
+    align-items: baseline;
+    font-size: 0.82rem;
   }
 
-  .tel-key {
+  .out-k {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
   }
 
-  .tel-val {
+  .out-v {
     color: var(--text-primary);
-    font-weight: 500;
-    word-break: break-word;
+    line-height: 1.4;
   }
 
-  .tel-val.cyan { color: var(--accent-cyan); }
-  .tel-val.lime { color: var(--accent-lime); }
+  .out-v.cyan { color: var(--accent-cyan); font-weight: 600; }
+  .out-v.lime { color: var(--accent-lime); font-weight: 600; }
 
-  .engine-footer-bar {
+  .engine-tech-strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-top: 0.5rem;
+    padding-top: 0.55rem;
     border-top: 1px solid var(--border-subtle);
     flex-wrap: wrap;
   }
 
-  .engine-footnote {
-    font-size: 0.74rem;
+  .tech-meta {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
     color: var(--text-muted);
   }
 
@@ -1283,36 +1308,31 @@ const processSteps = [
     font-size: 0.74rem;
     font-weight: 600;
     color: var(--accent-cyan);
+    white-space: nowrap;
   }
 
-  .engine-open-link:hover {
-    color: var(--accent-lime);
-  }
+  .engine-open-link:hover { color: var(--accent-lime); }
 
   /* =====================================================================
-     SECTION HEADERS (ASYMMETRIC EDITORIAL)
+     SHARED ASYMMETRIC HEADERS
      ===================================================================== */
-  .studio-section-bordered {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
   .section-head-asymmetric {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 2.5rem;
     align-items: end;
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
   }
 
   .section-display-title {
-    margin-top: 0.75rem;
-    font-size: clamp(2rem, 3.8vw, 3.1rem);
-    line-height: 1.05;
+    margin-top: 0.65rem;
+    font-size: clamp(1.95rem, 3.6vw, 2.95rem);
+    line-height: 1.06;
     letter-spacing: -0.035em;
   }
 
   .section-head-copy {
-    font-size: 1.02rem;
+    font-size: 1rem;
     color: var(--text-secondary);
     margin: 0;
   }
@@ -1320,131 +1340,114 @@ const processSteps = [
   .section-head-right {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.8rem;
     align-items: flex-start;
   }
 
   .inline-studio-link {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--accent-lime);
     letter-spacing: 0.04em;
   }
 
-  .inline-studio-link:hover {
-    color: var(--accent-cyan);
-  }
+  .inline-studio-link:hover { color: var(--accent-cyan); }
 
   /* =====================================================================
-     B. CAPACIDADES — 3 PILLARS
+     B. CAPACIDADES — OPEN ARCHITECTURAL LEDGER (NO REPETITIVE BOXES)
      ===================================================================== */
-  .pillars-stack {
-    display: flex;
-    flex-direction: column;
+  .ledger-section {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .editorial-ledger {
     border-top: 1px solid var(--border-medium);
   }
 
-  .pillar-row {
+  .ledger-row {
     display: grid;
-    grid-template-columns: 0.75fr 1.35fr 1.25fr;
+    grid-template-columns: 110px minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 2.5rem;
-    padding: 2.75rem 0;
+    padding: 2.5rem 0 2.5rem 1.25rem;
     border-bottom: 1px solid var(--border-subtle);
+    border-left: 2px solid transparent;
     align-items: start;
-    transition: background var(--transition-fast);
+    transition: border-left-color var(--transition-normal), background-color var(--transition-normal);
   }
 
-  .pillar-index-col {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  .ledger-row:hover {
+    border-left-color: var(--accent-lime);
+    background: linear-gradient(90deg, rgba(184, 255, 44, 0.03), transparent 45%);
   }
 
-  .pillar-num {
-    font-family: var(--font-mono);
-    font-size: 2.3rem;
+  .ledger-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 3.8vw, 3.3rem);
     font-weight: 700;
-    line-height: 1;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.16);
+    transition: color var(--transition-normal);
+  }
+
+  .ledger-row:hover .ledger-num {
     color: var(--accent-cyan);
-    letter-spacing: -0.04em;
   }
 
-  .pillar-tagline {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
-
-  .pillar-title {
-    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  .ledger-title-col h3 {
+    font-size: clamp(1.4rem, 2.1vw, 1.8rem);
     color: #ffffff;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.65rem;
   }
 
-  .pillar-summary {
-    font-size: 0.98rem;
-    margin-bottom: 1.35rem;
+  .ledger-title-col p {
+    font-size: 0.96rem;
+    margin-bottom: 1.2rem;
+    max-width: 460px;
   }
 
-  .pillar-links {
+  .ledger-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
-  .pillar-chip-link {
+  .ledger-link-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.32rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-medium);
-    padding: 0.36rem 0.7rem;
+    padding: 0.34rem 0.65rem;
     border-radius: var(--radius-xs);
   }
 
-  .pillar-chip-link:hover {
-    border-color: var(--accent-lime);
-    color: var(--accent-lime);
-    background: var(--accent-lime-soft);
+  .ledger-link-pill:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-soft);
   }
 
-  .pillar-list-col {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.35rem 1.5rem;
-  }
-
-  .pillar-list-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    color: var(--accent-lime);
-    margin-bottom: 0.85rem;
-  }
-
-  .pillar-ul {
+  .ledger-bullets-col ul {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.7rem;
+    padding-top: 0.25rem;
   }
 
-  .pillar-ul li {
-    font-size: 0.88rem;
+  .ledger-bullets-col li {
+    font-size: 0.9rem;
     color: var(--text-secondary);
     line-height: 1.5;
-    padding-left: 1rem;
+    padding-left: 1.1rem;
     position: relative;
   }
 
-  .pillar-ul li::before {
+  .ledger-bullets-col li::before {
     content: '—';
     position: absolute;
     left: 0;
@@ -1452,10 +1455,10 @@ const processSteps = [
   }
 
   /* =====================================================================
-     C. DEMOSTRACIONES — BENTO PROTAGONISTA
+     C. DEMOSTRACIONES — PRODUCT SHOWCASE STAGE (DOT MATRIX + SPOTLIGHT)
      ===================================================================== */
-  .demos-showcase-section {
-    background: #080a0f;
+  .demos-stage {
+    background-color: #090c13;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -1465,121 +1468,136 @@ const processSteps = [
     gap: 1.25rem;
   }
 
-  .demo-tile {
-    grid-column: span 4;
-    background: #0d1017;
+  .product-tile {
+    position: relative;
+    background: #0d111a;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 1.5rem;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-    transition: border-color var(--transition-normal), transform var(--transition-normal), background-color var(--transition-normal);
+    gap: 1.1rem;
+    overflow: hidden;
+    transition: border-color var(--transition-normal), transform var(--transition-normal), box-shadow var(--transition-normal);
   }
 
-  .demo-tile-wide {
-    grid-column: span 7;
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.09), transparent 65%);
+    opacity: 0;
+    transition: opacity 280ms ease;
+    pointer-events: none;
   }
 
-  .demo-tile-accent {
-    grid-column: span 5;
-  }
+  .spotlight-card:hover::before { opacity: 1; }
 
-  .demo-tile-crm {
-    grid-column: span 12;
-  }
-
-  .demo-tile:hover {
-    border-color: var(--accent-cyan);
+  .product-tile:hover {
+    border-color: var(--accent-cyan-border);
     transform: translateY(-3px);
-    background: #111621;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
   }
 
-  .demo-tile-head {
+  .tile-span-7 { grid-column: span 7; }
+  .tile-span-5 { grid-column: span 5; }
+  .tile-span-12 { grid-column: span 12; }
+  .tile-span-4 { grid-column: span 4; }
+
+  .product-window {
+    background: #07090f;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .pw-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #0f1420;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .demo-code {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--accent-cyan);
+  .pw-dots {
+    display: flex;
+    gap: 4px;
   }
 
-  .demo-arrow {
+  .pw-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: block;
+  }
+
+  .pw-title {
     font-family: var(--font-mono);
-    font-size: 0.95rem;
+    font-size: 0.66rem;
     color: var(--text-muted);
-    transition: transform var(--transition-fast), color var(--transition-fast);
   }
 
-  .demo-tile:hover .demo-arrow {
-    color: var(--accent-lime);
-    transform: translate(2px, -2px);
+  .pw-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.12rem 0.4rem;
+    border-radius: 3px;
   }
 
-  .demo-tile h3 {
-    font-size: 1.25rem;
-    color: #ffffff;
+  .pw-badge.lime { background: var(--accent-lime-soft); color: var(--accent-lime); }
+  .pw-badge.cyan { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+
+  .pw-body {
+    padding: 0.9rem;
   }
 
-  .demo-tile > p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    margin: 0;
-  }
-
-  /* Mini UI Previews inside Demo Cards */
-  .demo-preview-ui {
-    background: #07090e;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 0.95rem;
-  }
-
-  .ui-whatsapp {
+  /* WhatsApp Product UI */
+  .pw-whatsapp {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
-  .mini-audio-bar {
+  .wa-bubble-in {
+    background: #121826;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .wa-audio-row {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    background: #101521;
-    padding: 0.5rem 0.75rem;
-    border-radius: var(--radius-xs);
-    border: 1px solid rgba(184, 255, 44, 0.2);
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
   }
 
-  .mini-play {
-    font-size: 0.72rem;
-    color: #060709;
-    background: var(--accent-lime);
+  .wa-play-btn {
     width: 22px;
     height: 22px;
     border-radius: 50%;
+    background: var(--accent-lime);
+    color: #060709;
+    font-size: 0.66rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
 
-  .mini-bars {
+  .wa-bars {
     display: flex;
     align-items: center;
-    gap: 4px;
-    height: 22px;
+    gap: 3.5px;
+    height: 20px;
     flex: 1;
   }
 
-  .mini-bars i {
+  .wa-bars i {
     display: block;
     width: 3px;
     height: var(--h);
@@ -1587,470 +1605,504 @@ const processSteps = [
     border-radius: 2px;
   }
 
-  .mini-dur {
+  .wa-time {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
   }
 
-  .mini-transcript {
-    font-size: 0.82rem;
-  }
-
-  .mini-tag-lime {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    color: var(--accent-lime);
-    margin-bottom: 0.25rem;
-    letter-spacing: 0.08em;
-  }
-
-  .mini-transcript p {
-    font-size: 0.82rem;
-    color: var(--text-primary);
-    line-height: 1.45;
+  .wa-trans {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
     margin: 0;
   }
 
-  .ui-ads {
+  .wa-bubble-out {
+    background: rgba(184, 255, 44, 0.06);
+    border: 1px solid rgba(184, 255, 44, 0.24);
+    border-radius: 6px;
+    padding: 0.65rem 0.75rem;
+    align-self: flex-end;
+    max-width: 92%;
+  }
+
+  .wa-ai-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--accent-lime);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+
+  .wa-bubble-out p {
+    font-size: 0.8rem;
+    color: #f4f6fa;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* Ads UI */
+  .pw-ads {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
   }
 
-  .mini-ads-row {
+  .ads-stat-row {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.42rem 0.6rem;
-    background: #10141e;
-    border-radius: var(--radius-xs);
+    padding: 0.52rem 0.68rem;
+    background: #101521;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
     color: var(--text-secondary);
   }
 
-  .mini-pill-amber { color: #fcd34d; }
-  .mini-pill-cyan { color: var(--accent-cyan); }
-  .mini-pill-lime { color: var(--accent-lime); }
+  .pill-amber { color: #fcd34d; font-weight: 600; }
+  .pill-cyan { color: var(--accent-cyan); font-weight: 600; }
+  .pill-lime { color: var(--accent-lime); font-weight: 600; }
 
-  .ui-kanban {
+  /* CRM Horizontal Split */
+  .crm-split-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .crm-cta-text {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent-lime);
+    font-weight: 600;
+  }
+
+  .pw-kanban {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.65rem;
   }
 
-  .mini-col {
-    background: #0c1018;
+  .kb-col {
+    background: #0c1019;
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-xs);
+    border-radius: 5px;
     padding: 0.6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .mini-col-h {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-  }
-
-  .mini-col-h.cyan { color: var(--accent-cyan); }
-  .mini-col-h.lime { color: var(--accent-lime); }
-
-  .mini-card {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    background: #131926;
-    border: 1px solid var(--border-subtle);
-    padding: 0.4rem 0.55rem;
-    border-radius: 3px;
-  }
-
-  .mini-card.active {
-    border-color: var(--accent-cyan-border);
-    color: #ffffff;
-  }
-
-  .mini-card.done {
-    border-color: var(--accent-lime-border);
-    color: var(--accent-lime);
-  }
-
-  .ui-compact {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
   }
 
-  .mini-kv {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .kb-head {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-  }
-
-  .mini-kv span {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
-  .mini-kv strong {
-    color: var(--text-primary);
-    font-weight: 600;
-    text-align: right;
-  }
+  .kb-head.cyan { color: var(--accent-cyan); }
+  .kb-head.lime { color: var(--accent-lime); }
 
-  /* =====================================================================
-     D. PROYECTOS PROPIOS
-     ===================================================================== */
-  .projects-editorial {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .project-feature-card {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 2.5rem;
-    align-items: center;
-    background: #0c0f16;
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-md);
-    padding: 2.5rem;
-  }
-
-  .project-feature-copy h3 {
-    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
-    margin: 0.9rem 0 0.85rem 0;
-    color: #ffffff;
-  }
-
-  .project-feature-copy p {
-    font-size: 0.98rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .project-spec-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .spec-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
-    color: var(--accent-cyan);
-    margin-bottom: 0.3rem;
-  }
-
-  .spec-value {
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  .project-visual-mock {
-    background: #07090d;
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-  }
-
-  .mock-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.65rem 0.95rem;
-    background: #0f131c;
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    font-size: 0.7rem;
-  }
-
-  .mock-status {
-    color: var(--accent-lime);
-    font-weight: 700;
-  }
-
-  .mock-body {
-    padding: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .mock-line {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0.65rem;
-    background: rgba(255, 255, 255, 0.02);
+  .kb-item {
+    background: #131927;
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
-  }
-
-  .m-dim { color: var(--text-muted); }
-  .mock-line strong { color: #ffffff; min-width: 96px; }
-  .m-cyan { color: var(--accent-cyan); }
-  .m-lime { color: var(--accent-lime); }
-  .m-text { color: var(--text-secondary); }
-
-  .projects-secondary-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .project-sub-card {
-    background: #0b0e14;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 2rem;
+    padding: 0.45rem 0.55rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.12rem;
   }
 
-  .project-sub-top {
+  .kb-item strong { font-size: 0.76rem; color: #ffffff; }
+  .kb-item span { font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); }
+  .kb-item.active { border-color: var(--accent-cyan-border); }
+  .kb-item.done { border-color: var(--accent-lime-border); }
+  .kb-item.done strong { color: var(--accent-lime); }
+
+  /* Compact Vertical UIs */
+  .mini-vertical-ui {
+    background: #07090f;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .mv-row {
+    display: flex;
     justify-content: space-between;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .project-stack-mini {
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-muted);
+    font-size: 0.68rem;
   }
 
-  .project-sub-card h3 {
-    font-size: 1.45rem;
-    color: #ffffff;
+  .mv-row span { color: var(--text-muted); }
+  .mv-row strong { color: var(--text-primary); text-align: right; }
+
+  .product-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
   }
 
-  .project-sub-card p {
-    font-size: 0.94rem;
-    margin: 0;
-    flex: 1;
-  }
-
-  .project-sub-card code {
+  .demo-code {
     font-family: var(--font-mono);
-    font-size: 0.84em;
+    font-size: 0.68rem;
+    font-weight: 600;
     color: var(--accent-cyan);
-    background: rgba(0, 229, 255, 0.08);
-    padding: 0.1rem 0.35rem;
-    border-radius: 3px;
+    letter-spacing: 0.08em;
   }
 
-  .project-sub-foot {
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
+  .demo-arrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
     color: var(--text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
   }
 
-  /* =====================================================================
-     E. PRESENTACIÓN DEL ESTUDIO
-     ===================================================================== */
-  .studio-manifesto-section {
-    background: #080a0f;
-    border-bottom: 1px solid var(--border-subtle);
+  .product-tile:hover .demo-arrow {
+    color: var(--accent-lime);
+    transform: translate(2px, -2px);
   }
 
-  .studio-split {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 3.5rem;
-    align-items: start;
+  .product-meta h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
   }
 
-  .studio-lead {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    margin: 1.25rem 0 0.85rem 0;
-  }
-
-  .studio-body-copy {
-    font-size: 0.96rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .studio-principles {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .principle-item {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    font-size: 0.92rem;
+  .product-meta p {
+    font-size: 0.88rem;
     color: var(--text-secondary);
-  }
-
-  .principle-item strong {
-    color: #ffffff;
-  }
-
-  .p-mark {
-    font-family: var(--font-mono);
-    color: var(--accent-lime);
-    font-weight: 700;
-  }
-
-  .studio-links-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-
-  .process-header-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--accent-cyan);
-    margin-bottom: 1rem;
-  }
-
-  .process-grid-4 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .process-cell {
-    background: #0d1017;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.4rem;
-  }
-
-  .process-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent-lime);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .process-cell h4 {
-    font-size: 1.08rem;
-    color: #ffffff;
-    margin-bottom: 0.45rem;
-  }
-
-  .process-cell p {
-    font-size: 0.86rem;
     line-height: 1.5;
     margin: 0;
   }
 
   /* =====================================================================
-     F. CTA FINAL + FORMULARIO
+     D. PROYECTOS — BAND EDITORIAL CONTRASTADA
      ===================================================================== */
-  .final-cta-section {
-    background: radial-gradient(ellipse 65% 55% at 15% 50%, rgba(0, 229, 255, 0.06), transparent 65%);
+  .projects-editorial-band {
+    background: #0b0e15;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .final-cta-grid {
+  .proj-hero-split {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.75rem;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-medium);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .proj-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .proj-index {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .proj-hero-left h3 {
+    font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+  }
+
+  .proj-hero-left p {
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .proj-tech-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .proj-tech-line span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    padding: 0.24rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  .pv-window {
+    background: #07090f;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .pv-grid {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pv-step {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.8rem;
+    background: #0e121c;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+
+  .pv-n {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+  }
+
+  .pv-step strong {
+    display: block;
+    font-size: 0.86rem;
+    color: #ffffff;
+  }
+
+  .pv-step small {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .proj-duo-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-top: 2.25rem;
+  }
+
+  .proj-duo-item h3 {
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+  }
+
+  .proj-duo-item p {
+    font-size: 0.94rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .proj-duo-item code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-soft);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+  }
+
+  /* =====================================================================
+     E. EL ESTUDIO — MANIFIESTO + RAIL HORIZONTAL
+     ===================================================================== */
+  .studio-band {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .manifesto-top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3.25rem;
+  }
+
+  .manifesto-lead {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+    margin-bottom: 1.1rem;
+  }
+
+  .manifesto-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .manifesto-pillars strong {
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+    margin-right: 0.35rem;
+  }
+
+  .manifesto-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .method-rail {
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .method-rail-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-cyan);
+    margin-bottom: 1.5rem;
+  }
+
+  .method-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .method-dot-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .method-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #060709;
+    background: var(--accent-lime);
+    padding: 0.18rem 0.45rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .method-line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--border-medium), transparent);
+  }
+
+  .method-node h4 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+  }
+
+  .method-node p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* =====================================================================
+     F. CTA FINAL — CANVAS ESCULTÓRICO
+     ===================================================================== */
+  .final-canvas-section {
+    padding: 5.5rem 0;
+  }
+
+  .final-canvas {
+    background:
+      radial-gradient(ellipse 65% 75% at 0% 0%, rgba(0, 229, 255, 0.085), transparent 60%),
+      radial-gradient(ellipse 45% 55% at 100% 100%, rgba(184, 255, 44, 0.05), transparent 60%),
+      #0a0d14;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 3rem;
     align-items: start;
   }
 
-  .final-cta-title {
-    margin-top: 0.8rem;
-    font-size: clamp(2rem, 3.6vw, 3rem);
+  .final-canvas-title {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
     line-height: 1.06;
     margin-bottom: 1rem;
   }
 
-  .final-cta-desc {
-    font-size: 1rem;
-    margin-bottom: 2rem;
+  .final-canvas-desc {
+    font-size: 0.98rem;
+    margin-bottom: 1.85rem;
   }
 
-  .final-direct-stack {
+  .final-direct-actions {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    max-width: 420px;
+    max-width: 410px;
   }
 
   .final-form-panel {
-    background: #0c0f16;
-    border: 1px solid var(--border-medium);
+    background: #06080d;
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 2rem;
+    padding: 1.75rem;
   }
 
   .form-panel-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 1rem;
-    margin-bottom: 1.35rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.2rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
   .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 1.05rem;
+    gap: 0.95rem;
   }
 
   .form-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.32rem;
   }
 
   .form-group label {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-secondary);
-    letter-spacing: 0.04em;
   }
 
   .form-input {
     width: 100%;
-    background: #07090e;
+    background: #0c1018;
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-xs);
-    padding: 0.72rem 0.85rem;
+    padding: 0.68rem 0.82rem;
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-size: 0.92rem;
-    transition: border-color var(--transition-fast);
+    font-size: 0.9rem;
   }
 
   .form-input:focus {
@@ -2061,51 +2113,22 @@ const processSteps = [
   .consent-label {
     display: flex;
     align-items: flex-start;
-    gap: 0.55rem;
-    font-size: 0.8rem;
+    gap: 0.5rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
     cursor: pointer;
     line-height: 1.45;
   }
 
-  .consent-label input {
-    margin-top: 0.2rem;
-  }
-
-  .consent-label a {
-    color: var(--accent-cyan);
-    text-decoration: underline;
-  }
+  .consent-label input { margin-top: 0.2rem; }
+  .consent-label a { color: var(--accent-cyan); text-decoration: underline; }
 
   /* =====================================================================
-     RESPONSIVE BREAKPOINTS (1024px / 768px / 390px / 375px)
+     REVEAL & RESPONSIVE
      ===================================================================== */
-  @media (max-width: 1080px) {
-    .hero-grid,
-    .section-head-asymmetric,
-    .project-feature-card,
-    .studio-split,
-    .final-cta-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.25rem;
-    }
-
-    .pillar-row {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .demo-tile,
-    .demo-tile-wide,
-    .demo-tile-accent,
-    .demo-tile-crm {
-      grid-column: span 6;
-    }
-  }
-
   .v4-will-reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
     transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
   }
 
@@ -2114,69 +2137,91 @@ const processSteps = [
     transform: translateY(0);
   }
 
+  @media (max-width: 1080px) {
+    .hero-grid,
+    .section-head-asymmetric,
+    .proj-hero-split,
+    .manifesto-top,
+    .final-canvas,
+    .crm-split-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .ledger-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      padding-left: 0.85rem;
+    }
+
+    .tile-span-7,
+    .tile-span-5,
+    .tile-span-12,
+    .tile-span-4 {
+      grid-column: span 6;
+    }
+
+    .method-track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 768px) {
     .hero-studio {
-      padding: 2.75rem 0 3.75rem 0;
+      padding: 2.75rem 0 3.5rem 0;
     }
 
     .hero-headline {
-      font-size: clamp(2.1rem, 8.2vw, 2.85rem);
-      line-height: 1.05;
+      font-size: clamp(2.15rem, 8.2vw, 2.9rem);
     }
 
     .hero-sub {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       max-width: 100%;
     }
 
     .hero-cta-row {
       flex-direction: column;
       align-items: stretch;
-      margin-bottom: 2rem;
     }
 
-    .hero-cta-row .btn {
-      width: 100%;
-    }
-
-    .hero-specs {
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
+    .hero-cta-row .btn { width: 100%; }
 
     .engine-pipeline {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .pipe-node {
-      border-bottom: 1px solid var(--border-subtle);
+    .pipe-node { border-bottom: 1px solid var(--border-subtle); }
+
+    .outcome-row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
     }
 
     .demos-bento {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .demo-tile,
-    .demo-tile-wide,
-    .demo-tile-accent,
-    .demo-tile-crm {
+    .tile-span-7,
+    .tile-span-5,
+    .tile-span-12,
+    .tile-span-4 {
       grid-column: span 1;
     }
 
-    .ui-kanban {
-      grid-template-columns: 1fr;
-    }
-
-    .projects-secondary-grid,
-    .project-spec-grid,
-    .process-grid-4,
+    .pw-kanban,
+    .proj-duo-strip,
+    .method-track,
     .form-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .project-feature-card,
-    .final-form-panel {
+    .final-canvas {
       padding: 1.5rem;
+    }
+
+    .final-form-panel {
+      padding: 1.25rem;
     }
   }
 </style>

@@ -3,7 +3,7 @@
    Graphite Architecture · Electric Cyan · Selective Acid Lime
    ============================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   /* 1. Color Tokens — Deep Graphite Surfaces */
@@ -45,6 +45,7 @@
 
   /* 5. Typography Families */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -556,6 +557,51 @@ p {
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0.85;
+}
+
+/* Animated Studio Border Beam (Magic UI inspired, pure CSS) */
+@keyframes beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.studio-beam-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.studio-beam-frame::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 255deg,
+    rgba(0, 229, 255, 0.75) 295deg,
+    rgba(184, 255, 44, 0.85) 330deg,
+    transparent 360deg
+  );
+  animation: beam-spin 9s linear infinite;
+  z-index: -1;
+}
+
+.studio-beam-inner {
+  background: #0a0c12;
+  border-radius: calc(var(--radius-lg) - 1px);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* Dot Matrix Surface for Showcase Contrast */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .v4-reveal {

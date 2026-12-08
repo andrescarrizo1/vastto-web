@@ -26,36 +26,40 @@ import { SITE_NAME, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../co
           <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </a>
         <div class="dropdown-menu">
-          <a href="/marketing-digital" class="dropdown-item">
-            <span class="item-code">01</span>
-            <div>
-              <span class="item-title">Captación &amp; SEO Técnico</span>
-              <span class="item-desc">Posicionamiento, Meta/Google Ads y conversión</span>
+          <div class="dropdown-group">
+            <a href="/marketing-digital" class="dropdown-item">
+              <span class="item-code">01</span>
+              <div>
+                <span class="item-title">Captación y crecimiento digital</span>
+                <span class="item-desc">SEO técnico, Meta/Google Ads y analítica real</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-group">
+            <a href="/automatizacion" class="dropdown-item">
+              <span class="item-code">02</span>
+              <div>
+                <span class="item-title">Automatización e inteligencia artificial</span>
+                <span class="item-desc">WhatsApp con audios IA, agentes y flujos comerciales</span>
+              </div>
+            </a>
+            <div class="dropdown-sublinks">
+              <a href="/automatizacion">Automatización</a>
+              <span>·</span>
+              <a href="/inteligencia-artificial">Agentes IA</a>
             </div>
-          </a>
-          <a href="/automatizacion" class="dropdown-item">
-            <span class="item-code">02</span>
-            <div>
-              <span class="item-title">Automatización de Procesos</span>
-              <span class="item-desc">WhatsApp, leads, pedidos y flujos comerciales</span>
-            </div>
-          </a>
-          <a href="/inteligencia-artificial" class="dropdown-item">
-            <span class="item-code">03</span>
-            <div>
-              <span class="item-title">Inteligencia Artificial &amp; Agentes</span>
-              <span class="item-desc">Audios IA, triaje semántico y MCP</span>
-            </div>
-          </a>
-          <a href="/desarrollo" class="dropdown-item">
-            <span class="item-code">04</span>
-            <div>
-              <span class="item-title">Software &amp; Sistemas CRM</span>
-              <span class="item-desc">Webs a medida, APIs y arquitectura comercial</span>
-            </div>
-          </a>
+          </div>
+          <div class="dropdown-group">
+            <a href="/desarrollo" class="dropdown-item">
+              <span class="item-code">03</span>
+              <div>
+                <span class="item-title">Software y sistemas comerciales</span>
+                <span class="item-desc">Webs a medida, CRM y soluciones por industria</span>
+              </div>
+            </a>
+          </div>
           <div class="dropdown-divider"></div>
-          <a href="/servicios" class="dropdown-all">Ver arquitectura completa de servicios →</a>
+          <a href="/servicios" class="dropdown-all">Ver mapa completo de capacidades →</a>
         </div>
       </div>
 
@@ -100,12 +104,12 @@ import { SITE_NAME, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../co
   <!-- Drawer Móvil -->
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-nav-links">
-      <div class="mobile-group-title">01 // Capacidades</div>
-      <a href="/servicios" class="mobile-nav-item">Arquitectura de Servicios</a>
-      <a href="/marketing-digital" class="mobile-nav-item">Captación, SEO &amp; Meta Ads</a>
-      <a href="/automatizacion" class="mobile-nav-item">Automatización de Procesos</a>
-      <a href="/inteligencia-artificial" class="mobile-nav-item">Inteligencia Artificial &amp; Agentes</a>
-      <a href="/desarrollo" class="mobile-nav-item">Software &amp; Sistemas CRM</a>
+      <div class="mobile-group-title">01 // Tres Áreas de Capacidades</div>
+      <a href="/marketing-digital" class="mobile-nav-item">01 · Captación y crecimiento digital</a>
+      <a href="/automatizacion" class="mobile-nav-item">02 · Automatización e inteligencia artificial</a>
+      <a href="/inteligencia-artificial" class="mobile-nav-item mobile-nav-sub">↳ Inteligencia Artificial &amp; Agentes</a>
+      <a href="/desarrollo" class="mobile-nav-item">03 · Software y sistemas comerciales</a>
+      <a href="/servicios" class="mobile-nav-item">Mapa completo de servicios</a>
 
       <div class="mobile-group-title" style="margin-top: 1.35rem;">02 // Demos &amp; Estudio</div>
       <a href="/demos" class="mobile-nav-item">Centro de Demostraciones en Vivo</a>
@@ -265,6 +269,24 @@ import { SITE_NAME, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../co
 
   .dropdown-item:hover {
     background: rgba(255, 255, 255, 0.05);
+  }
+
+  .dropdown-sublinks {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.75rem 0.45rem 2.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .dropdown-sublinks a {
+    color: var(--accent-cyan);
+  }
+
+  .dropdown-sublinks a:hover {
+    color: var(--accent-lime);
   }
 
   .item-code {
