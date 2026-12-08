@@ -140,7 +140,7 @@ import { FOUNDER_NAME, FOUNDER_LOCATION, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL
                     fb.style.background = 'rgba(16,185,129,0.12)';
                     fb.style.border = '1px solid rgba(16,185,129,0.4)';
                     fb.style.color = '#6ee7b7';
-                    fb.innerHTML = `<strong>✓ ${data.message}</strong> (Ref: <code>${data.lead_id || 'OK'}</code>)<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar también por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Abrir en mi correo</a></div>`;
+                    fb.innerHTML = `<strong>✓ ${data.message}</strong> (Ref: <code>${data.lead_id || 'OK'}</code>)<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492604033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar también por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Abrir en mi correo</a></div>`;
                   }
                   form.reset();
                 } catch (err: any) {
@@ -149,7 +149,7 @@ import { FOUNDER_NAME, FOUNDER_LOCATION, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL
                     fb.style.background = 'rgba(245,158,11,0.12)';
                     fb.style.border = '1px solid rgba(245,158,11,0.4)';
                     fb.style.color = '#fcd34d';
-                    fb.innerHTML = `<strong>No se pudo conectar el endpoint automático (${err?.message || 'offline'}).</strong> Enviá tu consulta en 1 clic:<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Enviar por Email</a></div>`;
+                    fb.innerHTML = `<strong>No se pudo conectar el endpoint automático (${err?.message || 'offline'}).</strong> Enviá tu consulta en 1 clic:<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492604033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Enviar por Email</a></div>`;
                   }
                 } finally {
                   if (btn) { btn.disabled = false; btn.textContent = 'Enviar Solicitud de Diagnóstico'; }

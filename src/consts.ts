@@ -15,8 +15,8 @@ export const GITHUB_URL = 'https://github.com/andrescarrizo1';
 
 // Configuración Oficial de WhatsApp Comercial
 // Número personal autorizado por Andrés Carrizo para atención comercial directa
-export const WHATSAPP_NUMBER = '5492406033660';
-export const WHATSAPP_DISPLAY = '+54 9 240 6033660';
+export const WHATSAPP_NUMBER = '5492604033660';
+export const WHATSAPP_DISPLAY = '+54 9 260 4033660';
 export const WHATSAPP_ENABLED = true;
 
 /**
