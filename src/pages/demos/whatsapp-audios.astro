@@ -1,0 +1,274 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
+---
+
+<Layout
+  title="Demo Bot de Ventas WhatsApp con Reconocimiento de Audios IA | VASTTO"
+  description="Demostración interactiva DEMO de un agente de ventas por WhatsApp que transcribe notas de voz (Speech-to-Text), resuelve objeciones y cierra ventas con agenda o link de pago."
+>
+  <section class="section bg-tech-grid" style="padding-top: 3.5rem; padding-bottom: 4.5rem;">
+    <div class="container">
+      <div style="text-align:center; max-width:820px; margin:0 auto 2.25rem auto;">
+        <span class="badge badge-demo" style="margin-bottom:0.65rem;">DEMO INTERACTIVA • WHATSAPP AUDIOS + CIERRE IA • DATOS SINTÉTICOS</span>
+        <h1 style="font-size:clamp(1.75rem, 3vw, 2.55rem); margin:0;">Bot de Ventas WhatsApp que Escucha Audios hasta el Cierre</h1>
+        <p style="color:var(--text-secondary); margin-top:0.6rem; font-size:1rem; line-height:1.6;">
+          En Argentina la mayoría de los clientes mandan audios de 30 a 60 segundos. Probá cómo un agente IA transcribe la nota de voz en segundos, detecta objeciones de precio o envío, responde de forma natural y cierra la operación con <strong>link de pago o turno agendado</strong>.
+        </p>
+      </div>
+
+      <div class="wa-grid">
+        <!-- Izquierda: Teléfono / WhatsApp Web Interactivo -->
+        <div class="card-depth" style="padding:1.35rem; display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.85rem; border-bottom:1px solid var(--border-subtle); margin-bottom:0.9rem; flex-wrap:wrap; gap:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span style="width:10px; height:10px; border-radius:50%; background:#25D366; box-shadow:0 0 8px #25D366;"></span>
+              <div>
+                <strong style="display:block; font-size:0.95rem; color:#fff;">Agente Comercial IA · WhatsApp</strong>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:#6ee7b7;">Escuchando audios y texto 24/7</span>
+              </div>
+            </div>
+            <button type="button" id="wa-reset-btn" class="btn btn-secondary btn-sm" style="padding:0.3rem 0.65rem; font-size:0.74rem;">Reiniciar chat</button>
+          </div>
+
+          <!-- Mensajes del chat -->
+          <div id="wa-chat-stream" class="wa-stream"></div>
+
+          <!-- Notas de voz simuladas listas para enviar -->
+          <div style="margin-top:0.9rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--accent-cyan); font-weight:700; display:block; margin-bottom:0.5rem;">
+              1. SIMULÁ ENVIAR UN AUDIO DE CLIENTE (O ESCRIBÍ ABAJO):
+            </span>
+            <div style="display:flex; flex-direction:column; gap:0.45rem;" id="wa-audio-presets">
+              <button type="button" class="audio-preset-btn" data-step="consulta">
+                <span>🎙️ Audio 0:24 — "Hola! Vi la publicidad, ¿hacen envíos a Córdoba y qué precio tiene el pack profesional?"</span>
+              </button>
+              <button type="button" class="audio-preset-btn" data-step="objecion">
+                <span>🎙️ Audio 0:19 — "Mmm se me va un poco de presupuesto ahora, ¿tienen cuotas sin interés o descuento por transferencia?"</span>
+              </button>
+              <button type="button" class="audio-preset-btn" data-step="cierre">
+                <span>🎙️ Audio 0:12 — "Dale, me sirve en 3 cuotas o transferencia con 10% off. ¿Cómo lo reservo ahora?"</span>
+              </button>
+            </div>
+
+            <form id="wa-free-form" style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+              <input id="wa-free-input" type="text" class="wa-input" placeholder="O escribí tu propia pregunta / objeción (ej. envío a Buenos Aires, cuotas, garantía)..." />
+              <button type="submit" class="btn btn-primary btn-sm">Enviar 🎙️</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Derecha: Cerebro del Agente en Vivo (Speech-to-Text + Objeción + Estado de Venta) -->
+        <div style="display:flex; flex-direction:column; gap:1.1rem;">
+          <div class="card-depth" style="padding:1.35rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-cyan); font-weight:700;">PIPELINE INTERNO DEL BOT (EN VIVO)</span>
+              <span id="wa-stage-badge" class="badge badge-demo" style="font-size:0.68rem;">ETAPA: DESCUBRIMIENTO</span>
+            </div>
+
+            <div class="pipe-steps" id="wa-pipe-steps">
+              <div class="p-step" id="st-stt"><span>1. Speech-to-Text (Whisper)</span><small>Esperando audio entrante...</small></div>
+              <div class="p-step" id="st-intent"><span>2. Detección de Intención &amp; Objeción</span><small>Sin analizar aún</small></div>
+              <div class="p-step" id="st-action"><span>3. Acción Comercial &amp; CRM</span><small>Listo para responder y registrar</small></div>
+            </div>
+          </div>
+
+          <div class="card-depth" style="padding:1.35rem; border-color:rgba(16,185,129,0.3);">
+            <span style="font-family:var(--font-mono); font-size:0.72rem; color:#6ee7b7; font-weight:700; display:block; margin-bottom:0.6rem;">REGISTRO AUTOMÁTICO EN CRM + CIERRE</span>
+            <pre id="wa-crm-out" style="background:#05070d; border:1px solid var(--border-subtle); border-radius:8px; padding:0.9rem; font-family:var(--font-mono); font-size:0.75rem; color:#93c5fd; margin:0; white-space:pre-wrap;"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-tech" style="padding:1.75rem; margin-top:2rem; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); max-width:760px; margin:0 auto 1.25rem auto;">
+          ⚠️ <strong>Transparencia DEMO:</strong> Esta simulación corre en tu navegador con respuestas comerciales ilustrativas. En producción para tu negocio conectamos WhatsApp Business API + transcripción real de audios (Whisper) + tu catálogo, reglas de descuentos, Mercado Pago / agenda y CRM.
+        </p>
+        <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
+          {WHATSAPP_ENABLED && (
+            <a href={getWhatsAppLink('Hola Andrés! Probé la DEMO del bot de WhatsApp que escucha audios y quiero implementarlo en mi negocio.')} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Quiero este Bot de Audios en mi WhatsApp
+            </a>
+          )}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta Bot WhatsApp con Audios IA')}`} class="btn btn-primary btn-lg">Consultar por correo</a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Ver todas las DEMOs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const streamEl = document.getElementById('wa-chat-stream');
+    const stageBadge = document.getElementById('wa-stage-badge');
+    const stStt = document.getElementById('st-stt');
+    const stIntent = document.getElementById('st-intent');
+    const stAction = document.getElementById('st-action');
+    const crmOut = document.getElementById('wa-crm-out');
+
+    let conversation = [];
+
+    function renderInitial() {
+      conversation = [
+        {
+          role: 'bot',
+          text: '¡Hola! 👋 Podés mandarme texto o una nota de voz contándome qué estás buscando y te respondo al instante.',
+        },
+      ];
+      stageBadge.textContent = 'ETAPA: INICIO';
+      stageBadge.className = 'badge badge-demo';
+      stStt.innerHTML = '<span>1. Speech-to-Text (Whisper)</span><small>Esperando nota de voz entrante...</small>';
+      stIntent.innerHTML = '<span>2. Detección de Intención &amp; Objeción</span><small>Sin consultas procesadas aún</small>';
+      stAction.innerHTML = '<span>3. Acción Comercial &amp; CRM</span><small>Listo para responder y cerrar</small>';
+      crmOut.textContent = JSON.stringify({
+        modo: 'SIMULACION_DEMO_WHATSAPP_AUDIOS',
+        canal: 'WhatsApp Business API',
+        estado_venta: 'OPEN_CONVERSATION',
+        audios_transcritos: 0,
+      }, null, 2);
+      renderStream();
+    }
+
+    function renderStream() {
+      streamEl.innerHTML = conversation.map((m) => {
+        if (m.role === 'user_audio') {
+          return `
+            <div class="b-user">
+              <div class="voice-pill">
+                <span class="play-ico">▶</span>
+                <span class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span style="font-family:var(--font-mono); font-size:0.7rem;">${m.duration}</span>
+              </div>
+              <div class="stt-caption">🎙️ Transcripción IA: "${m.transcript}"</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="b-bot">
+            <span style="font-family:var(--font-mono); font-size:0.64rem; color:var(--accent-cyan); display:block; margin-bottom:0.2rem;">AGENTE IA · RESPUESTA AUTOMÁTICA</span>
+            <p style="margin:0; font-size:0.86rem; color:#f8fafc; line-height:1.5; white-space:pre-line;">${m.text}</p>
+            ${m.cta ? `<div style="margin-top:0.55rem;"><span class="fake-link-pill">${m.cta}</span></div>` : ''}
+          </div>
+        `;
+      }).join('');
+      streamEl.scrollTop = streamEl.scrollHeight;
+    }
+
+    function processAudio(transcript, duration, presetKey) {
+      const low = transcript.toLowerCase();
+      let intent = 'CONSULTA_GENERAL';
+      let objection = 'Ninguna';
+      let stage = 'CALIFICACION';
+      let reply = '';
+      let cta = '';
+      let crmState = 'QUALIFIED';
+
+      if (presetKey === 'cierre' || low.includes('reservo') || low.includes('comprar') || low.includes('link') || low.includes('me sirve')) {
+        intent = 'INTENCION_DE_CIERRE';
+        objection = 'Resuelta';
+        stage = 'CIERRE / LINK DE PAGO';
+        crmState = 'CHECKOUT_LINK_SENT';
+        reply = '¡Excelente elección! 🙌 Te dejo el resumen listo:\n• Pack Profesional con envío bonificado a domicilio.\n• 3 cuotas sin interés o 10% OFF por transferencia.\n\nApenas completes la reserva, tu pedido entra directo a despacho y te pasamos el código de seguimiento.';
+        cta = '💳 Link de Pago / Seña Mercado Pago (Simulado) · #ORD-8821';
+      } else if (presetKey === 'objecion' || low.includes('presupuesto') || low.includes('caro') || low.includes('cuotas') || low.includes('descuento')) {
+        intent = 'OBJECION_PRECIO_FINANCIACION';
+        objection = 'Sensibilidad al precio → ofrecer facilidades';
+        stage = 'MANEJO DE OBJECIÓN';
+        crmState = 'NEGOTIATING';
+        reply = 'Te entiendo perfectamente. Para que puedas resolverlo cómodo sin descapitalizarte, hoy tenemos:\n1) 3 cuotas sin interés con tarjeta.\n2) 10% de descuento abonando por transferencia.\n\n¿Cuál de las dos opciones te resulta más cómoda para avanzar?';
+      } else {
+        intent = 'CONSULTA_PRECIO_Y_ENVIO';
+        objection = 'Verifica cobertura logística nacional';
+        stage = 'DESCUBRIMIENTO + PROPUESTA';
+        crmState = 'QUALIFIED';
+        reply = '¡Hola! Sí, enviamos a todo el país (Córdoba, Buenos Aires, Mendoza y resto de Argentina en 48/72h hábiles). El Pack Profesional hoy está en ARS 149.000 con garantía oficial.\n\n¿Querés que te pase las opciones en cuotas sin interés o prefierís descuento por transferencia?';
+      }
+
+      conversation.push({ role: 'user_audio', duration, transcript });
+      conversation.push({ role: 'bot', text: reply, cta });
+      renderStream();
+
+      stageBadge.textContent = `ETAPA: ${stage}`;
+      stageBadge.className = crmState === 'CHECKOUT_LINK_SENT' ? 'badge badge-emerald' : 'badge badge-cyan';
+      stStt.innerHTML = `<span>1. Speech-to-Text (Whisper) ✓</span><small>Audio (${duration}) transcrito en 1.2s con 99% confianza.</small>`;
+      stIntent.innerHTML = `<span>2. Intención: ${intent}</span><small>Objeción detectada: ${objection}</small>`;
+      stAction.innerHTML = `<span>3. Acción: ${crmState}</span><small>Respuesta contextual enviada y ficha actualizada en CRM.</small>`;
+
+      const audioCount = conversation.filter((x) => x.role === 'user_audio').length;
+      crmOut.textContent = JSON.stringify({
+        modo: 'SIMULACION_DEMO_WHATSAPP_AUDIOS',
+        canal: 'WhatsApp Business API + Whisper STT',
+        audios_transcritos: audioCount,
+        intencion_detectada: intent,
+        objecion: objection,
+        estado_crm: crmState,
+        link_cierre_generado: Boolean(cta),
+        derivar_a_humano_si_pide: true,
+      }, null, 2);
+    }
+
+    document.querySelectorAll('.audio-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-step');
+        if (key === 'consulta') processAudio('Hola! Vi la publicidad, ¿hacen envíos a Córdoba y qué precio tiene el pack profesional?', '0:24', 'consulta');
+        if (key === 'objecion') processAudio('Mmm se me va un poco de presupuesto ahora, ¿tienen cuotas sin interés o descuento por transferencia?', '0:19', 'objecion');
+        if (key === 'cierre') processAudio('Dale, me sirve en 3 cuotas o transferencia con 10% off. ¿Cómo lo reservo ahora?', '0:12', 'cierre');
+      });
+    });
+
+    document.getElementById('wa-free-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('wa-free-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      processAudio(txt, '0:16', 'custom');
+      inp.value = '';
+    });
+
+    document.getElementById('wa-reset-btn').addEventListener('click', renderInitial);
+    renderInitial();
+  });
+</script>
+
+<style>
+  .wa-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.25rem; align-items: start; }
+  .wa-stream {
+    background: #060910; border: 1px solid var(--border-subtle); border-radius: 12px;
+    padding: 1rem; min-height: 270px; max-height: 360px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .b-user {
+    align-self: flex-end; max-width: 88%; background: rgba(37,211,102,0.14);
+    border: 1px solid rgba(37,211,102,0.34); border-radius: 12px 12px 2px 12px; padding: 0.7rem 0.9rem;
+  }
+  .b-bot {
+    align-self: flex-start; max-width: 90%; background: rgba(0,240,255,0.08);
+    border: 1px solid rgba(0,240,255,0.24); border-radius: 12px 12px 12px 2px; padding: 0.75rem 0.9rem;
+  }
+  .voice-pill { display: flex; align-items: center; gap: 0.55rem; color: #6ee7b7; margin-bottom: 0.35rem; }
+  .play-ico { width: 22px; height: 22px; border-radius: 50%; background: #25D366; color: #07080c; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; }
+  .wave-bars { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+  .wave-bars i { display: block; width: 3px; background: #6ee7b7; border-radius: 2px; height: 8px; }
+  .wave-bars i:nth-child(2n) { height: 14px; }
+  .wave-bars i:nth-child(3n) { height: 11px; }
+  .stt-caption { font-size: 0.78rem; color: #e2e8f0; font-style: italic; line-height: 1.4; }
+  .fake-link-pill {
+    display: inline-block; background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.45);
+    color: #6ee7b7; padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.76rem; font-weight: 700;
+  }
+  .audio-preset-btn {
+    text-align: left; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.78rem; cursor: pointer; transition: all 0.18s ease;
+  }
+  .audio-preset-btn:hover { border-color: #25D366; color: #fff; background: rgba(37,211,102,0.08); }
+  .wa-input {
+    flex: 1; background: #080a10; border: 1px solid var(--border-medium); color: #fff;
+    border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.84rem;
+  }
+  .pipe-steps { display: flex; flex-direction: column; gap: 0.65rem; }
+  .p-step { background: rgba(0,0,0,0.36); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 0.7rem 0.9rem; }
+  .p-step span { display: block; font-size: 0.84rem; font-weight: 700; color: #fff; }
+  .p-step small { font-size: 0.76rem; color: var(--text-secondary); }
+  @media (max-width: 960px) { .wa-grid { grid-template-columns: 1fr; } }
+</style>
