@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Permitimos crawlear todo para que Google renderice la UI correcta
 Disallow: /api/
 Disallow: /diagnostico/
 
-Sitemap: https://vastto.com.ar/sitemap-index.xml
+Sitemap: https://www.vastto.com.ar/sitemap-index.xml

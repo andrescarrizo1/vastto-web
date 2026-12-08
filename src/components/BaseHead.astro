@@ -23,7 +23,7 @@ const LEGACY_PREFIXES = [
 ];
 const isLegacyAffiliate = LEGACY_PREFIXES.some((p) => pathname.startsWith(p));
 
-const canonicalURL = new URL(pathname, Astro.site || 'https://vastto.com.ar');
+const canonicalURL = new URL(pathname, Astro.site || 'https://www.vastto.com.ar');
 const {
   title,
   description = SITE_DESCRIPTION,
@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
-const ogImageUrl = new URL(image, Astro.site || 'https://vastto.com.ar');
+const ogImageUrl = new URL(image, Astro.site || 'https://www.vastto.com.ar');
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -85,11 +85,11 @@ const ogImageUrl = new URL(image, Astro.site || 'https://vastto.com.ar');
   "@graph": [
     {
       "@type": "ProfessionalService",
-      "@id": "https://vastto.com.ar/#organization",
+      "@id": "https://www.vastto.com.ar/#organization",
       "name": "VASTTO",
-      "url": "https://vastto.com.ar",
-      "logo": "https://vastto.com.ar/favicon.svg",
-      "image": "https://vastto.com.ar/og-vastto.png",
+      "url": "https://www.vastto.com.ar",
+      "logo": "https://www.vastto.com.ar/favicon.svg",
+      "image": "https://www.vastto.com.ar/og-vastto.png",
       "description": "Estudio de ingeniería digital, automatización comercial, bots de WhatsApp con IA, CRM a medida y Meta/Google Ads con MCP y CAPI para empresas en Argentina.",
       "founder": {
         "@type": "Person",
@@ -123,11 +123,11 @@ const ogImageUrl = new URL(image, Astro.site || 'https://vastto.com.ar');
     },
     {
       "@type": "WebSite",
-      "@id": "https://vastto.com.ar/#website",
-      "url": "https://vastto.com.ar",
+      "@id": "https://www.vastto.com.ar/#website",
+      "url": "https://www.vastto.com.ar",
       "name": "VASTTO — Ingeniería Digital, Automatización e IA",
       "inLanguage": "es-AR",
-      "publisher": { "@id": "https://vastto.com.ar/#organization" }
+      "publisher": { "@id": "https://www.vastto.com.ar/#organization" }
     }
   ]
 })} />
@@ -137,13 +137,23 @@ const ogImageUrl = new URL(image, Astro.site || 'https://vastto.com.ar');
   import { trackVasttoEvent } from '../utils/analytics';
 
   document.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest('a');
-    if (!target) return;
-    const href = target.getAttribute('href') || '';
-    if (href.includes('wa.me')) {
-      trackVasttoEvent('vastto_whatsapp_click', { label: target.textContent?.trim().slice(0, 60) || 'whatsapp' });
-    } else if (href.startsWith('mailto:')) {
-      trackVasttoEvent('vastto_email_click', { label: href.replace('mailto:', '').split('?')[0] });
+    const el = e.target as HTMLElement | null;
+    const link = el?.closest('a');
+    if (link) {
+      const href = link.getAttribute('href') || '';
+      if (href.includes('wa.me')) {
+        trackVasttoEvent('vastto_whatsapp_click', { label: link.textContent?.trim().slice(0, 60) || 'whatsapp' });
+      } else if (href.startsWith('mailto:')) {
+        trackVasttoEvent('vastto_email_click', { label: href.replace('mailto:', '').split('?')[0] });
+      }
+      return;
+    }
+    const btn = el?.closest('button');
+    if (btn && window.location.pathname.startsWith('/demos')) {
+      trackVasttoEvent('vastto_demo_interaction', {
+        demo: window.location.pathname,
+        action: btn.textContent?.trim().slice(0, 50) || 'click',
+      });
     }
   });
 </script>

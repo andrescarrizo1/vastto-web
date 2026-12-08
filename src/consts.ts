@@ -3,7 +3,7 @@ export const SITE_TITLE = 'VASTTO | Software, Automatización e Inteligencia Art
 export const SITE_NAME = 'VASTTO';
 export const SITE_DESCRIPTION = 'Estudio tecnológico especializado en desarrollo de software a medida, automatización de procesos empresariales e inteligencia artificial aplicada. San Rafael, Mendoza, Argentina.';
 export const SITE_TAGLINE = 'Desarrollo de software y automatización aplicada a la eficiencia operativa de tu empresa.';
-export const SITE_URL = 'https://vastto.com.ar';
+export const SITE_URL = 'https://www.vastto.com.ar';
 
 // Canales Oficiales y Perfil Profesional (Andrés Carrizo)
 export const FOUNDER_NAME = 'Andrés Carrizo';
