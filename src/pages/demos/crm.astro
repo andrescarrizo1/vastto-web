@@ -4,76 +4,136 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
 ---
 
 <Layout
-  title="Demo CRM Inteligente y Seguimiento B2B | VASTTO"
-  description="Prototipo interactivo DEMO de clasificación comercial de oportunidades, detección de respuestas y borradores de seguimiento sin envío automático."
+  title="Demo CRM Inteligente: Kanban, Gmail/WhatsApp y Copiloto IA | VASTTO"
+  description="Mini-CRM interactivo DEMO con tablero Kanban, sincronización simulada de Gmail y WhatsApp, ficha completa de clientes, copiloto IA editable y retroalimentación Meta CAPI."
 >
-  <section class="section" style="padding-top: 5rem;">
-    <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 2.75rem;">
-        <span class="badge badge-demo section-eyebrow">DEMO INTERACTIVA • DATOS SINTÉTICOS</span>
-        <h1>CRM Inteligente y Seguimiento Asistido</h1>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
-          Simulación de cómo un CRM moderno cruza correos reales, prioriza oportunidades y prepara borradores de seguimiento bajo aprobación humana (sin envío automático).
-        </p>
+  <section class="section bg-tech-grid" style="padding-top: 3.5rem; padding-bottom: 4.5rem;">
+    <div class="container">
+      <!-- Encabezado compacto -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem; margin-bottom:1.75rem;">
+        <div>
+          <span class="badge badge-demo" style="margin-bottom:0.6rem;">DEMO INTERACTIVA • WORKSPACE SAAS • DATOS SINTÉTICOS</span>
+          <h1 style="font-size:clamp(1.75rem, 3vw, 2.5rem); margin:0;">VASTTO CRM Inteligente</h1>
+          <p style="color:var(--text-secondary); margin:0.45rem 0 0 0; max-width:680px; font-size:0.98rem;">
+            Probá un CRM comercial completo: mové oportunidades en el Kanban, inyectá leads entrantes, sincronizá respuestas de Gmail/WhatsApp, editá borradores del Copiloto IA y enviá señales de conversión a Meta CAPI.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" id="crm-add-lead-btn" class="btn btn-primary btn-sm">+ Simular Lead Entrante</button>
+          <button type="button" id="crm-sync-btn" class="btn btn-secondary btn-sm">↻ Sincronizar Inbox (Gmail/WA)</button>
+        </div>
       </div>
 
-      <div class="card-tech" style="padding: 2.25rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
-            MOTOR DE INTELIGENCIA COMERCIAL (SIMULACIÓN DEMO)
+      <!-- KPIs Dinámicos -->
+      <div class="crm-kpi-grid" style="margin-bottom:1.25rem;">
+        <div class="card-depth crm-kpi">
+          <span>PIPELINE ACTIVO (EST.)</span>
+          <strong id="kpi-pipeline" style="color:var(--accent-cyan);">USD 0</strong>
+          <small id="kpi-pipeline-sub">0 oportunidades abiertas</small>
+        </div>
+        <div class="card-depth crm-kpi">
+          <span>LEADS CALIENTES / RESPUESTAS</span>
+          <strong id="kpi-hot" style="color:var(--accent-emerald);">0</strong>
+          <small>Requieren atención prioritaria</small>
+        </div>
+        <div class="card-depth crm-kpi">
+          <span>SEGUIMIENTOS IA PENDIENTES</span>
+          <strong id="kpi-followups" style="color:#fcd34d;">0</strong>
+          <small>Sugeridos por inactividad</small>
+        </div>
+        <div class="card-depth crm-kpi">
+          <span>SEÑALES META CAPI ENVIADAS</span>
+          <strong id="kpi-capi" style="color:#c084fc;">0</strong>
+          <small>Leads calificados enviados a Ads</small>
+        </div>
+      </div>
+
+      <!-- Barra de Controles del Workspace -->
+      <div class="card-depth crm-toolbar" style="margin-bottom:1.25rem;">
+        <input type="text" id="crm-search" class="crm-input" placeholder="Buscar empresa, contacto o necesidad..." />
+        <select id="crm-sector-filter" class="crm-input" style="max-width:210px;">
+          <option value="all">Todos los rubros</option>
+          <option value="inmobiliaria">Inmobiliarias</option>
+          <option value="concesionaria">Concesionarias</option>
+          <option value="distribuidora">Distribuidoras</option>
+        </select>
+        <div style="display:flex; gap:0.4rem; margin-left:auto;">
+          <button type="button" class="view-btn active" data-view="kanban">Tablero Kanban</button>
+          <button type="button" class="view-btn" data-view="table">Vista Lista</button>
+        </div>
+      </div>
+
+      <!-- Notificación Toast -->
+      <div id="crm-toast" class="crm-toast" style="display:none;"></div>
+
+      <!-- Workspace: Kanban + Drawer Lateral -->
+      <div class="crm-workspace">
+        <div id="crm-board-area" class="crm-board-area"></div>
+
+        <!-- Drawer Lateral (Ficha Completa del Cliente) -->
+        <aside id="crm-drawer" class="card-depth crm-drawer">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; border-bottom:1px solid var(--border-subtle); padding-bottom:1rem; margin-bottom:1rem;">
+            <div>
+              <span id="dr-sector" class="badge badge-cyan" style="font-size:0.66rem; margin-bottom:0.4rem;">RUBRO</span>
+              <h3 id="dr-name" style="margin:0; font-size:1.2rem;">Seleccioná un lead</h3>
+              <p id="dr-contact" style="font-size:0.82rem; color:var(--text-muted); margin:0.25rem 0 0 0;"></p>
+            </div>
+            <span id="dr-value" style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700; color:var(--accent-emerald);"></span>
           </div>
-          <span class="badge badge-demo">CONTROL HUMANO ACTIVO</span>
-        </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
-          <button type="button" class="crm-case-btn active" data-case="sin_respuesta" style="padding:0.85rem; border-radius:10px; border:1px solid var(--accent-cyan); background:rgba(0,240,255,0.12); color:#fff; text-align:left; cursor:pointer;">
-            <strong style="display:block; font-size:0.9rem;">Caso A · Sin respuesta (4 días)</strong>
-            <span style="font-size:0.78rem; color:var(--text-secondary);">Sugerir follow-up suave</span>
-          </button>
-          <button type="button" class="crm-case-btn" data-case="respondio" style="padding:0.85rem; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.03); color:#fff; text-align:left; cursor:pointer;">
-            <strong style="display:block; font-size:0.9rem;">Caso B · Respuesta positiva</strong>
-            <span style="font-size:0.78rem; color:var(--text-secondary);">Pasar a INTERESTED + agenda</span>
-          </button>
-          <button type="button" class="crm-case-btn" data-case="no_interesa" style="padding:0.85rem; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.03); color:#fff; text-align:left; cursor:pointer;">
-            <strong style="display:block; font-size:0.9rem;">Caso C · Opt-out / Baja</strong>
-            <span style="font-size:0.78rem; color:var(--text-secondary);">Proteger en DO_NOT_CONTACT</span>
-          </button>
-        </div>
+          <!-- Etapa y Acciones Rápidas -->
+          <div style="display:grid; grid-template-columns:1fr auto; gap:0.5rem; margin-bottom:1rem;">
+            <select id="dr-stage-select" class="crm-input" style="font-size:0.82rem;">
+              <option value="NEW">1. Entrante / Nuevo</option>
+              <option value="CONTACTED">2. Contactado</option>
+              <option value="INTERESTED">3. Respondió / Interesado</option>
+              <option value="MEETING">4. Reunión / Visita</option>
+              <option value="CLOSED">5. Cerrado / DNC</option>
+            </select>
+            <button type="button" id="dr-capi-btn" class="btn btn-emerald btn-sm" style="font-size:0.75rem; padding:0.45rem 0.75rem;">⚡ Calificar → CAPI</button>
+          </div>
 
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.15rem;">
-          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Estado detectado en sincronización CRM</h4>
-            <div id="crm-state-box" style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent-cyan); line-height: 1.65;">
-              Empresa: Concesionaria Ejemplo Cuyo (DEMO)<br/>
-              Evento: Correo enviado hace 96h · Sin respuesta registrada<br/>
-              Acción CRM: Crear recomendación pendiente de seguimiento #1
+          <!-- Copiloto IA con Editor Real -->
+          <div style="background:rgba(0,240,255,0.05); border:1px solid rgba(0,240,255,0.22); border-radius:10px; padding:0.95rem; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.55rem;">
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent-cyan); font-weight:700;">COPILOTO IA · PRÓXIMA ACCIÓN</span>
+              <select id="dr-tone-select" class="crm-input" style="width:auto; padding:0.2rem 0.5rem; font-size:0.72rem;">
+                <option value="consultivo">Tono: Email Consultivo</option>
+                <option value="whatsapp">Tono: WhatsApp Corto</option>
+                <option value="cierre">Tono: Propuesta Cierre</option>
+              </select>
+            </div>
+            <p id="dr-ai-reason" style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 0.6rem 0; line-height:1.45;"></p>
+            <textarea id="dr-draft-editor" rows="4" class="crm-input" style="font-size:0.82rem; line-height:1.5; resize:vertical;"></textarea>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;">
+              <button type="button" id="dr-send-draft-btn" class="btn btn-primary btn-sm" style="flex:1; font-size:0.78rem;">✓ Aprobar y Registrar en Timeline</button>
+              <button type="button" id="dr-dnc-btn" class="btn btn-secondary btn-sm" style="font-size:0.76rem; color:#fca5a5; border-color:rgba(239,68,68,0.4);">🛑 Baja DNC</button>
             </div>
           </div>
 
-          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Borrador propuesto (NUNCA enviado automáticamente)</h4>
-            <p id="crm-draft-box" style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6; white-space: pre-line;">
-              Asunto: Re: Diagnóstico digital breve — Concesionaria Ejemplo Cuyo
-
-              Hola equipo, les comparto nuevamente el diagnóstico puntual de captura web y consultas de financiación para San Rafael. Si les resulta útil revisarlo en 10 minutos esta semana, quedo a disposición.
-            </p>
+          <!-- Timeline Multicanal -->
+          <div>
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); font-weight:700; display:block; margin-bottom:0.55rem;">HISTORIAL MULTICANAL (WHATSAPP + GMAIL + CRM)</span>
+            <div id="dr-timeline" style="display:flex; flex-direction:column; gap:0.55rem; max-height:240px; overflow-y:auto;"></div>
           </div>
-        </div>
+        </aside>
+      </div>
 
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1.25rem;">
-          Nota DEMO: simulación client-side con ejemplos sintéticos. El sistema real solo guarda borradores para aprobación manual del responsable comercial.
+      <!-- Pie de transparencia + CTA -->
+      <div class="card-tech" style="padding:1.75rem; margin-top:2rem; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); max-width:760px; margin:0 auto 1.25rem auto;">
+          ⚠️ <strong>Transparencia DEMO:</strong> Todos los leads, importes y mensajes de este workspace son datos sintéticos ejecutados en tu navegador. En una implementación real para tu empresa se conecta con tu Gmail, WhatsApp Business, Meta Ads CAPI y base de datos propia.
         </p>
-
-        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
           {WHATSAPP_ENABLED && (
             <a href={getWhatsAppLink(WA_MESSAGES.servicios)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-              Quiero un CRM adaptado a mi empresa
+              Quiero este CRM adaptado a mi empresa
             </a>
           )}
-          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta DEMO CRM Inteligente')}`} class="btn btn-secondary btn-lg">
-            Consultar por email
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta CRM Inteligente a Medida')}`} class="btn btn-primary btn-lg">
+            Solicitar reunión de 15 min
           </a>
-          <a href="/demos" class="btn btn-secondary btn-lg">Ver todas las DEMOs</a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Explorar otras DEMOs</a>
         </div>
       </div>
     </div>
@@ -82,37 +142,467 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    const cases = {
-      sin_respuesta: {
-        state: 'Empresa: Concesionaria Ejemplo Cuyo (DEMO)\nEvento: Correo enviado hace 96h · Sin respuesta registrada\nAcción CRM: Crear recomendación pendiente de seguimiento #1',
-        draft: 'Asunto: Re: Diagnóstico digital breve — Concesionaria Ejemplo Cuyo\n\nHola equipo, les comparto nuevamente el diagnóstico puntual de captura web y consultas de financiación para San Rafael. Si les resulta útil revisarlo en 10 minutos esta semana, quedo a disposición.',
+    const STAGES = [
+      { id: 'NEW', label: 'Entrantes', color: '#38bdf8' },
+      { id: 'CONTACTED', label: 'Contactados', color: '#818cf8' },
+      { id: 'INTERESTED', label: 'Interesados', color: '#10b981' },
+      { id: 'MEETING', label: 'Reunión / Visita', color: '#f59e0b' },
+      { id: 'CLOSED', label: 'Cerrado / DNC', color: '#94a3b8' },
+    ];
+
+    let capiSentCount = 1;
+    let syncedOnce = false;
+    let viewMode = 'kanban';
+    let selectedId = 'l1';
+
+    const leads = [
+      {
+        id: 'l1',
+        name: 'Martín Quiroga',
+        company: 'Loteo Las Paredes (Consulta Compra)',
+        sector: 'inmobiliaria',
+        channel: 'Meta Ads → WhatsApp',
+        email: 'm.quiroga@ejemplo.com.ar',
+        phone: '+54 9 260 451-0001',
+        valueUsd: 48000,
+        stage: 'INTERESTED',
+        badge: '🔥 Caliente · Respondió hoy',
+        needsFollowup: false,
+        capiSent: true,
+        dnc: false,
+        aiReason: 'Respondió hace 2 horas preguntando disponibilidad de visita el jueves por lote de 1.500 m².',
+        timeline: [
+          { at: 'Hoy 11:20', ch: 'WHATSAPP', text: 'Cliente: "Sí, me interesa ver los dos lotes de Las Paredes este jueves a la tarde."' },
+          { at: 'Ayer 16:05', ch: 'CRM', text: 'Calificación IA: Presupuesto USD 48.000 contado · Lead Score 93/100.' },
+          { at: 'Ayer 16:04', ch: 'META_ADS', text: 'Ingresó por anuncio Reel Lotes Las Paredes (CAPI enviado).' },
+        ],
       },
-      respondio: {
-        state: 'Empresa: Inmobiliaria Sur Andino (DEMO)\nEvento: Respuesta positiva detectada en INBOX ("Pasame horarios para el jueves")\nAcción CRM: Actualizar a INTERESTED / MEETING_REQUESTED y pausar follow-ups',
-        draft: 'Asunto: Re: Propuesta de ordenamiento de consultas — Jueves\n\nPerfecto! Puedo acercarme o conectarnos el jueves a las 10:30 o 16:00 hs para revisar el flujo de calificación y su catálogo actual. ¿Qué horario te queda mejor?',
+      {
+        id: 'l2',
+        name: 'Luciano Ferreyra',
+        company: 'Consulta Pick-Up 4x4 + Permuta 2018',
+        sector: 'concesionaria',
+        channel: 'Google Search → Web',
+        email: 'lferreyra@ejemplo.com.ar',
+        phone: '+54 9 260 442-0019',
+        valueUsd: 26500,
+        stage: 'CONTACTED',
+        badge: '⏳ 4 días sin respuesta',
+        needsFollowup: true,
+        capiSent: false,
+        dnc: false,
+        aiReason: 'Pasaron 96 horas desde que se envió la simulación de cuotas de Hilux 2022 sin respuesta registrada.',
+        timeline: [
+          { at: 'Hace 4 días', ch: 'GMAIL_SENT', text: 'Enviado: Simulación de diferencia y 24 cuotas fijas (sincronizado vía Gmail).' },
+          { at: 'Hace 5 días', ch: 'WEB', text: 'Completó cotizador de permuta: entrega Hilux 2018 SRV 135.000 km.' },
+        ],
       },
-      no_interesa: {
-        state: 'Empresa: Mayorista Demo Valle (DEMO)\nEvento: Respuesta solicitando no recibir más correos\nAcción CRM: Bloqueo inmediato en DO_NOT_CONTACT (Estado protegido)',
-        draft: 'SIN BORRADOR DE SEGUIMIENTO: El sistema bloquea futuros contactos comerciales de forma permanente y respeta el criterio de exclusión (Ley 25.326).',
+      {
+        id: 'l3',
+        name: 'Autoservicio El Nevado',
+        company: 'Pedido Mayorista + Lista de Precios',
+        sector: 'distribuidora',
+        channel: 'WhatsApp B2B',
+        email: 'compras@elnevado-demo.com.ar',
+        phone: '+54 9 260 460-2211',
+        valueUsd: 3800,
+        stage: 'NEW',
+        badge: '⚡ Nuevo entrante',
+        needsFollowup: true,
+        capiSent: false,
+        dnc: false,
+        aiReason: 'Solicitó lista de precios mayorista de bebidas y aceite para reposición quincenal en San Rafael.',
+        timeline: [
+          { at: 'Hoy 09:42', ch: 'WHATSAPP', text: 'Cliente: "Buen día, ¿me pasan lista actualizada y mínimo de compra con Factura A?"' },
+        ],
       },
-    };
-    const btns = document.querySelectorAll('.crm-case-btn');
-    const stEl = document.getElementById('crm-state-box');
-    const drEl = document.getElementById('crm-draft-box');
-    btns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const key = b.getAttribute('data-case');
-        const c = cases[key];
-        if (!c || !stEl || !drEl) return;
-        btns.forEach((other) => {
-          other.style.borderColor = 'var(--border-subtle)';
-          other.style.background = 'rgba(255,255,255,0.03)';
+      {
+        id: 'l4',
+        name: 'Carolina Méndez',
+        company: 'Casa 3 Dorm. Barrio Unimev',
+        sector: 'inmobiliaria',
+        channel: 'Instagram → WhatsApp',
+        email: 'carolina.m@ejemplo.com.ar',
+        phone: '+54 9 260 433-9902',
+        valueUsd: 82000,
+        stage: 'MEETING',
+        badge: '📅 Visita confirmada Vie 17hs',
+        needsFollowup: false,
+        capiSent: true,
+        dnc: false,
+        aiReason: 'Visita presencial confirmada. Sugerencia: enviar recordatorio 2 horas antes con ubicación Google Maps.',
+        timeline: [
+          { at: 'Ayer 19:10', ch: 'WHATSAPP', text: 'Visita agendada para el viernes 17:00 hs con asesor asignado.' },
+          { at: 'Hace 3 días', ch: 'GMAIL_SENT', text: 'Enviada ficha PDF con planos y condiciones de escritura.' },
+        ],
+      },
+      {
+        id: 'l5',
+        name: 'Comercial Valle Sur',
+        company: 'Prospección B2B San Rafael',
+        sector: 'distribuidora',
+        channel: 'Gmail Outbound',
+        email: 'admin@vallesur-demo.com.ar',
+        phone: '+54 9 260 411-7740',
+        valueUsd: 5400,
+        stage: 'CONTACTED',
+        badge: '⏳ 3 días sin respuesta',
+        needsFollowup: true,
+        capiSent: false,
+        dnc: false,
+        aiReason: 'Diagnóstico web enviado hace 3 días. Se recomienda un único seguimiento breve sin presión.',
+        timeline: [
+          { at: 'Hace 3 días', ch: 'GMAIL_SENT', text: 'Enviado diagnóstico digital personalizado con enlace privado.' },
+        ],
+      },
+    ];
+
+    const incomingPool = [
+      {
+        name: 'Diego Santoro',
+        company: 'Financiación SUV 0km (Meta Ads)',
+        sector: 'concesionaria',
+        channel: 'Meta Ads → WhatsApp',
+        email: 'dsantoro@ejemplo.com.ar',
+        phone: '+54 9 260 455-8812',
+        valueUsd: 31000,
+        stage: 'NEW',
+        badge: '🔥 Lead entrante IA',
+        needsFollowup: true,
+        capiSent: false,
+        dnc: false,
+        aiReason: 'Ingresó desde anuncio de financiación con anticipo USD 12.000. Alta intención de compra.',
+        timeline: [
+          { at: 'Recién', ch: 'META_ADS', text: 'Consulta WhatsApp: "Hola, tengo USD 12.000 de entrega, ¿qué cuotas quedan para SUV 0km?"' },
+        ],
+      },
+      {
+        name: 'Estudio Morales',
+        company: 'Inversión 2 Departamentos Centro',
+        sector: 'inmobiliaria',
+        channel: 'Google Search → Formulario',
+        email: 'inversiones@morales-demo.com.ar',
+        phone: '+54 9 260 470-3321',
+        valueUsd: 115000,
+        stage: 'NEW',
+        badge: '🔥 Inversor Calificado',
+        needsFollowup: true,
+        capiSent: false,
+        dnc: false,
+        aiReason: 'Busca unidades de renta en San Rafael centro con escritura inmediata. Prioridad ALTA.',
+        timeline: [
+          { at: 'Recién', ch: 'WEB', text: 'Formulario web: "Consulto por 2 deptos céntricos para renta, pago contado."' },
+        ],
+      },
+    ];
+    let incomingIdx = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('crm-toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__crmToastT);
+      window.__crmToastT = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    }
+
+    function buildDraft(lead, tone) {
+      if (lead.dnc) return 'CONTACTO BLOQUEADO (DO_NOT_CONTACT · Ley 25.326). No se permiten envíos ni seguimientos.';
+      if (tone === 'whatsapp') {
+        return `Hola ${lead.name.split(' ')[0]}, ¿cómo estás? Te escribo breve por ${lead.company}. ¿Te queda cómodo que coordinemos 10 min mañana para revisarlo?`;
+      }
+      if (tone === 'cierre') {
+        return `Asunto: Próximo paso — ${lead.company}\n\nHola ${lead.name}, te dejo resumidas las condiciones finales para avanzar esta semana y reservar disponibilidad. Avisame qué horario te resulta mejor para confirmarlo.`;
+      }
+      return `Asunto: Seguimiento breve — ${lead.company}\n\nHola ${lead.name}, retomo brevemente nuestra conversación anterior para ver si necesitás algún dato adicional o querés que agendemos una breve llamada/visita esta semana. Sin compromiso.`;
+    }
+
+    function filteredLeads() {
+      const q = (document.getElementById('crm-search')?.value || '').toLowerCase().trim();
+      const sec = document.getElementById('crm-sector-filter')?.value || 'all';
+      return leads.filter((l) => {
+        const matchSec = sec === 'all' || l.sector === sec;
+        const matchQ = !q || `${l.name} ${l.company} ${l.channel} ${l.sector}`.toLowerCase().includes(q);
+        return matchSec && matchQ;
+      });
+    }
+
+    function renderKPIs() {
+      const open = leads.filter((l) => l.stage !== 'CLOSED' && !l.dnc);
+      const totalUsd = open.reduce((acc, l) => acc + l.valueUsd, 0);
+      const hot = open.filter((l) => l.stage === 'INTERESTED' || l.stage === 'MEETING').length;
+      const fups = open.filter((l) => l.needsFollowup).length;
+      document.getElementById('kpi-pipeline').textContent = `USD ${totalUsd.toLocaleString('es-AR')}`;
+      document.getElementById('kpi-pipeline-sub').textContent = `${open.length} oportunidades activas`;
+      document.getElementById('kpi-hot').textContent = String(hot);
+      document.getElementById('kpi-followups').textContent = String(fups);
+      document.getElementById('kpi-capi').textContent = String(capiSentCount);
+    }
+
+    function renderDrawer() {
+      const lead = leads.find((l) => l.id === selectedId) || leads[0];
+      if (!lead) return;
+      selectedId = lead.id;
+
+      document.getElementById('dr-sector').textContent = `${lead.sector.toUpperCase()} · ${lead.channel}`;
+      document.getElementById('dr-name').textContent = `${lead.name} — ${lead.company}`;
+      document.getElementById('dr-contact').textContent = `${lead.email} · ${lead.phone}`;
+      document.getElementById('dr-value').textContent = `USD ${lead.valueUsd.toLocaleString('es-AR')}`;
+      document.getElementById('dr-stage-select').value = lead.stage;
+      document.getElementById('dr-ai-reason').textContent = lead.aiReason;
+
+      const tone = document.getElementById('dr-tone-select').value;
+      const editor = document.getElementById('dr-draft-editor');
+      editor.value = buildDraft(lead, tone);
+      editor.disabled = lead.dnc;
+
+      const sendBtn = document.getElementById('dr-send-draft-btn');
+      sendBtn.disabled = lead.dnc;
+      sendBtn.style.opacity = lead.dnc ? '0.45' : '1';
+
+      const capiBtn = document.getElementById('dr-capi-btn');
+      capiBtn.textContent = lead.capiSent ? '✓ CAPI Enviado' : '⚡ Calificar → CAPI';
+      capiBtn.disabled = lead.capiSent || lead.dnc;
+      capiBtn.style.opacity = (lead.capiSent || lead.dnc) ? '0.55' : '1';
+
+      document.getElementById('dr-timeline').innerHTML = lead.timeline.map((ev) => `
+        <div style="background:rgba(0,0,0,0.38); border:1px solid var(--border-subtle); border-radius:8px; padding:0.6rem 0.75rem;">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.68rem; color:var(--accent-cyan); margin-bottom:0.2rem;">
+            <span>${ev.ch}</span><span style="color:var(--text-muted);">${ev.at}</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-secondary); margin:0; line-height:1.45;">${ev.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderBoard() {
+      renderKPIs();
+      const area = document.getElementById('crm-board-area');
+      const items = filteredLeads();
+
+      if (viewMode === 'table') {
+        area.innerHTML = `
+          <div class="card-depth" style="padding:1rem; overflow-x:auto;">
+            <table class="crm-table">
+              <thead>
+                <tr><th>Prospecto / Oportunidad</th><th>Rubro</th><th>Etapa</th><th>Valor Est.</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                ${items.map((l) => `
+                  <tr class="crm-row ${l.id === selectedId ? 'active-row' : ''}" data-lead="${l.id}">
+                    <td><strong>${l.name}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${l.company}</div></td>
+                    <td style="text-transform:capitalize;">${l.sector}</td>
+                    <td><code>${l.stage}</code></td>
+                    <td style="font-family:var(--font-mono);color:var(--accent-emerald);">USD ${l.valueUsd.toLocaleString('es-AR')}</td>
+                    <td><span style="font-size:0.74rem;">${l.dnc ? '🛑 DO_NOT_CONTACT' : l.badge}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        area.innerHTML = `<div class="kanban-grid">${STAGES.map((st) => {
+          const colItems = items.filter((l) => l.stage === st.id);
+          return `
+            <div class="kanban-col">
+              <div class="kanban-head">
+                <span style="display:flex; align-items:center; gap:0.4rem;">
+                  <span style="width:8px; height:8px; border-radius:50%; background:${st.color};"></span>
+                  <strong>${st.label}</strong>
+                </span>
+                <span class="col-count">${colItems.length}</span>
+              </div>
+              <div class="kanban-cards">
+                ${colItems.length ? colItems.map((l) => `
+                  <div class="k-card ${l.id === selectedId ? 'k-selected' : ''}" data-lead="${l.id}">
+                    <div style="display:flex; justify-content:space-between; gap:0.4rem; align-items:center; margin-bottom:0.35rem;">
+                      <span style="font-family:var(--font-mono); font-size:0.65rem; color:var(--accent-cyan); text-transform:uppercase;">${l.sector}</span>
+                      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-emerald); font-weight:700;">USD ${l.valueUsd.toLocaleString('es-AR')}</span>
+                    </div>
+                    <strong style="display:block; font-size:0.88rem; color:#fff; margin-bottom:0.2rem;">${l.name}</strong>
+                    <div style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:0.5rem; line-height:1.35;">${l.company}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                      <span class="k-pill ${l.dnc ? 'k-pill-dnc' : ''}">${l.dnc ? '🛑 DNC' : l.badge}</span>
+                      ${l.capiSent ? '<span class="k-pill k-pill-capi">CAPI ✓</span>' : ''}
+                    </div>
+                  </div>
+                `).join('') : '<div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:1rem 0.5rem;">Sin leads</div>'}
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+
+      area.querySelectorAll('[data-lead]').forEach((el) => {
+        el.addEventListener('click', () => {
+          selectedId = el.getAttribute('data-lead');
+          renderBoard();
+          renderDrawer();
         });
-        b.style.borderColor = 'var(--accent-cyan)';
-        b.style.background = 'rgba(0,240,255,0.12)';
-        stEl.innerHTML = c.state.replaceAll('\n', '<br/>');
-        drEl.textContent = c.draft;
+      });
+    }
+
+    document.getElementById('crm-search').addEventListener('input', renderBoard);
+    document.getElementById('crm-sector-filter').addEventListener('change', renderBoard);
+
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        viewMode = btn.getAttribute('data-view');
+        renderBoard();
       });
     });
+
+    document.getElementById('dr-tone-select').addEventListener('change', renderDrawer);
+
+    document.getElementById('dr-stage-select').addEventListener('change', (e) => {
+      const lead = leads.find((l) => l.id === selectedId);
+      if (!lead) return;
+      lead.stage = e.target.value;
+      lead.timeline.unshift({ at: 'Ahora', ch: 'CRM', text: `Etapa actualizada manualmente a ${lead.stage}.` });
+      renderBoard();
+      renderDrawer();
+      showToast(`Etapa de ${lead.name} actualizada a ${lead.stage}.`);
+    });
+
+    document.getElementById('dr-send-draft-btn').addEventListener('click', () => {
+      const lead = leads.find((l) => l.id === selectedId);
+      const txt = document.getElementById('dr-draft-editor').value.trim();
+      if (!lead || !txt || lead.dnc) return;
+      lead.needsFollowup = false;
+      if (lead.stage === 'NEW') lead.stage = 'CONTACTED';
+      lead.badge = '✓ Seguimiento registrado';
+      lead.timeline.unshift({ at: 'Ahora', ch: 'COPILOTO_IA', text: `Mensaje aprobado por operador: "${txt.slice(0, 110)}..."` });
+      renderBoard();
+      renderDrawer();
+      showToast(`Mensaje aprobado y registrado en el timeline de ${lead.name} (simulación sin envío real).`);
+    });
+
+    document.getElementById('dr-capi-btn').addEventListener('click', () => {
+      const lead = leads.find((l) => l.id === selectedId);
+      if (!lead || lead.capiSent || lead.dnc) return;
+      lead.capiSent = true;
+      capiSentCount += 1;
+      lead.timeline.unshift({ at: 'Ahora', ch: 'META_CAPI', text: 'Evento server-to-server QualifiedLead enviado con SHA-256 y event_id deduplicado (DEMO).' });
+      renderBoard();
+      renderDrawer();
+      showToast(`⚡ Señal CAPI QualifiedLead enviada para ${lead.name} (entrenando algoritmo de pauta).`);
+    });
+
+    document.getElementById('dr-dnc-btn').addEventListener('click', () => {
+      const lead = leads.find((l) => l.id === selectedId);
+      if (!lead) return;
+      lead.dnc = true;
+      lead.stage = 'CLOSED';
+      lead.needsFollowup = false;
+      lead.badge = '🛑 DO_NOT_CONTACT';
+      lead.timeline.unshift({ at: 'Ahora', ch: 'COMPLIANCE', text: 'Agregado a lista de exclusión permanente (Ley 25.326). Seguimientos bloqueados.' });
+      renderBoard();
+      renderDrawer();
+      showToast(`🛑 ${lead.name} movido a exclusión DNC permanente.`);
+    });
+
+    document.getElementById('crm-add-lead-btn').addEventListener('click', () => {
+      const tpl = incomingPool[incomingIdx % incomingPool.length];
+      incomingIdx += 1;
+      const newLead = {
+        ...tpl,
+        id: 'lead_' + Date.now(),
+        timeline: [...tpl.timeline],
+      };
+      leads.unshift(newLead);
+      selectedId = newLead.id;
+      renderBoard();
+      renderDrawer();
+      showToast(`Nuevo lead entrante clasificado por IA: ${newLead.name} (${newLead.sector}).`);
+    });
+
+    document.getElementById('crm-sync-btn').addEventListener('click', () => {
+      if (syncedOnce) {
+        showToast('Inbox sincronizado (idempotente): sin novedades duplicadas.');
+        return;
+      }
+      syncedOnce = true;
+      const l2 = leads.find((l) => l.id === 'l2');
+      if (l2 && !l2.dnc) {
+        l2.stage = 'MEETING';
+        l2.needsFollowup = false;
+        l2.badge = '🔥 Respondió Gmail · Pide reunión';
+        l2.timeline.unshift({ at: 'Sincronizado ahora', ch: 'GMAIL_INBOX', text: 'Respuesta detectada: "Hola! Sí, me sirve el plan en 24 cuotas. ¿Puedo pasar el viernes 11hs a ver la Hilux?"' });
+        selectedId = l2.id;
+      }
+      const l5 = leads.find((l) => l.id === 'l5');
+      if (l5 && !l5.dnc) {
+        l5.dnc = true;
+        l5.stage = 'CLOSED';
+        l5.needsFollowup = false;
+        l5.badge = '🛑 Opt-out detectado';
+        l5.timeline.unshift({ at: 'Sincronizado ahora', ch: 'GMAIL_INBOX', text: 'Respuesta detectada: "Por ahora no estamos interesados, por favor dar de baja." → Bloqueado DNC.' });
+      }
+      renderBoard();
+      renderDrawer();
+      showToast('↻ Sync Gmail completado: 1 reunión solicitada (Luciano Ferreyra) y 1 opt-out protegido en DNC.');
+    });
+
+    renderBoard();
+    renderDrawer();
   });
 </script>
+
+<style>
+  .crm-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+  .crm-kpi { padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .crm-kpi span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }
+  .crm-kpi strong { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+  .crm-kpi small { font-size: 0.76rem; color: var(--text-secondary); }
+
+  .crm-toolbar { padding: 0.85rem 1rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  .crm-input {
+    background: #080a10; border: 1px solid var(--border-medium); color: var(--text-primary);
+    border-radius: 8px; padding: 0.55rem 0.8rem; font-family: var(--font-body); font-size: 0.86rem; width: 100%; max-width: 320px;
+  }
+  .crm-input:focus { outline: none; border-color: var(--accent-cyan); }
+  .view-btn {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    padding: 0.45rem 0.85rem; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .view-btn.active { background: rgba(0,240,255,0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+  .crm-toast {
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;
+    padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 600; margin-bottom: 1rem;
+  }
+
+  .crm-workspace { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 1.15rem; align-items: start; }
+  .kanban-grid { display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem; }
+  .kanban-col {
+    background: rgba(9, 12, 20, 0.85); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.75rem; min-height: 360px;
+  }
+  .kanban-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; margin-bottom: 0.7rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); }
+  .col-count { background: rgba(255,255,255,0.08); padding: 0.1rem 0.45rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.7rem; }
+  .kanban-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+  .k-card {
+    background: rgba(20, 25, 38, 0.9); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.75rem; cursor: pointer; transition: all 0.18s ease;
+  }
+  .k-card:hover { border-color: rgba(0,240,255,0.45); transform: translateY(-1px); }
+  .k-selected { border-color: var(--accent-cyan) !important; box-shadow: 0 0 0 1px rgba(0,240,255,0.35); background: rgba(0,240,255,0.06); }
+  .k-pill { font-size: 0.68rem; padding: 0.15rem 0.45rem; border-radius: 999px; background: rgba(255,255,255,0.07); color: var(--text-secondary); }
+  .k-pill-dnc { background: rgba(239,68,68,0.16); color: #fca5a5; }
+  .k-pill-capi { background: rgba(168,85,247,0.18); color: #d8b4fe; font-family: var(--font-mono); }
+
+  .crm-drawer { padding: 1.25rem; position: sticky; top: 84px; }
+  .crm-drawer .crm-input { max-width: 100%; }
+
+  .crm-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 560px; }
+  .crm-table th { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border-medium); color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; }
+  .crm-table td { padding: 0.75rem; border-bottom: 1px solid var(--border-subtle); cursor: pointer; }
+  .crm-row:hover { background: rgba(255,255,255,0.03); }
+  .active-row { background: rgba(0,240,255,0.08); }
+
+  @media (max-width: 1120px) {
+    .crm-workspace { grid-template-columns: 1fr; }
+    .crm-drawer { position: static; }
+  }
+</style>

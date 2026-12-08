@@ -3,91 +3,245 @@ import Layout from '../../layouts/Layout.astro';
 import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
 ---
 
-<Layout 
-  title="Demo Inmobiliaria: Calificador de Prospectos | VASTTO"
-  description="Demostración y prototipo interactivo de calificación comercial de interesados inmobiliarios para San Rafael y Mendoza."
+<Layout
+  title="Demo Inmobiliaria: Calificador WhatsApp + Matching de Cartera | VASTTO"
+  description="Aplicación interactiva DEMO para inmobiliarias de San Rafael y Mendoza: escribí una consulta libre por WhatsApp, observá el triaje IA en vivo y el matching automático de propiedades."
 >
-  <section class="section" style="padding-top: 5rem;">
-    <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 3rem;">
-        <span class="badge badge-cyan section-eyebrow">PROTOTIPO EN NAVEGADOR • DATOS SINTÉTICOS</span>
-        <h1>Calificador Inteligente de Prospectos Inmobiliarios</h1>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
-          Demostración visual de cómo un flujo de captura procesa mensajes no estructurados de compradores, clasifica presupuestos en USD y estructura la información para el equipo de ventas.
+  <section class="section bg-tech-grid" style="padding-top: 3.5rem; padding-bottom: 4.5rem;">
+    <div class="container">
+      <div style="text-align:center; max-width:780px; margin:0 auto 2.25rem auto;">
+        <span class="badge badge-demo" style="margin-bottom:0.65rem;">DEMO INTERACTIVA • CALIFICADOR WHATSAPP + CARTERA • DATOS SINTÉTICOS</span>
+        <h1 style="font-size:clamp(1.75rem, 3vw, 2.5rem); margin:0;">Calificador Inteligente + Matching Inmobiliario</h1>
+        <p style="color:var(--text-secondary); margin-top:0.6rem; font-size:1rem; line-height:1.6;">
+          Escribí cualquier consulta como lo haría un comprador por WhatsApp (o probá un caso prearmado). El sistema extrae zona, presupuesto en USD, tipo de inmueble, calcula el <strong>Lead Score</strong> y cruza en vivo con la cartera disponible.
         </p>
       </div>
 
-      <div class="card-tech" style="padding: 2.5rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
-            SIMULACIÓN DE FLUJO EN CLIENTE
-          </div>
-          <span class="badge badge-emerald">DATOS SINTÉTICOS DE PRUEBA</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Entrada de Consulta Ficticia</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); font-style: italic; margin: 0;">
-              "Hola, busco lote de al menos 1.500 m2 en Las Paredes o Rama Caída. Tengo hasta 45.000 USD de contado y me gustaría escriturar antes de fin de año."
-            </p>
-          </div>
-
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Triaje y Extracción Semántica Simulada</h4>
-            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-emerald); line-height: 1.65;">
-              ✓ Intención detectada: COMPRA_TERRENO_RESIDENCIAL<br/>
-              ✓ Presupuesto analizado: USD 45.000 (Filtro aprobado)<br/>
-              ✓ Zonas solicitadas: ["Las Paredes", "Rama Caída"]<br/>
-              ✓ Lead Score asignado: 94 / 100 (Alta prioridad comercial)
+      <div class="inmo-grid">
+        <!-- Izquierda: Simulador de WhatsApp -->
+        <div class="card-depth" style="padding:1.35rem; display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.8rem; border-bottom:1px solid var(--border-subtle); margin-bottom:0.9rem;">
+            <div>
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:#25D366; font-weight:700;">● WHATSAPP BUSINESS SIMULADO</span>
+              <h3 style="margin:0.15rem 0 0 0; font-size:1.05rem;">Asistente Comercial 24/7</h3>
             </div>
+            <span class="badge badge-demo" style="font-size:0.64rem;">PROBÁ ESCRIBIR</span>
           </div>
 
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.75rem; color: #fff;">3. Procesamiento y Alcance Real de Implementación</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-              En una implementación real, este flujo podría conectarse con WhatsApp Business API para notificar al asesor, generar una ficha PDF del interesado y consultar un inventario inmobiliario actualizado para identificar propiedades coincidentes.
-            </p>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-              Esta demostración utiliza datos sintéticos y simula el procesamiento en el navegador. Actualmente no envía mensajes, no genera ni envía PDFs y no consulta un inventario inmobiliario real.
-            </p>
-            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin: 0;">
-              Las integraciones se desarrollan y configuran de acuerdo con las necesidades y los sistemas de cada inmobiliaria.
-            </p>
+          <!-- Consultas rápidas -->
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.9rem;">
+            <button type="button" class="quick-q" data-q="Hola, busco lote de al menos 1.200 m2 en Las Paredes o Rama Caída, tengo hasta 45.000 USD de contado.">Lote Las Paredes USD 45k</button>
+            <button type="button" class="quick-q" data-q="Buenas, busco casa 3 dormitorios en Centro o Unimev con cochera, presupuesto hasta 95.000 dólares.">Casa Centro USD 95k</button>
+            <button type="button" class="quick-q" data-q="Hola, quiero invertir en un departamento céntrico en San Rafael hasta 60.000 USD para renta.">Depto Inversión USD 60k</button>
           </div>
+
+          <!-- Mensajes del chat -->
+          <div id="inmo-chat-log" class="chat-box"></div>
+
+          <!-- Input libre del usuario -->
+          <form id="inmo-chat-form" style="display:flex; gap:0.5rem; margin-top:0.85rem;">
+            <input id="inmo-chat-input" type="text" class="inmo-input" placeholder="Ej: Busco casa en Rama Caída hasta 85000 USD..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Analizar →</button>
+          </form>
         </div>
 
-        <!-- Botones de Acción Comercial y Navegación -->
-        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; width: 100%;">
-            {WHATSAPP_ENABLED && (
-              <a 
-                href={getWhatsAppLink(WA_MESSAGES.demoInmobiliaria)} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="btn btn-whatsapp btn-lg"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
-                </svg>
-                <span>Quiero implementar esta solución en mi inmobiliaria</span>
-              </a>
-            )}
-            <a href="/demos" class="btn btn-secondary btn-lg">
-              Ver otras soluciones
-            </a>
+        <!-- Derecha: Ficha de Triaje IA + Propiedades Coincidentes -->
+        <div style="display:flex; flex-direction:column; gap:1.15rem;">
+          <!-- Ficha de Triaje -->
+          <div class="card-depth" style="padding:1.35rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.9rem;">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-cyan); font-weight:700;">EXTRACCIÓN SEMÁNTICA EN VIVO</span>
+              <span id="inmo-score-pill" class="badge badge-emerald" style="font-size:0.72rem;">LEAD SCORE: 94 / 100</span>
+            </div>
+            <div id="inmo-extracted-grid" class="ext-grid"></div>
           </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-            O escribe por correo a: <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[Demo Inmobiliaria] Consulta comercial')}`} style="color: var(--accent-cyan); text-decoration: underline;">{CONTACT_EMAIL}</a>
-          </p>
+
+          <!-- Cartera coincidente -->
+          <div class="card-depth" style="padding:1.35rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:#fcd34d; font-weight:700;">MATCHING AUTOMÁTICO DE CARTERA (SINTÉTICA)</span>
+              <span id="inmo-match-count" style="font-size:0.78rem; color:var(--text-muted);"></span>
+            </div>
+            <div id="inmo-matches" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+          </div>
         </div>
       </div>
 
-      <div class="card-tech" style="padding: 1.5rem; text-align: center; border-color: rgba(255, 255, 255, 0.08);">
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-          📌 <em>Aviso de transparencia: Prototipo conceptual ejecutado del lado del cliente. Toda integración comercial con CRMs, inventarios reales o WhatsApp Business API se diseña e implementa bajo contrato de desarrollo.</em>
+      <!-- Pie + CTA -->
+      <div class="card-tech" style="padding:1.75rem; margin-top:2rem; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); max-width:740px; margin:0 auto 1.25rem auto;">
+          ⚠️ <strong>Transparencia DEMO:</strong> Cartera y precios sintéticos ejecutados en tu navegador. En una implementación real para tu inmobiliaria se integra con tu stock real de propiedades, CRM y WhatsApp Business.
         </p>
+        <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
+          {WHATSAPP_ENABLED && (
+            <a href={getWhatsAppLink(WA_MESSAGES.demoInmobiliaria)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Quiero implementar esto en mi inmobiliaria
+            </a>
+          )}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta Solución Inmobiliaria')}`} class="btn btn-primary btn-lg">
+            Consultar por correo
+          </a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Ver otras DEMOs</a>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const inventory = [
+      { id: 'p1', title: 'Lote Residencial 1.500 m² — Las Paredes', type: 'lote', zone: 'las paredes', priceUsd: 38000, features: 'Agua + Luz · Listo para escriturar' },
+      { id: 'p2', title: 'Terreno 2.000 m² sobre Calle Cubillos — Rama Caída', type: 'lote', zone: 'rama caida', priceUsd: 44500, features: 'Zona turística · Ideal cabañas o vivienda' },
+      { id: 'p3', title: 'Casa 3 Dormitorios + Quincho — Barrio Unimev', type: 'casa', zone: 'unimev', priceUsd: 89000, features: 'Cochera doble · Apta crédito / contado' },
+      { id: 'p4', title: 'Casa Moderna 3 Dorm. — Centro San Rafael', type: 'casa', zone: 'centro', priceUsd: 94000, features: 'A 4 cuadras de Av. Hipólito Yrigoyen' },
+      { id: 'p5', title: 'Departamento 1 Dorm. a Estrenar — Centro', type: 'departamento', zone: 'centro', priceUsd: 54000, features: 'Alta demanda de renta · Balcón' },
+      { id: 'p6', title: 'Casa Quinta con Pileta — Rama Caída', type: 'casa', zone: 'rama caida', priceUsd: 118000, features: 'Parque 2.500 m² · Escritura inmediata' },
+    ];
+
+    const chatLog = document.getElementById('inmo-chat-log');
+    const extGrid = document.getElementById('inmo-extracted-grid');
+    const scorePill = document.getElementById('inmo-score-pill');
+    const matchesEl = document.getElementById('inmo-matches');
+    const matchCount = document.getElementById('inmo-match-count');
+
+    function norm(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function parseQuery(text) {
+      const t = norm(text);
+      const isRent = t.includes('alquil');
+      let type = 'todos';
+      if (t.includes('lote') || t.includes('terreno')) type = 'lote';
+      else if (t.includes('depto') || t.includes('departamento')) type = 'departamento';
+      else if (t.includes('casa') || t.includes('quinta')) type = 'casa';
+
+      const zones = [];
+      if (t.includes('paredes')) zones.push('las paredes');
+      if (t.includes('rama caida')) zones.push('rama caida');
+      if (t.includes('unimev')) zones.push('unimev');
+      if (t.includes('centro') || t.includes('centrico')) zones.push('centro');
+
+      const numMatches = text.replace(/\./g, '').match(/(\d{4,6})/);
+      let budget = numMatches ? parseInt(numMatches[1], 10) : null;
+      if (!budget) {
+        const kMatch = t.match(/(\d{2,3})\s*k/);
+        if (kMatch) budget = parseInt(kMatch[1], 10) * 1000;
+      }
+
+      let score = 62;
+      if (budget) score += 16;
+      if (zones.length) score += 10;
+      if (type !== 'todos') score += 6;
+      if (t.includes('contado') || t.includes('escritur') || t.includes('inmediat')) score += 5;
+      score = Math.min(score, 98);
+
+      return {
+        operation: isRent ? 'ALQUILER' : 'COMPRA',
+        type,
+        zones,
+        budget,
+        score,
+        priority: score >= 85 ? 'ALTA (Derivar inmediato)' : (score >= 70 ? 'MEDIA (Calificar)' : 'INICIAL'),
+      };
+    }
+
+    function runAnalysis(userText) {
+      const p = parseQuery(userText);
+      const matched = inventory.filter((item) => {
+        const typeOk = p.type === 'todos' || item.type === p.type;
+        const zoneOk = !p.zones.length || p.zones.includes(item.zone);
+        const budgetOk = !p.budget || item.priceUsd <= p.budget * 1.1;
+        return typeOk && zoneOk && budgetOk;
+      });
+      const shown = matched.length ? matched : inventory.slice(0, 2);
+
+      const botReply = matched.length
+        ? `¡Perfecto! Detecté búsqueda de ${p.operation.toLowerCase()} (${p.type === 'todos' ? 'propiedad' : p.type})${p.zones.length ? ' en ' + p.zones.join(' / ') : ''}${p.budget ? ' hasta USD ' + p.budget.toLocaleString('es-AR') : ''}. Encontré ${matched.length} opción(es) coincidentes y ya notifiqué al asesor con tu ficha.`
+        : `Gracias por escribirnos. Registré tu consulta y te muestro las 2 alternativas más cercanas en cartera mientras un asesor te contacta con opciones fuera de portal.`;
+
+      chatLog.innerHTML = `
+        <div class="msg-user"><span>Cliente (WhatsApp)</span><p>${userText}</p></div>
+        <div class="msg-bot"><span>Asistente VASTTO IA</span><p>${botReply}</p></div>
+      `;
+
+      scorePill.textContent = `LEAD SCORE: ${p.score} / 100`;
+      extGrid.innerHTML = `
+        <div class="ext-item"><span>OPERACIÓN</span><strong>${p.operation}</strong></div>
+        <div class="ext-item"><span>TIPO INMUEBLE</span><strong style="text-transform:capitalize;">${p.type}</strong></div>
+        <div class="ext-item"><span>ZONA DETECTADA</span><strong style="text-transform:capitalize;">${p.zones.length ? p.zones.join(', ') : 'San Rafael (General)'}</strong></div>
+        <div class="ext-item"><span>PRESUPUESTO</span><strong style="color:var(--accent-emerald);">${p.budget ? 'USD ' + p.budget.toLocaleString('es-AR') : 'A confirmar'}</strong></div>
+      `;
+
+      matchCount.textContent = `${matched.length} coincidencia(s) exacta(s)`;
+      matchesEl.innerHTML = shown.map((m) => `
+        <div class="prop-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.94rem; color:#fff;">${m.title}</strong>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">${m.features}</div>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700; color:var(--accent-cyan);">USD ${m.priceUsd.toLocaleString('es-AR')}</span>
+          </div>
+          <div style="margin-top:0.65rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); text-transform:uppercase;">${m.type} · ${m.zone}</span>
+            <button type="button" class="btn btn-secondary btn-sm visit-btn" style="padding:0.35rem 0.75rem; font-size:0.76rem;">Agendar Visita (DEMO)</button>
+          </div>
+        </div>
+      `).join('');
+
+      matchesEl.querySelectorAll('.visit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.textContent = '✓ Visita pre-agendada y asesor notificado';
+          btn.style.borderColor = '#10b981';
+          btn.style.color = '#6ee7b7';
+          btn.disabled = true;
+        });
+      });
+    }
+
+    document.querySelectorAll('.quick-q').forEach((b) => {
+      b.addEventListener('click', () => {
+        const q = b.getAttribute('data-q');
+        document.getElementById('inmo-chat-input').value = q;
+        runAnalysis(q);
+      });
+    });
+
+    document.getElementById('inmo-chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('inmo-chat-input').value.trim();
+      if (val) runAnalysis(val);
+    });
+
+    runAnalysis('Hola, busco lote de al menos 1.200 m2 en Las Paredes o Rama Caída, tengo hasta 45.000 USD de contado.');
+  });
+</script>
+
+<style>
+  .inmo-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.25rem; align-items: start; }
+  .quick-q {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    font-size: 0.74rem; padding: 0.35rem 0.65rem; border-radius: 999px; cursor: pointer;
+  }
+  .quick-q:hover { border-color: var(--accent-cyan); color: #fff; }
+  .chat-box {
+    background: #070a11; border: 1px solid var(--border-subtle); border-radius: 10px;
+    padding: 1rem; min-height: 230px; display: flex; flex-direction: column; gap: 0.75rem; flex: 1;
+  }
+  .msg-user { align-self: flex-end; max-width: 88%; background: rgba(37,211,102,0.14); border: 1px solid rgba(37,211,102,0.3); border-radius: 12px 12px 2px 12px; padding: 0.75rem 0.9rem; }
+  .msg-bot { align-self: flex-start; max-width: 90%; background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.25); border-radius: 12px 12px 12px 2px; padding: 0.75rem 0.9rem; }
+  .msg-user span, .msg-bot span { display: block; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .msg-user p, .msg-bot p { margin: 0; font-size: 0.86rem; color: #f8fafc; line-height: 1.48; }
+  .inmo-input {
+    flex: 1; background: #080a10; border: 1px solid var(--border-medium); color: #fff;
+    border-radius: 8px; padding: 0.6rem 0.85rem; font-size: 0.88rem;
+  }
+  .ext-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .ext-item { background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.7rem 0.85rem; }
+  .ext-item span { display: block; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
+  .ext-item strong { font-size: 0.92rem; color: #fff; }
+  .prop-card { background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.9rem 1rem; }
+  @media (max-width: 960px) { .inmo-grid { grid-template-columns: 1fr; } }
+</style>

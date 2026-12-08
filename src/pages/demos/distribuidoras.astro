@@ -4,80 +4,85 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
 ---
 
 <Layout
-  title="Demo Distribuidoras: Toma de Pedidos B2B | VASTTO"
-  description="Prototipo interactivo DEMO de estructuración de pedidos mayoristas y solicitudes de listas de precios para distribuidoras."
+  title="Demo Distribuidoras: Parser B2B WhatsApp + Orden Mayorista | VASTTO"
+  description="Consola interactiva DEMO para distribuidoras mayoristas: escribí un pedido informal por WhatsApp, observá la extracción automática de SKUs, control de stock, IVA y remito borrador."
 >
-  <section class="section" style="padding-top: 5rem;">
-    <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 2.75rem;">
-        <span class="badge badge-demo section-eyebrow">DEMO INTERACTIVA • DATOS SINTÉTICOS</span>
-        <h1>Captura B2B de Pedidos y Listas de Precios</h1>
-        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
-          Simulación visual de cómo una distribuidora mayorista ordena mensajes informales de clientes minoristas para reducir errores de transcripción hacia administración o depósito.
+  <section class="section bg-tech-grid" style="padding-top: 3.5rem; padding-bottom: 4.5rem;">
+    <div class="container">
+      <div style="text-align:center; max-width:800px; margin:0 auto 2.25rem auto;">
+        <span class="badge badge-demo" style="margin-bottom:0.65rem;">DEMO INTERACTIVA • PEDIDOS B2B + STOCK • DATOS SINTÉTICOS</span>
+        <h1 style="font-size:clamp(1.75rem, 3vw, 2.5rem); margin:0;">Consola B2B de Toma de Pedidos Mayoristas</h1>
+        <p style="color:var(--text-secondary); margin-top:0.6rem; font-size:1rem; line-height:1.6;">
+          Escribí un mensaje informal como el que manda un almacén por WhatsApp (ej. <em>"12 cajas aceite, 8 gaseosa y 15 harina"</em>). El sistema extrae los artículos, cruza lista de precios y stock, y prepara la orden editable lista para depósito.
         </p>
       </div>
 
-      <div class="card-tech" style="padding: 2.25rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
-            SIMULACIÓN CLIENT-SIDE • DISTRIBUIDORA MAYORISTA
-          </div>
-          <span class="badge badge-demo">MODO DEMO</span>
-        </div>
-
-        <div style="margin-bottom: 1.25rem;">
-          <label for="dist-msg-select" style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:0.5rem; color:#fff;">
-            Elegí un escenario sintético para simular la extracción:
-          </label>
-          <select id="dist-msg-select" style="width:100%; background:#080a10; border:1px solid var(--border-medium); color:#fff; padding:0.75rem 1rem; border-radius:8px; font-family:var(--font-body);">
-            <option value="pedido">Escenario 1: Pedido mixto por WhatsApp (Almacén El Sur)</option>
-            <option value="lista">Escenario 2: Solicitud de lista de precios vigente (Autoservicio Centro)</option>
-            <option value="reposicion">Escenario 3: Reposición recurrente quincenal (Minimarket Ruta 143)</option>
-          </select>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem;">
-          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Mensaje de entrada (simulado)</h4>
-            <p id="dist-raw-msg" style="font-size: 0.94rem; color: var(--text-secondary); font-style: italic; margin: 0;">
-              "Hola! Soy Carlos de Almacén El Sur. Mandame para el jueves 10 cajas aceite girasol 900ml, 6 packs gaseosa cola 2.25L y confirmame si entró yerba 500g."
-            </p>
+      <div class="dist-grid">
+        <!-- Izquierda: Entrada de pedido WhatsApp -->
+        <div class="card-depth" style="padding:1.4rem; display:flex; flex-direction:column; gap:0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+            <span class="mono-lbl">1. MENSAJE ENTRANTE DEL COMERCIO (WHATSAPP)</span>
+            <span class="badge badge-demo" style="font-size:0.66rem;">MODO DEMO</span>
           </div>
 
-          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Estructuración automática para depósito / CRM</h4>
-            <pre id="dist-parsed-json" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-emerald); margin: 0; white-space: pre-wrap;">{`{
-  "modo": "SIMULACION_DEMO",
-  "cliente_identificado": "Almacén El Sur (Cuenta #1042)",
-  "tipo_solicitud": "PEDIDO_MAYORISTA_Y_CONSULTA_STOCK",
-  "ventana_entrega": "Jueves",
-  "items": [
-    { "sku": "Aceite Girasol 900ml", "cantidad": 10, "unidad": "cajas" },
-    { "sku": "Gaseosa Cola 2.25L", "cantidad": 6, "unidad": "packs" }
-  ],
-  "pendiente_validar": ["Disponibilidad yerba 500g"],
-  "estado_sugerido": "BORRADOR_PARA_REVISION_HUMANA"
-}`}</pre>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="preset-btn" data-msg="Hola! Soy de Almacén El Sur. Mandame para el jueves 10 cajas aceite, 6 packs gaseosa y 12 harina. Factura A.">Pedido Almacén El Sur</button>
+            <button type="button" class="preset-btn" data-msg="Buen día, repetimos reposición: 15 harina, 20 azucar y 8 yerba para reparto en Cuadro Nacional.">Reposición Quincenal</button>
+            <button type="button" class="preset-btn" data-msg="Necesito 25 cajas aceite y 10 packs gaseosa urgente para el fin de semana.">Pedido Grande (Alerta Stock)</button>
           </div>
 
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">Alcance real de implementación</h4>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">
-              Esta pantalla opera localmente con datos sintéticos (DEMO) y no consulta inventarios reales ni emite remitos. En una implementación a medida para una distribuidora se conecta a su catálogo vigente, lista de precios y flujo de aprobación de ventas.
-            </p>
+          <textarea id="dist-input" rows="4" class="dist-textarea" placeholder="Escribí un pedido: ej. 10 aceite, 6 gaseosa, 12 harina..."></textarea>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+            <label style="font-size:0.82rem; color:var(--text-secondary); display:flex; align-items:center; gap:0.4rem;">
+              Comprobante:
+              <select id="dist-invoice" class="dist-select">
+                <option value="A">Factura A (+21% IVA discriminado)</option>
+                <option value="B">Factura B (Consumidor Final)</option>
+              </select>
+            </label>
+            <button type="button" id="dist-parse-btn" class="btn btn-primary btn-sm">⚡ Extraer Pedido con IA →</button>
+          </div>
+
+          <div style="background:rgba(0,0,0,0.35); border:1px solid var(--border-subtle); border-radius:8px; padding:0.8rem 0.95rem; font-size:0.78rem; color:var(--text-muted);">
+            <strong style="color:#fff;">Catálogo sintético reconocido:</strong> <code>aceite</code> (ARS 24.500/caja · Stock 18), <code>gaseosa</code> (ARS 14.200/pack · Stock 30), <code>harina</code> (ARS 11.800/bulto · Stock 45), <code>azucar</code> (ARS 13.500/bulto · Stock 40), <code>yerba</code> (ARS 19.600/pack · Stock 22).
           </div>
         </div>
 
-        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <!-- Derecha: Orden estructurada editable + Confirmación Depósito -->
+        <div class="card-depth" style="padding:1.4rem; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:0.75rem;">
+            <div>
+              <span class="mono-lbl">2. BORRADOR DE ORDEN PARA DEPÓSITO / ERP</span>
+              <h3 id="dist-order-id" style="margin:0.15rem 0 0 0; font-size:1.1rem;">Orden Borrador #B2B-4092</h3>
+            </div>
+            <span id="dist-order-status" class="badge badge-demo" style="font-size:0.66rem;">PENDIENTE REVISIÓN</span>
+          </div>
+
+          <div id="dist-items-wrap" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+
+          <div id="dist-totals" style="background:rgba(0,0,0,0.4); border:1px solid var(--border-subtle); border-radius:10px; padding:0.9rem 1rem; font-size:0.88rem;"></div>
+
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button type="button" id="dist-confirm-btn" class="btn btn-emerald btn-sm" style="flex:1;">✓ Aprobar y Enviar a Depósito (Simulación)</button>
+          </div>
+
+          <pre id="dist-erp-json" style="background:#05070d; border:1px solid var(--border-subtle); border-radius:8px; padding:0.85rem; font-family:var(--font-mono); font-size:0.74rem; color:#93c5fd; margin:0; white-space:pre-wrap; max-height:190px; overflow-y:auto;"></pre>
+        </div>
+      </div>
+
+      <div class="card-tech" style="padding:1.75rem; margin-top:2rem; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); max-width:740px; margin:0 auto 1.25rem auto;">
+          ⚠️ <strong>Transparencia DEMO:</strong> Precios, stock y remitos son sintéticos y corren localmente en tu navegador. En producción se conecta a tu lista mayorista vigente, sistema de stock o ERP.
+        </p>
+        <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
           {WHATSAPP_ENABLED && (
             <a href={getWhatsAppLink(WA_MESSAGES.distribuidoras)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
-              Consultar para mi distribuidora
+              Quiero implementar esto en mi distribuidora
             </a>
           )}
-          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta DEMO Distribuidoras')}`} class="btn btn-secondary btn-lg">
-            Escribir por correo
-          </a>
-          <a href="/demos" class="btn btn-secondary btn-lg">Volver a DEMOs</a>
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta Pedidos B2B Distribuidoras')}`} class="btn btn-primary btn-lg">Escribir por correo</a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Ver otras DEMOs</a>
         </div>
       </div>
     </div>
@@ -86,58 +91,136 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    const data = {
-      pedido: {
-        raw: '"Hola! Soy Carlos de Almacén El Sur. Mandame para el jueves 10 cajas aceite girasol 900ml, 6 packs gaseosa cola 2.25L y confirmame si entró yerba 500g."',
-        json: {
-          modo: 'SIMULACION_DEMO',
-          cliente_identificado: 'Almacén El Sur (Cuenta #1042)',
-          tipo_solicitud: 'PEDIDO_MAYORISTA_Y_CONSULTA_STOCK',
-          ventana_entrega: 'Jueves',
-          items: [
-            { sku: 'Aceite Girasol 900ml', cantidad: 10, unidad: 'cajas' },
-            { sku: 'Gaseosa Cola 2.25L', cantidad: 6, unidad: 'packs' },
-          ],
-          pendiente_validar: ['Disponibilidad yerba 500g'],
-          estado_sugerido: 'BORRADOR_PARA_REVISION_HUMANA',
-        },
-      },
-      lista: {
-        raw: '"Buen día, de Autoservicio Centro. ¿Me pasan la lista mayorista actualizada de bebidas y limpieza para evaluar compras del mes?"',
-        json: {
-          modo: 'SIMULACION_DEMO',
-          cliente_identificado: 'Autoservicio Centro (Prospecto B2B)',
-          tipo_solicitud: 'SOLICITUD_LISTA_DE_PRECIOS',
-          rubros_solicitados: ['Bebidas', 'Limpieza'],
-          accion_sugerida: 'Enviar PDF lista mayorista + registrar seguimiento en 72h',
-          estado_sugerido: 'PENDIENTE_ENVIO_COMERCIAL',
-        },
-      },
-      reposicion: {
-        raw: '"Hola, repetimos el pedido habitual de harina x20 y azúcar x15 para el reparto de mañana en Cuadro Nacional."',
-        json: {
-          modo: 'SIMULACION_DEMO',
-          cliente_identificado: 'Minimarket Ruta 143 (Cliente Activo)',
-          tipo_solicitud: 'REPOSICION_RECURRENTE',
-          zona_reparto: 'Cuadro Nacional, San Rafael',
-          items: [
-            { sku: 'Harina 000 1kg', cantidad: 20, unidad: 'bultos' },
-            { sku: 'Azúcar 1kg', cantidad: 15, unidad: 'bultos' },
-          ],
-          estado_sugerido: 'LISTO_PARA_CONFIRMAR_REPARTO',
-        },
-      },
-    };
-    const sel = document.getElementById('dist-msg-select');
-    const rawEl = document.getElementById('dist-raw-msg');
-    const jsonEl = document.getElementById('dist-parsed-json');
-    if (sel && rawEl && jsonEl) {
-      sel.addEventListener('change', () => {
-        const item = data[sel.value];
-        if (!item) return;
-        rawEl.textContent = item.raw;
-        jsonEl.textContent = JSON.stringify(item.json, null, 2);
-      });
+    const catalog = [
+      { key: 'aceite', sku: 'ACE-900-12', name: 'Aceite Girasol 900ml (Caja x12)', price: 24500, stock: 18 },
+      { key: 'gaseosa', sku: 'GAS-225-6', name: 'Gaseosa Cola 2.25L (Pack x6)', price: 14200, stock: 30 },
+      { key: 'harina', sku: 'HAR-000-10', name: 'Harina 000 1kg (Bulto x10)', price: 11800, stock: 45 },
+      { key: 'azucar', sku: 'AZU-1KG-10', name: 'Azúcar Común 1kg (Bulto x10)', price: 13500, stock: 40 },
+      { key: 'yerba', sku: 'YER-500-10', name: 'Yerba Mate 500g (Pack x10)', price: 19600, stock: 22 },
+    ];
+
+    let orderItems = [];
+    let confirmed = false;
+
+    const inputEl = document.getElementById('dist-input');
+    const invoiceEl = document.getElementById('dist-invoice');
+    const itemsWrap = document.getElementById('dist-items-wrap');
+    const totalsEl = document.getElementById('dist-totals');
+    const erpEl = document.getElementById('dist-erp-json');
+    const statusPill = document.getElementById('dist-order-status');
+    const confirmBtn = document.getElementById('dist-confirm-btn');
+
+    function norm(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
+
+    function parseOrderText(text) {
+      const t = norm(text);
+      const found = [];
+      catalog.forEach((prod) => {
+        if (t.includes(prod.key)) {
+          const rx = new RegExp(`(\\d+)\\s*(?:cajas?|packs?|bultos?|u\\.?|unidades?)?\\s*(?:de\\s+)?${prod.key}`);
+          const m = t.match(rx);
+          const qty = m ? Math.max(1, parseInt(m[1], 10)) : 5;
+          found.push({ ...prod, qty });
+        }
+      });
+      orderItems = found.length ? found : [{ ...catalog[0], qty: 6 }, { ...catalog[1], qty: 4 }];
+      confirmed = false;
+      renderOrder();
+    }
+
+    function renderOrder() {
+      const invType = invoiceEl.value;
+      statusPill.textContent = confirmed ? 'ENVIADO A DEPÓSITO (DEMO)' : 'PENDIENTE REVISIÓN';
+      statusPill.className = confirmed ? 'badge badge-emerald' : 'badge badge-demo';
+      confirmBtn.textContent = confirmed ? '✓ Remito Borrador Emitido (DEMO)' : '✓ Aprobar y Enviar a Depósito (Simulación)';
+
+      itemsWrap.innerHTML = orderItems.map((it, idx) => {
+        const overStock = it.qty > it.stock;
+        return `
+          <div style="background:rgba(0,0,0,0.38); border:1px solid ${overStock ? 'rgba(239,68,68,0.5)' : 'var(--border-subtle)'}; border-radius:9px; padding:0.75rem 0.9rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:0.88rem; color:#fff;">${it.name}</strong>
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:${overStock ? '#fca5a5' : 'var(--text-muted)'};">
+                  SKU: ${it.sku} · ARS ${it.price.toLocaleString('es-AR')} c/u · ${overStock ? `⚠ Supera stock (${it.stock} disp.)` : `Stock OK (${it.stock} disp.)`}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <button type="button" class="qty-btn" data-idx="${idx}" data-delta="-1">−</button>
+                <strong style="font-family:var(--font-mono); min-width:26px; text-align:center;">${it.qty}</strong>
+                <button type="button" class="qty-btn" data-idx="${idx}" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      itemsWrap.querySelectorAll('.qty-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = Number(b.getAttribute('data-idx'));
+          const d = Number(b.getAttribute('data-delta'));
+          orderItems[i].qty = Math.max(1, orderItems[i].qty + d);
+          confirmed = false;
+          renderOrder();
+        });
+      });
+
+      const subtotal = orderItems.reduce((acc, it) => acc + it.qty * it.price, 0);
+      const iva = invType === 'A' ? Math.round(subtotal * 0.21) : 0;
+      const total = subtotal + iva;
+
+      totalsEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; color:var(--text-secondary); margin-bottom:0.3rem;"><span>Subtotal Neto</span><span>ARS ${subtotal.toLocaleString('es-AR')}</span></div>
+        <div style="display:flex; justify-content:space-between; color:var(--text-secondary); margin-bottom:0.4rem;"><span>IVA (${invType === 'A' ? '21% Discriminado' : 'Incluido Factura B'})</span><span>ARS ${iva.toLocaleString('es-AR')}</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1rem; color:var(--accent-cyan); border-top:1px solid var(--border-subtle); padding-top:0.45rem;"><span>TOTAL ORDEN</span><span>ARS ${total.toLocaleString('es-AR')}</span></div>
+      `;
+
+      erpEl.textContent = JSON.stringify({
+        modo: 'SIMULACION_DEMO_B2B',
+        remito_borrador: 'B2B-4092',
+        estado: confirmed ? 'CONFIRMED_FOR_WAREHOUSE' : 'DRAFT_PENDING_APPROVAL',
+        comprobante: `FACTURA_${invType}`,
+        alertas_stock: orderItems.filter((x) => x.qty > x.stock).map((x) => `${x.sku}: pedido ${x.qty} > stock ${x.stock}`),
+        items: orderItems.map((x) => ({ sku: x.sku, cantidad: x.qty, subtotal_ars: x.qty * x.price })),
+        total_ars: total,
+      }, null, 2);
+    }
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        inputEl.value = btn.getAttribute('data-msg');
+        parseOrderText(inputEl.value);
+      });
+    });
+
+    document.getElementById('dist-parse-btn').addEventListener('click', () => parseOrderText(inputEl.value));
+    invoiceEl.addEventListener('change', renderOrder);
+    confirmBtn.addEventListener('click', () => { confirmed = true; renderOrder(); });
+
+    inputEl.value = 'Hola! Soy de Almacén El Sur. Mandame para el jueves 10 cajas aceite, 6 packs gaseosa y 12 harina. Factura A.';
+    parseOrderText(inputEl.value);
   });
 </script>
+
+<style>
+  .dist-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.25rem; align-items: start; }
+  .mono-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700; }
+  .preset-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    font-size: 0.74rem; padding: 0.35rem 0.7rem; border-radius: 999px; cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--accent-cyan); color: #fff; }
+  .dist-textarea {
+    width: 100%; background: #080a10; border: 1px solid var(--border-medium); color: #fff;
+    border-radius: 10px; padding: 0.85rem; font-family: var(--font-body); font-size: 0.9rem; resize: vertical;
+  }
+  .dist-select { background: #080a10; border: 1px solid var(--border-medium); color: #fff; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-medium);
+    background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; cursor: pointer;
+  }
+  .qty-btn:hover { border-color: var(--accent-cyan); }
+  @media (max-width: 960px) { .dist-grid { grid-template-columns: 1fr; } }
+</style>

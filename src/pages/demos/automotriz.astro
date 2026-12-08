@@ -3,87 +3,253 @@ import Layout from '../../layouts/Layout.astro';
 import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
 ---
 
-<Layout 
-  title="Demo Automotriz: Filtro de Permutas y Cuotas | VASTTO"
-  description="Demostración y prototipo comercial para agencias y concesionarias de autos en Mendoza. Simulación de permutas y precualificación financiera."
+<Layout
+  title="Demo Concesionarias: Cotizador de Permutas y Financiación | VASTTO"
+  description="Aplicación interactiva DEMO para concesionarias y agencias de autos: elegí unidad en stock, simulá entrega de permuta, anticipo y cuotas estimadas en vivo."
 >
-  <section class="section" style="padding-top: 5rem;">
-    <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 3rem;">
-        <span class="badge badge-cyan section-eyebrow">PROTOTIPO EN NAVEGADOR • DATOS SINTÉTICOS</span>
-        <h1>Simulador Comercial para Agencias de Autos</h1>
-        <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
-          Herramienta conceptual orientada a concesionarias para captar consultas de interesados, tasar permutas con datos estandarizados y simular anticipos y cuotas orientativas.
+  <section class="section bg-tech-grid" style="padding-top: 3.5rem; padding-bottom: 4.5rem;">
+    <div class="container">
+      <div style="text-align:center; max-width:800px; margin:0 auto 2.25rem auto;">
+        <span class="badge badge-demo" style="margin-bottom:0.65rem;">DEMO INTERACTIVA • CONCESIONARIAS • DATOS SINTÉTICOS</span>
+        <h1 style="font-size:clamp(1.75rem, 3vw, 2.5rem); margin:0;">Cotizador Interactivo de Stock, Permutas y Financiación</h1>
+        <p style="color:var(--text-secondary); margin-top:0.6rem; font-size:1rem; line-height:1.6;">
+          Mostrale a tus compradores una experiencia clara desde el celular: eligen unidad, cargan su usado en permuta, simulan cuotas orientativas y llegan a tu vendedor ya <strong>precualificados</strong>.
         </p>
       </div>
 
-      <div class="card-tech" style="padding: 2.5rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
-            SIMULACIÓN DE ATENCIÓN COMERCIAL
-          </div>
-          <span class="badge badge-emerald">DATOS SINTÉTICOS DE PRUEBA</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Consulta del Cliente</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); font-style: italic; margin: 0;">
-              "Tengo una Hilux 2018 SRV con 140.000 km y quiero subir a una 2022. ¿Cuánto me toman la permuta y qué diferencia me queda financiar?"
-            </p>
+      <div class="auto-grid">
+        <!-- Izquierda: Configurador interactivo -->
+        <div class="card-depth" style="padding:1.5rem; display:flex; flex-direction:column; gap:1.15rem;">
+          <div>
+            <span class="mono-lbl">1. UNIDAD OBJETIVO (STOCK SINTÉTICO)</span>
+            <div id="auto-stock-grid" class="stock-grid" style="margin-top:0.55rem;"></div>
           </div>
 
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Cálculo Estimado y Calificación</h4>
-            <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-emerald); line-height: 1.65;">
-              ✓ Vehículo de entrega: Toyota Hilux 2018 SRV (Tasación orientativa registrada)<br/>
-              ✓ Unidad objetivo: Toyota Hilux 2022 en inventario activo<br/>
-              ✓ Brecha financiera estimada: calculada según parámetros ingresados en pesos / USD<br/>
-              ✓ Opciones de financiación simuladas: 12, 24 y 36 cuotas fijas
+          <div style="border-top:1px solid var(--border-subtle); padding-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <span class="mono-lbl">2. ¿ENTREGÁS USADO EN PERMUTA?</span>
+              <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.84rem; cursor:pointer;">
+                <input type="checkbox" id="auto-has-trade" checked /> Incluir permuta
+              </label>
+            </div>
+            <div id="auto-trade-fields" class="trade-grid">
+              <div>
+                <label class="field-lbl">Vehículo a entregar</label>
+                <select id="auto-trade-model" class="auto-input">
+                  <option value="21000">Toyota Hilux SRV 2018 (Ref. USD 21.000)</option>
+                  <option value="14500">Peugeot 208 Feline 2020 (Ref. USD 14.500)</option>
+                  <option value="17000">VW Amarok Trendline 2019 (Ref. USD 17.000)</option>
+                  <option value="11500">Ford Focus SE 2017 (Ref. USD 11.500)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl">Estado / Kilometraje</label>
+                <select id="auto-trade-cond" class="auto-input">
+                  <option value="1.0">Muy bueno (&lt; 90.000 km)</option>
+                  <option value="0.92" selected>Bueno (90k – 150k km)</option>
+                  <option value="0.82">Con detalles (&gt; 150.000 km)</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="margin-bottom: 0.75rem; color: #fff;">3. Procesamiento y Alcance Real de Implementación</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">
-              En una implementación de producción, este simulador puede integrarse con el inventario real de usados y 0km de la agencia, tablas de valuación (DNRPA / CCA) y el calendario de visitas del salón de ventas.
-            </p>
-            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin: 0;">
-              Esta demostración es un prototipo del lado del cliente y no consulta bases de datos vehiculares en vivo.
-            </p>
+          <div style="border-top:1px solid var(--border-subtle); padding-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <span class="mono-lbl">3. ANTICIPO ADICIONAL EN EFECTIVO</span>
+              <strong id="auto-down-val" style="font-family:var(--font-mono); color:var(--accent-cyan);">USD 4.000</strong>
+            </div>
+            <input type="range" id="auto-down-slider" min="0" max="20000" step="500" value="4000" style="width:100%; accent-color:#00f0ff;" />
+
+            <div style="margin-top:0.9rem;">
+              <span class="mono-lbl" style="display:block; margin-bottom:0.45rem;">4. PLAZO DE FINANCIACIÓN ORIENTATIVO</span>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="button" class="term-btn" data-m="12">12 cuotas</button>
+                <button type="button" class="term-btn active" data-m="24">24 cuotas</button>
+                <button type="button" class="term-btn" data-m="36">36 cuotas</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
-          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; width: 100%;">
-            {WHATSAPP_ENABLED && (
-              <a 
-                href={getWhatsAppLink(WA_MESSAGES.demoAutomotriz)} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="btn btn-whatsapp btn-lg"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
-                </svg>
-                <span>Consultar Implementación para mi Agencia</span>
-              </a>
-            )}
-            <a href="/demos" class="btn btn-secondary btn-lg">
-              Ver otras soluciones
-            </a>
+        <!-- Derecha: Resumen Financiero + Ficha Vendedor -->
+        <div style="display:flex; flex-direction:column; gap:1.15rem;">
+          <div class="card-depth" style="padding:1.5rem; border-color:rgba(0,240,255,0.3);">
+            <span class="mono-lbl">RESUMEN DE OPERACIÓN ESTIMADA (DEMO)</span>
+            <h3 id="sum-title" style="margin:0.3rem 0 1rem 0; font-size:1.25rem;">Toyota Hilux SRV 4x4 2022</h3>
+
+            <div class="sum-rows">
+              <div class="sum-row"><span>Valor unidad seleccionada</span><strong id="sum-price">USD 39.500</strong></div>
+              <div class="sum-row"><span>Toma orientativa de permuta</span><strong id="sum-trade" style="color:var(--accent-emerald);">- USD 19.320</strong></div>
+              <div class="sum-row"><span>Anticipo adicional</span><strong id="sum-down" style="color:var(--accent-emerald);">- USD 4.000</strong></div>
+              <div class="sum-row sum-total"><span>Saldo estimado a financiar</span><strong id="sum-balance" style="color:var(--accent-cyan);">USD 16.180</strong></div>
+            </div>
+
+            <div style="background:rgba(0,240,255,0.08); border:1px solid rgba(0,240,255,0.28); border-radius:10px; padding:1rem; margin-top:1rem; text-align:center;">
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-secondary); display:block;">CUOTA MENSUAL REFERENCIAL (TASA SIMULADA)</span>
+              <strong id="sum-installment" style="font-size:1.75rem; color:#fff; font-family:var(--font-mono);">USD 845 / mes</strong>
+              <span id="sum-term-note" style="display:block; font-size:0.76rem; color:var(--text-muted); margin-top:0.2rem;">En 24 cuotas orientativas · Sujeto a peritaje físico y aprobación crediticia</span>
+            </div>
+
+            <button type="button" id="auto-book-btn" class="btn btn-primary" style="width:100%; margin-top:1rem;">
+              ✓ Generar Ficha de Precualificación y Agendar Peritaje (DEMO)
+            </button>
           </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-            O escribe por correo a: <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[Demo Automotriz] Consulta comercial')}`} style="color: var(--accent-cyan); text-decoration: underline;">{CONTACT_EMAIL}</a>
-          </p>
+
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-buttons">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+              </div>
+              <div class="terminal-title">ficha-vendedor-crm.json (DEMO)</div>
+            </div>
+            <pre id="auto-crm-json" class="terminal-body" style="font-size:0.76rem; color:#93c5fd; margin:0; white-space:pre-wrap;"></pre>
+          </div>
         </div>
       </div>
 
-      <div class="card-tech" style="padding: 1.5rem; text-align: center; border-color: rgba(255, 255, 255, 0.08);">
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-          📌 <em>Aviso de transparencia: Prototipo visual del lado del cliente. La conexión con sistemas de inventario o tasación externa se cotiza según las herramientas vigentes de la concesionaria.</em>
+      <div class="card-tech" style="padding:1.75rem; margin-top:2rem; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); max-width:740px; margin:0 auto 1.25rem auto;">
+          ⚠️ <strong>Transparencia DEMO:</strong> Valores de unidades, tasaciones y tasas son estrictamente ilustrativos y no constituyen oferta financiera vinculante. En producción se conectan al catálogo y tablas vigentes de cada concesionaria.
         </p>
+        <div style="display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;">
+          {WHATSAPP_ENABLED && (
+            <a href={getWhatsAppLink(WA_MESSAGES.demoAutomotriz)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Quiero implementar esto en mi concesionaria
+            </a>
+          )}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta Cotizador Automotriz')}`} class="btn btn-primary btn-lg">Consultar por correo</a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Ver otras DEMOs</a>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const stock = [
+      { id: 'c1', name: 'Toyota Hilux SRV 4x4 2022', meta: '48.000 km · Automática', price: 39500 },
+      { id: 'c2', name: 'VW Amarok V6 Comfortline 2021', meta: '62.000 km · 4Motion', price: 36800 },
+      { id: 'c3', name: 'Ford Ranger XLS 3.2 2022', meta: '55.000 km · Manual', price: 33200 },
+      { id: 'c4', name: 'Peugeot 208 Allure Pack 2023', meta: '18.000 km · Nafta', price: 19800 },
+    ];
+    let selectedCar = stock[0];
+    let months = 24;
+    let booked = false;
+
+    const stockEl = document.getElementById('auto-stock-grid');
+    const hasTradeEl = document.getElementById('auto-has-trade');
+    const tradeModelEl = document.getElementById('auto-trade-model');
+    const tradeCondEl = document.getElementById('auto-trade-cond');
+    const downSlider = document.getElementById('auto-down-slider');
+    const downValEl = document.getElementById('auto-down-val');
+    const bookBtn = document.getElementById('auto-book-btn');
+
+    function renderStock() {
+      stockEl.innerHTML = stock.map((c) => `
+        <button type="button" class="car-btn ${c.id === selectedCar.id ? 'active' : ''}" data-car="${c.id}">
+          <strong>${c.name}</strong>
+          <span>${c.meta}</span>
+          <b style="color:var(--accent-cyan);">USD ${c.price.toLocaleString('es-AR')}</b>
+        </button>
+      `).join('');
+      stockEl.querySelectorAll('.car-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedCar = stock.find((x) => x.id === b.getAttribute('data-car')) || stock[0];
+          booked = false;
+          renderStock();
+          recalc();
+        });
+      });
+    }
+
+    function recalc() {
+      const hasTrade = hasTradeEl.checked;
+      document.getElementById('auto-trade-fields').style.opacity = hasTrade ? '1' : '0.4';
+      const tradeVal = hasTrade ? Math.round(Number(tradeModelEl.value) * Number(tradeCondEl.value)) : 0;
+      const down = Number(downSlider.value);
+      downValEl.textContent = `USD ${down.toLocaleString('es-AR')}`;
+
+      const balance = Math.max(0, selectedCar.price - tradeVal - down);
+      const factor = months === 12 ? 1.12 : (months === 24 ? 1.24 : 1.38);
+      const installment = balance > 0 ? Math.round((balance * factor) / months) : 0;
+
+      document.getElementById('sum-title').textContent = selectedCar.name;
+      document.getElementById('sum-price').textContent = `USD ${selectedCar.price.toLocaleString('es-AR')}`;
+      document.getElementById('sum-trade').textContent = hasTrade ? `- USD ${tradeVal.toLocaleString('es-AR')}` : 'Sin permuta';
+      document.getElementById('sum-down').textContent = `- USD ${down.toLocaleString('es-AR')}`;
+      document.getElementById('sum-balance').textContent = `USD ${balance.toLocaleString('es-AR')}`;
+      document.getElementById('sum-installment').textContent = balance > 0 ? `USD ${installment.toLocaleString('es-AR')} / mes` : 'Pago Contado / Cubierto';
+      document.getElementById('sum-term-note').textContent = `En ${months} cuotas orientativas · Sujeto a peritaje físico y aprobación crediticia`;
+
+      const ratio = (tradeVal + down) / selectedCar.price;
+      const qual = ratio >= 0.5 ? 'ALTA (Cubre ≥ 50%)' : (ratio >= 0.3 ? 'MEDIA (Viable con crédito)' : 'BAJA (Requiere mayor anticipo)');
+
+      document.getElementById('auto-crm-json').textContent = JSON.stringify({
+        modo: 'SIMULACION_DEMO',
+        unidad_interes: selectedCar.name,
+        entrega_permuta: hasTrade ? tradeModelEl.options[tradeModelEl.selectedIndex].text : false,
+        valor_permuta_orientativo_usd: tradeVal,
+        anticipo_efectivo_usd: down,
+        saldo_a_financiar_usd: balance,
+        plazo_meses: months,
+        calificacion_comercial: qual,
+        peritaje_agendado: booked,
+      }, null, 2);
+
+      bookBtn.textContent = booked
+        ? '✓ Ficha enviada al vendedor y peritaje pre-agendado (DEMO)'
+        : '✓ Generar Ficha de Precualificación y Agendar Peritaje (DEMO)';
+    }
+
+    hasTradeEl.addEventListener('change', () => { booked = false; recalc(); });
+    tradeModelEl.addEventListener('change', () => { booked = false; recalc(); });
+    tradeCondEl.addEventListener('change', () => { booked = false; recalc(); });
+    downSlider.addEventListener('input', () => { booked = false; recalc(); });
+
+    document.querySelectorAll('.term-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.term-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        months = Number(btn.getAttribute('data-m'));
+        booked = false;
+        recalc();
+      });
+    });
+
+    bookBtn.addEventListener('click', () => {
+      booked = true;
+      recalc();
+    });
+
+    renderStock();
+    recalc();
+  });
+</script>
+
+<style>
+  .auto-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.25rem; align-items: start; }
+  .mono-lbl { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700; }
+  .field-lbl { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .stock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .car-btn {
+    background: rgba(0,0,0,0.36); border: 1px solid var(--border-subtle); border-radius: 10px;
+    padding: 0.75rem; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.2rem; color: #fff;
+  }
+  .car-btn span { font-size: 0.74rem; color: var(--text-muted); }
+  .car-btn b { font-family: var(--font-mono); font-size: 0.82rem; margin-top: 0.2rem; }
+  .car-btn.active { border-color: var(--accent-cyan); background: rgba(0,240,255,0.1); }
+  .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .auto-input { width: 100%; background: #080a10; border: 1px solid var(--border-medium); color: #fff; border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.84rem; }
+  .term-btn {
+    flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    padding: 0.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.84rem;
+  }
+  .term-btn.active { background: rgba(0,240,255,0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+  .sum-rows { display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; color: var(--text-secondary); }
+  .sum-total { border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; margin-top: 0.2rem; font-size: 1.02rem; color: #fff; }
+  @media (max-width: 960px) { .auto-grid, .stock-grid, .trade-grid { grid-template-columns: 1fr; } }
+</style>
