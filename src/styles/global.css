@@ -475,7 +475,19 @@ p {
   background: rgba(245, 158, 11, 0.14);
   color: #fcd34d;
   border: 1px solid rgba(245, 158, 11, 0.35);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+}
+
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.card-depth, .card-tech, .terminal-window {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Shimmer highlight border (Magic UI inspired, pure CSS zero-JS) */
