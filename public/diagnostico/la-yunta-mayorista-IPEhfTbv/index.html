@@ -10,20 +10,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0b1120;
+      --navy: #070b14;
+      --navy-mid: #0f172a;
       --slate-900: #0f172a;
       --slate-700: #334155;
       --slate-500: #64748b;
       --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
       --slate-50: #f8fafc;
       --brand: #0284c7;
       --brand-dark: #0369a1;
+      --cyan: #06b6d4;
       --ok: #059669;
       --warn: #d97706;
       --danger: #dc2626;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: var(--slate-50); color: var(--slate-900); line-height: 1.6; overflow-x: hidden; }
+    body { background: var(--slate-50); color: var(--slate-900); line-height: 1.62; overflow-x: hidden; }
     a { color: var(--brand); text-decoration: none; }
     .demo-banner {
       background: #fef3c7; color: #92400e; border-bottom: 2px solid #f59e0b;
@@ -31,42 +35,88 @@
     }
     /* 1. Portada */
     .hero {
-      background: radial-gradient(circle at top right, #0c4a6e 0%, var(--navy) 62%);
-      color: #f8fafc; padding: 56px 24px 64px;
+      background: radial-gradient(circle at top right, #0c4a6e 0%, var(--navy) 64%);
+      color: #f8fafc; padding: 48px 24px 56px; position: relative;
     }
     .container { max-width: 1080px; margin: 0 auto; }
     .brand-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 12px; margin-bottom: 40px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12);
+      gap: 12px; margin-bottom: 34px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    .brand-logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; color: #ffffff; }
+    .brand-logo { font-size: 1.28rem; font-weight: 800; letter-spacing: 0.08em; color: #ffffff; }
     .brand-logo span { color: #38bdf8; }
     .brand-meta { font-size: 0.82rem; color: #cbd5e1; }
     .hero-kicker {
       display: inline-block; background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 14px; }
-    .hero-sub { font-size: 1.05rem; color: #cbd5e1; max-width: 740px; margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.7rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero-sub { font-size: 1.03rem; color: #cbd5e1; max-width: 740px; margin-bottom: 26px; }
     .hero-meta-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
-      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px 20px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 16px 20px;
     }
     .hero-meta-item span { display: block; font-size: 0.72rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 0.05em; }
     .hero-meta-item strong { font-size: 0.94rem; color: #f8fafc; }
 
+    /* Sticky section navigation */
+    .sec-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .sec-nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 10px 24px;
+      display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .sec-nav-inner::-webkit-scrollbar { display: none; }
+    .sec-nav a {
+      font-size: 0.78rem; font-weight: 700; color: var(--slate-700);
+      padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid transparent; transition: all 0.18s ease;
+    }
+    .sec-nav a:hover { background: #e0f2fe; color: var(--brand-dark); border-color: #bae6fd; }
+
     /* Sections */
-    main { padding: 40px 24px 72px; }
+    main { padding: 34px 24px 72px; }
     section {
-      background: #ffffff; border: 1px solid var(--slate-200); border-radius: 14px;
-      padding: 28px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      background: #ffffff; border: 1px solid var(--slate-200); border-radius: 16px;
+      padding: 28px; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 66px;
+      animation: fadeSlideUp 0.45s ease both;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      section { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
     }
     .sec-kicker { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--brand); margin-bottom: 4px; }
     h2 { font-size: 1.4rem; font-weight: 800; color: var(--slate-900); margin-bottom: 12px; letter-spacing: -0.01em; }
     h3 { font-size: 1.05rem; font-weight: 700; color: var(--slate-900); margin-bottom: 6px; }
     .lead { color: var(--slate-700); font-size: 0.96rem; margin-bottom: 18px; }
     .muted-note { color: var(--slate-500); font-size: 0.84rem; }
+
+    /* Signal Ring & Summary Telemetry */
+    .signal-panel {
+      display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
+    }
+    .signal-ring-wrap { position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .signal-ring-wrap svg { transform: rotate(-90deg); width: 92px; height: 92px; }
+    .signal-ring-center { position: absolute; text-align: center; line-height: 1.1; }
+    .signal-ring-center strong { display: block; font-size: 1.25rem; font-weight: 800; color: var(--slate-900); }
+    .signal-ring-center span { font-size: 0.66rem; text-transform: uppercase; font-weight: 700; color: var(--slate-500); }
+    .signal-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .bar-row-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    .bar-track { height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--brand), var(--cyan)); border-radius: 999px; }
+    @media (max-width: 640px) { .signal-panel { grid-template-columns: 1fr; justify-items: start; } }
 
     /* Executive Grid */
     .exec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
@@ -80,18 +130,33 @@
     .kpi-box span { display: block; font-size: 0.74rem; font-weight: 600; color: var(--slate-500); }
     .kpi-box strong { font-size: 1.35rem; font-weight: 800; color: var(--slate-900); }
 
-    /* Checklist & Findings */
-    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    /* Checklist & Findings + Expandable Details */
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
     .check-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 10px 12px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.85rem;
     }
+    details.tech-details {
+      border: 1px solid var(--slate-200); border-radius: 12px; background: var(--slate-50);
+      padding: 12px 16px; margin-top: 14px;
+    }
+    details.tech-details summary {
+      cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--slate-900);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.tech-details summary::-webkit-details-marker { display: none; }
+    details.tech-details summary::after {
+      content: "Ver detalle +"; font-size: 0.74rem; color: var(--brand); background: #e0f2fe;
+      padding: 3px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    details.tech-details[open] summary::after { content: "Ocultar -"; }
+    details.tech-details .details-body { margin-top: 14px; }
     .findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .finding-col h3 { margin-bottom: 10px; font-size: 0.95rem; }
     .finding-card { border-radius: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--slate-200); }
     .finding-confirmed { background: #fef2f2; border-color: #fecaca; }
     .finding-opp { background: #fffbeb; border-color: #fde68a; }
-    .finding-unavail { background: var(--slate-50); border-color: var(--slate-200); }
+    .finding-unavail { background: #ffffff; border-color: var(--slate-200); }
     .finding-area { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--slate-500); }
     .finding-title { font-size: 0.88rem; font-weight: 700; color: var(--slate-900); margin: 2px 0 4px; }
     .finding-ev { font-size: 0.8rem; color: var(--slate-700); }
@@ -106,7 +171,7 @@
     /* Tables */
     .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--slate-200); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 680px; }
-    th { background: var(--navy); color: #f8fafc; text-align: left; padding: 11px 12px; font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
+    th { background: var(--navy-mid); color: #f8fafc; text-align: left; padding: 11px 12px; font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
     td { padding: 11px 12px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
     .row-target { background: #f0f9ff; }
     .sub-cell { font-size: 0.74rem; color: var(--slate-500); }
@@ -127,7 +192,8 @@
 
     /* Top 3 & Action Plan */
     .top3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
-    .top-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .top-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .top-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
     .top-card-primary { background: #f0f9ff; border: 2px solid var(--brand); }
     .top-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--brand-dark); }
     .top-just { font-size: 0.88rem; color: var(--slate-700); flex: 1; }
@@ -135,12 +201,13 @@
 
     .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
     .stage-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 18px; }
-    .stage-pill { display: inline-block; background: var(--navy); color: #38bdf8; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .stage-pill { display: inline-block; background: var(--navy-mid); color: #38bdf8; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
     .stage-card ul { padding-left: 18px; font-size: 0.86rem; color: var(--slate-700); display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 
     /* VASTTO Services */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 14px; }
-    .srv-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 14px; }
+    .srv-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 14px; transition: border-color 0.2s ease; }
+    .srv-card:hover { border-color: var(--brand); }
     .srv-card strong { display: block; font-size: 0.9rem; color: var(--slate-900); margin-bottom: 4px; }
     .srv-card span { font-size: 0.82rem; color: var(--slate-500); }
 
@@ -163,6 +230,7 @@
       .hero { padding: 34px 16px 40px; }
       main { padding: 22px 14px 48px; }
       section { padding: 20px 16px; }
+      .sec-nav-inner { padding: 8px 14px; }
     }
   </style>
 </head>
@@ -185,21 +253,34 @@
         <div class="hero-meta-item"><span>Empresa</span><strong>La Yunta Mayorista</strong></div>
         <div class="hero-meta-item"><span>Rubro</span><strong style="text-transform:capitalize;">distribuidora</strong></div>
         <div class="hero-meta-item"><span>Localidad</span><strong>San Rafael, Mendoza, Argentina</strong></div>
-        <div class="hero-meta-item"><span>Fecha del diagnóstico</span><strong>2026-12-07</strong></div>
+        <div class="hero-meta-item"><span>Fecha del diagnóstico</span><strong>2026-12-08</strong></div>
       </div>
     </div>
   </header>
 
+  <nav class="sec-nav" aria-label="Navegación del diagnóstico">
+    <div class="sec-nav-inner">
+      <a href="#resumen">01 · Resumen</a>
+      <a href="#auditoria">02 · Auditoría Web</a>
+      <a href="#competencia">03 · Competencia</a>
+      <a href="#publicidad">04 · Meta Ads</a>
+      <a href="#oportunidades">05 · Top 3</a>
+      <a href="#plan">06 · Hoja de Ruta</a>
+      <a href="#propuesta">07 · Propuesta VASTTO</a>
+      <a href="#contacto">Conversar</a>
+    </div>
+  </nav>
+
   <main class="container">
     <!-- 2. RESUMEN EJECUTIVO -->
-    <section>
+    <section id="resumen">
       <div class="sec-kicker">01 · Resumen Ejecutivo</div>
       <h2>Situación digital observada y foco de crecimiento</h2>
-      <p class="lead">Inspección técnica en vivo realizada el 2026-12-07 sobre el sitio oficial de La Yunta Mayorista en San Rafael: se observaron 0 problema(s) confirmado(s) y 6 oportunidad(es) de mejora concretas.</p>
+      <p class="lead">Inspección técnica en vivo realizada el 2026-12-08 sobre el sitio oficial de La Yunta Mayorista en San Rafael: se observaron 0 problema(s) confirmado(s) y 6 oportunidad(es) de mejora concretas.</p>
       <div class="exec-grid">
         <div class="exec-card">
           <div class="label">Principal fortaleza observada</div>
-          <p>Presencia digital verificada el 2026-12-07 en San Rafael con sitio oficial con cifrado HTTPS activo, estructura responsive detectada, canal directo de WhatsApp publicado.</p>
+          <p>Presencia digital verificada el 2026-12-08 en San Rafael con sitio oficial con cifrado HTTPS activo, estructura responsive detectada, canal directo de WhatsApp publicado.</p>
         </div>
         <div class="exec-card">
           <div class="label">Principal oportunidad detectada</div>
@@ -213,7 +294,7 @@
     </section>
 
     <!-- 3. DIAGNÓSTICO DE PRESENCIA DIGITAL -->
-    <section>
+    <section id="auditoria">
       <div class="sec-kicker">02 · Diagnóstico de Presencia Digital</div>
       <h2>Sitio web, rendimiento, SEO y captación de consultas</h2>
       <p class="lead">
@@ -221,8 +302,33 @@
         <a href="https://layuntamayorista.com.ar" target="_blank" rel="noopener" class="ext-link">https://layuntamayorista.com.ar</a>
         <br /><span class="muted-note">Redes sociales públicas observadas en el sitio: <a href="https://www.instagram.com/layuntamayorista/" target="_blank" rel="noopener" class="ext-link">Instagram</a> · <a href="https://www.facebook.com/layuntamayorista" target="_blank" rel="noopener" class="ext-link">Facebook</a></span>
       </p>
-      <div class="notice-box">
-        <strong>Metodología transparente:</strong> Este informe distingue explícitamente entre <strong>datos comprobados</strong> (extraídos del HTML y encabezados públicos del sitio), <strong>observaciones</strong> (oportunidades técnicas visibles), <strong>hipótesis comerciales</strong> (impacto potencial, sin garantizar resultados) y <strong>datos no disponibles</strong> (métricas privadas que nunca estimamos ni inventamos).
+
+      <div class="signal-panel" aria-label="Resumen visual de señales técnicas verificadas">
+        <div class="signal-ring-wrap">
+          <svg viewBox="0 0 92 92" aria-hidden="true">
+            <circle cx="46" cy="46" r="38" fill="none" stroke="#e2e8f0" stroke-width="8" />
+            <circle cx="46" cy="46" r="38" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="238.76" stroke-dashoffset="119.38" />
+          </svg>
+          <div class="signal-ring-center">
+            <strong>4/8</strong>
+            <span>señales</span>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:4px;">Señales técnicas públicas activas: 4 de 8 verificables (50%)</h3>
+          <p class="muted-note" style="margin-bottom:12px;">Conteo objetivo de señales HTML/HTTP detectadas al 2026-12-08. No representa calificación subjetiva ni volumen comercial.</p>
+          <div class="signal-bars">
+            <div>
+              <div class="bar-row-label"><span>Base técnica, móvil y SEO local</span><span>2/4 activas</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-label"><span>Canales de captación y analítica</span><span>2/4 activas</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="kpi-strip">
@@ -231,39 +337,44 @@
         <div class="kpi-box"><span>Oportunidades de mejora</span><strong style="color:var(--warn);">6</strong></div>
         <div class="kpi-box"><span>Datos no disponibles</span><strong style="color:var(--slate-500);">1</strong></div>
       </div>
-      <p class="muted-note" style="margin:-10px 0 18px;">
-        <strong>Metodología de medición (2026-12-07):</strong> Tiempo de respuesta inicial de una solicitud HTTP GET puntual sobre el documento HTML principal. Mide respuesta del servidor (TTFB/HTML), no sustituye una auditoría completa de Core Web Vitals ni representa velocidad promedio anual.
-      </p>
 
       <div class="check-grid"><div class="check-item"><span>Certificado HTTPS / SSL</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Adaptabilidad Móvil (Viewport)</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>WhatsApp Directo</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Formulario Web</span><span class="badge badge-ok">Sí</span></div><div class="check-item"><span>Meta Pixel Instalado</span><span class="badge badge-warn">No</span></div><div class="check-item"><span>Google Analytics (GA4)</span><span class="badge badge-warn">No</span></div><div class="check-item"><span>SEO Local en Título</span><span class="badge badge-warn">No</span></div><div class="check-item"><span>Datos Estructurados Schema.org</span><span class="badge badge-warn">No</span></div></div>
 
-      <div class="findings-grid">
-        <div class="finding-col">
-          <h3>Problemas confirmados</h3>
-          <p class="muted-note">No se confirmaron bloqueos críticos en las páginas revisadas.</p>
-        </div>
-        <div class="finding-col">
-          <h3>Oportunidades de mejora</h3>
-          <div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Título SEO mejorable</div><p class="finding-ev">Título actual: &#x27;La Yunta Mayorista - Inicio&#x27; (El título no menciona la localidad objetivo (&#x27;San Rafael&#x27; o &#x27;Mendoza&#x27;).).</p></div>
+      <details class="tech-details" open>
+        <summary>Detalle técnico de hallazgos y metodología (0 confirmados · 6 oportunidades · 1 N/D)</summary>
+        <div class="details-body">
+          <div class="notice-box" style="margin-top:0;">
+            <strong>Metodología transparente (2026-12-08):</strong> Distinguimos explícitamente entre <strong>datos comprobados</strong> (HTML y encabezados HTTP públicos; latencia sobre solicitud GET puntual de documento HTML, no reemplaza Core Web Vitals), <strong>observaciones</strong>, <strong>hipótesis comerciales</strong> y <strong>datos no disponibles</strong> (métricas privadas que nunca inventamos).
+          </div>
+          <div class="findings-grid">
+            <div class="finding-col">
+              <h3>Problemas confirmados</h3>
+              <p class="muted-note">No se confirmaron bloqueos críticos en las páginas revisadas.</p>
+            </div>
+            <div class="finding-col">
+              <h3>Oportunidades de mejora</h3>
+              <div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Título SEO mejorable</div><p class="finding-ev">Título actual: &#x27;La Yunta Mayorista - Inicio&#x27; (El título no menciona la localidad objetivo (&#x27;San Rafael&#x27; o &#x27;Mendoza&#x27;).).</p></div>
 <div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Falta meta description</div><p class="finding-ev">No se detectó &lt;meta name=&#x27;description&#x27;&gt; en el documento.</p></div>
 <div class="finding-card finding-opp"><div class="finding-area">ANALITICA</div><div class="finding-title">Sin Meta Pixel detectado</div><p class="finding-ev">No se encontraron scripts fbq()/connect.facebook.net en el HTML.</p></div>
 <div class="finding-card finding-opp"><div class="finding-area">ANALITICA</div><div class="finding-title">Sin Google Analytics / Tag Manager detectado</div><p class="finding-ev">No se encontraron scripts gtag/googletagmanager en el HTML.</p></div>
 <div class="finding-card finding-opp"><div class="finding-area">SEO</div><div class="finding-title">Sin datos estructurados Schema.org (JSON-LD)</div><p class="finding-ev">No se detectaron bloques &lt;script type=&#x27;application/ld+json&#x27;&gt;.</p></div>
 <div class="finding-card finding-opp"><div class="finding-area">CAPTACION</div><div class="finding-title">WhatsApp sin mensaje contextual prellenado</div><p class="finding-ev">Se detectaron 4 enlaces de WhatsApp con mensaje genérico (sin identificar el producto, servicio o motivo específico de consulta).</p></div>
+            </div>
+            <div class="finding-col">
+              <h3>Datos no disponibles</h3>
+              <div class="finding-card finding-unavail"><div class="finding-area">ENLACES</div><div class="finding-title">Verificación de enlaces rotos no ejecutada</div><p class="finding-ev">No se realizó muestreo HTTP HEAD sobre enlaces internos.</p></div>
+            </div>
+          </div>
         </div>
-        <div class="finding-col">
-          <h3>Datos no disponibles</h3>
-          <div class="finding-card finding-unavail"><div class="finding-area">ENLACES</div><div class="finding-title">Verificación de enlaces rotos no ejecutada</div><p class="finding-ev">No se realizó muestreo HTTP HEAD sobre enlaces internos.</p></div>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- 4. INTELIGENCIA COMPETITIVA -->
-    <section>
+    <section id="competencia">
       <div class="sec-kicker">03 · Inteligencia Competitiva Local</div>
       <h2>Comparación observable frente a referentes del rubro</h2>
       <p class="lead">
-        Comparación elaborada el <strong>2026-12-07</strong> exclusivamente con <strong>3 referente(s) local(es) efectivamente inspeccionado(s) en vivo</strong> sobre señales técnicas públicas visibles (SSL, viewport móvil, WhatsApp, formularios, Meta Pixel y SEO local). Las empresas sin inspección vigente no se incluyen para evitar conclusiones sobre datos N/D.
+        Comparación elaborada el <strong>2026-12-08</strong> exclusivamente con <strong>3 referente(s) local(es) efectivamente inspeccionado(s) en vivo</strong> sobre señales técnicas públicas visibles (SSL, viewport móvil, WhatsApp, formularios, Meta Pixel y SEO local). Las empresas sin inspección vigente no se incluyen para evitar conclusiones sobre datos N/D.
       </p>
       <div class="table-wrap">
         <table>
@@ -336,7 +447,7 @@
     </section>
 
     <!-- 5. PUBLICIDAD Y META ADS -->
-    <section>
+    <section id="publicidad">
       <div class="sec-kicker">04 · Publicidad Digital y Meta Ads</div>
       <h2>Visibilidad publicitaria, medición y oportunidades de pauta</h2>
       <div class="sub-box" style="margin-bottom:14px;">
@@ -346,7 +457,7 @@
       <p class="lead">
         Consulta pública específica en Meta Ad Library:
         <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=La%20Yunta%20Mayorista&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="ext-link">Abrir Biblioteca de Anuncios de Meta para La Yunta Mayorista &rarr;</a>
-        <span class="muted-note"> (Fecha de registro: 2026-12-07 23:49 UTC)</span>
+        <span class="muted-note"> (Fecha de registro: 2026-12-08 01:41 UTC)</span>
       </p>
       
             <div class="sub-box">
@@ -363,7 +474,7 @@
     </section>
 
     <!-- 6. TOP 3 OPORTUNIDADES DETECTADAS -->
-    <section>
+    <section id="oportunidades">
       <div class="sec-kicker">05 · Priorización Comercial</div>
       <h2>Las 3 oportunidades de mayor impacto potencial</h2>
       <p class="lead">En lugar de proponer cambios dispersos, priorizamos una solución principal y dos acciones complementarias respaldadas por evidencia observable.</p>
@@ -392,7 +503,7 @@
     </section>
 
     <!-- 7. PLAN DE ACCIÓN PROPUESTO -->
-    <section>
+    <section id="plan">
       <div class="sec-kicker">06 · Hoja de Ruta</div>
       <h2>Plan de acción propuesto en 3 etapas</h2>
       <div class="plan-grid">
@@ -417,7 +528,7 @@
     </section>
 
     <!-- 8. PROPUESTA COMERCIAL CONCRETA Y SERVICIOS VASTTO A MEDIDA -->
-    <section>
+    <section id="propuesta">
       <div class="sec-kicker">07 · Propuesta Comercial Concreta de VASTTO</div>
       <h2>Qué entregaría VASTTO para La Yunta Mayorista</h2>
       <p class="lead">
@@ -441,12 +552,16 @@
     <!-- Fuentes y Trazabilidad -->
     <section>
       <div class="sec-kicker">Fuentes Públicas y Trazabilidad</div>
-      <h2>Respaldo de las observaciones</h2>
-      <ul class="insight-list"><li><strong>Inspección técnica (HOME) — SHA-256: f4728a2c32d1...:</strong> <a href="https://layuntamayorista.com.ar" target="_blank" rel="noopener" class="ext-link">https://layuntamayorista.com.ar</a> <span class="muted-note">(2026-12-07 22:35 UTC)</span></li><li><strong>Inspección técnica (CONTACT) — SHA-256: fc1dc8ff9b2e...:</strong> <a href="https://layuntamayorista.com.ar/contacto.html" target="_blank" rel="noopener" class="ext-link">https://layuntamayorista.com.ar/contacto.html</a> <span class="muted-note">(2026-12-07 22:35 UTC)</span></li><li><strong>Meta Ad Library (consulta pública oficial):</strong> <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=La%20Yunta%20Mayorista&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="ext-link">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=La%20Yunta%20Mayorista&amp;search_type=keyword_unordered</a> <span class="muted-note">(2026-12-07 23:49 UTC)</span></li></ul>
+      <details class="tech-details" style="margin-top:8px;">
+        <summary>Ver respaldo público y fechas de consulta (3 fuentes)</summary>
+        <div class="details-body">
+          <ul class="insight-list"><li><strong>Inspección técnica (HOME) — SHA-256: f4728a2c32d1...:</strong> <a href="https://layuntamayorista.com.ar" target="_blank" rel="noopener" class="ext-link">https://layuntamayorista.com.ar</a> <span class="muted-note">(2026-12-07 22:35 UTC)</span></li><li><strong>Inspección técnica (CONTACT) — SHA-256: fc1dc8ff9b2e...:</strong> <a href="https://layuntamayorista.com.ar/contacto.html" target="_blank" rel="noopener" class="ext-link">https://layuntamayorista.com.ar/contacto.html</a> <span class="muted-note">(2026-12-07 22:35 UTC)</span></li><li><strong>Meta Ad Library (consulta pública oficial):</strong> <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=La%20Yunta%20Mayorista&amp;search_type=keyword_unordered" target="_blank" rel="noopener" class="ext-link">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=AR&amp;q=La%20Yunta%20Mayorista&amp;search_type=keyword_unordered</a> <span class="muted-note">(2026-12-08 01:41 UTC)</span></li></ul>
+        </div>
+      </details>
     </section>
 
     <!-- 9. INVITACIÓN COMERCIAL -->
-    <section class="cta-section">
+    <section id="contacto" class="cta-section">
       <h2>¿Conversamos 15 minutos sobre este diagnóstico?</h2>
       <p>
         Soy <strong>Andrés Carrizo (VASTTO)</strong>, radicado en San Rafael, Mendoza. Podemos revisar juntos estos hallazgos en persona o por videollamada y definir una propuesta a medida, sin compromiso.
@@ -460,7 +575,7 @@
   </main>
 
   <footer>
-    Diagnóstico elaborado por VASTTO · San Rafael, Mendoza, Argentina · Basado exclusivamente en fuentes públicas observables (2026-12-07) · Ref: la-yunta-mayorista-IPEhfTbv
+    Diagnóstico elaborado por VASTTO · San Rafael, Mendoza, Argentina · Basado exclusivamente en fuentes públicas observables (2026-12-08) · Ref: la-yunta-mayorista-IPEhfTbv
   </footer>
 </body>
 </html>

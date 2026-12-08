@@ -424,9 +424,45 @@ p {
   font-size: 1.15rem;
 }
 
-/* Responsive adjustments */
+/* Responsive adjustments & Accessibility Motion Safety */
 @media (max-width: 768px) {
   .section {
     padding: 3.5rem 0;
+  }
+}
+
+/* Architectural Grid Surface & Micro-elevation */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.card-depth {
+  background: linear-gradient(160deg, rgba(20, 25, 38, 0.92) 0%, rgba(12, 15, 24, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-depth:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 240, 255, 0.34);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.72), 0 0 22px -8px rgba(0, 240, 255, 0.16);
+}
+
+.badge-demo {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

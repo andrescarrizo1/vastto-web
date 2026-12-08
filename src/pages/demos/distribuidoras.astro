@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
+---
+
+<Layout
+  title="Demo Distribuidoras: Toma de Pedidos B2B | VASTTO"
+  description="Prototipo interactivo DEMO de estructuración de pedidos mayoristas y solicitudes de listas de precios para distribuidoras."
+>
+  <section class="section" style="padding-top: 5rem;">
+    <div class="container container-narrow">
+      <div style="text-align: center; margin-bottom: 2.75rem;">
+        <span class="badge badge-demo section-eyebrow">DEMO INTERACTIVA • DATOS SINTÉTICOS</span>
+        <h1>Captura B2B de Pedidos y Listas de Precios</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
+          Simulación visual de cómo una distribuidora mayorista ordena mensajes informales de clientes minoristas para reducir errores de transcripción hacia administración o depósito.
+        </p>
+      </div>
+
+      <div class="card-tech" style="padding: 2.25rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
+            SIMULACIÓN CLIENT-SIDE • DISTRIBUIDORA MAYORISTA
+          </div>
+          <span class="badge badge-demo">MODO DEMO</span>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label for="dist-msg-select" style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:0.5rem; color:#fff;">
+            Elegí un escenario sintético para simular la extracción:
+          </label>
+          <select id="dist-msg-select" style="width:100%; background:#080a10; border:1px solid var(--border-medium); color:#fff; padding:0.75rem 1rem; border-radius:8px; font-family:var(--font-body);">
+            <option value="pedido">Escenario 1: Pedido mixto por WhatsApp (Almacén El Sur)</option>
+            <option value="lista">Escenario 2: Solicitud de lista de precios vigente (Autoservicio Centro)</option>
+            <option value="reposicion">Escenario 3: Reposición recurrente quincenal (Minimarket Ruta 143)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem;">
+          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Mensaje de entrada (simulado)</h4>
+            <p id="dist-raw-msg" style="font-size: 0.94rem; color: var(--text-secondary); font-style: italic; margin: 0;">
+              "Hola! Soy Carlos de Almacén El Sur. Mandame para el jueves 10 cajas aceite girasol 900ml, 6 packs gaseosa cola 2.25L y confirmame si entró yerba 500g."
+            </p>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Estructuración automática para depósito / CRM</h4>
+            <pre id="dist-parsed-json" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-emerald); margin: 0; white-space: pre-wrap;">{`{
+  "modo": "SIMULACION_DEMO",
+  "cliente_identificado": "Almacén El Sur (Cuenta #1042)",
+  "tipo_solicitud": "PEDIDO_MAYORISTA_Y_CONSULTA_STOCK",
+  "ventana_entrega": "Jueves",
+  "items": [
+    { "sku": "Aceite Girasol 900ml", "cantidad": 10, "unidad": "cajas" },
+    { "sku": "Gaseosa Cola 2.25L", "cantidad": 6, "unidad": "packs" }
+  ],
+  "pendiente_validar": ["Disponibilidad yerba 500g"],
+  "estado_sugerido": "BORRADOR_PARA_REVISION_HUMANA"
+}`}</pre>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #fff;">Alcance real de implementación</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6;">
+              Esta pantalla opera localmente con datos sintéticos (DEMO) y no consulta inventarios reales ni emite remitos. En una implementación a medida para una distribuidora se conecta a su catálogo vigente, lista de precios y flujo de aprobación de ventas.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          {WHATSAPP_ENABLED && (
+            <a href={getWhatsAppLink(WA_MESSAGES.distribuidoras)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Consultar para mi distribuidora
+            </a>
+          )}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta DEMO Distribuidoras')}`} class="btn btn-secondary btn-lg">
+            Escribir por correo
+          </a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Volver a DEMOs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const data = {
+      pedido: {
+        raw: '"Hola! Soy Carlos de Almacén El Sur. Mandame para el jueves 10 cajas aceite girasol 900ml, 6 packs gaseosa cola 2.25L y confirmame si entró yerba 500g."',
+        json: {
+          modo: 'SIMULACION_DEMO',
+          cliente_identificado: 'Almacén El Sur (Cuenta #1042)',
+          tipo_solicitud: 'PEDIDO_MAYORISTA_Y_CONSULTA_STOCK',
+          ventana_entrega: 'Jueves',
+          items: [
+            { sku: 'Aceite Girasol 900ml', cantidad: 10, unidad: 'cajas' },
+            { sku: 'Gaseosa Cola 2.25L', cantidad: 6, unidad: 'packs' },
+          ],
+          pendiente_validar: ['Disponibilidad yerba 500g'],
+          estado_sugerido: 'BORRADOR_PARA_REVISION_HUMANA',
+        },
+      },
+      lista: {
+        raw: '"Buen día, de Autoservicio Centro. ¿Me pasan la lista mayorista actualizada de bebidas y limpieza para evaluar compras del mes?"',
+        json: {
+          modo: 'SIMULACION_DEMO',
+          cliente_identificado: 'Autoservicio Centro (Prospecto B2B)',
+          tipo_solicitud: 'SOLICITUD_LISTA_DE_PRECIOS',
+          rubros_solicitados: ['Bebidas', 'Limpieza'],
+          accion_sugerida: 'Enviar PDF lista mayorista + registrar seguimiento en 72h',
+          estado_sugerido: 'PENDIENTE_ENVIO_COMERCIAL',
+        },
+      },
+      reposicion: {
+        raw: '"Hola, repetimos el pedido habitual de harina x20 y azúcar x15 para el reparto de mañana en Cuadro Nacional."',
+        json: {
+          modo: 'SIMULACION_DEMO',
+          cliente_identificado: 'Minimarket Ruta 143 (Cliente Activo)',
+          tipo_solicitud: 'REPOSICION_RECURRENTE',
+          zona_reparto: 'Cuadro Nacional, San Rafael',
+          items: [
+            { sku: 'Harina 000 1kg', cantidad: 20, unidad: 'bultos' },
+            { sku: 'Azúcar 1kg', cantidad: 15, unidad: 'bultos' },
+          ],
+          estado_sugerido: 'LISTO_PARA_CONFIRMAR_REPARTO',
+        },
+      },
+    };
+    const sel = document.getElementById('dist-msg-select');
+    const rawEl = document.getElementById('dist-raw-msg');
+    const jsonEl = document.getElementById('dist-parsed-json');
+    if (sel && rawEl && jsonEl) {
+      sel.addEventListener('change', () => {
+        const item = data[sel.value];
+        if (!item) return;
+        rawEl.textContent = item.raw;
+        jsonEl.textContent = JSON.stringify(item.json, null, 2);
+      });
+    }
+  });
+</script>

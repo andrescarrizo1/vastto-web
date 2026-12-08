@@ -1,0 +1,118 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
+---
+
+<Layout
+  title="Demo CRM Inteligente y Seguimiento B2B | VASTTO"
+  description="Prototipo interactivo DEMO de clasificación comercial de oportunidades, detección de respuestas y borradores de seguimiento sin envío automático."
+>
+  <section class="section" style="padding-top: 5rem;">
+    <div class="container container-narrow">
+      <div style="text-align: center; margin-bottom: 2.75rem;">
+        <span class="badge badge-demo section-eyebrow">DEMO INTERACTIVA • DATOS SINTÉTICOS</span>
+        <h1>CRM Inteligente y Seguimiento Asistido</h1>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 680px; margin: 1rem auto 0 auto; line-height: 1.65;">
+          Simulación de cómo un CRM moderno cruza correos reales, prioriza oportunidades y prepara borradores de seguimiento bajo aprobación humana (sin envío automático).
+        </p>
+      </div>
+
+      <div class="card-tech" style="padding: 2.25rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
+            MOTOR DE INTELIGENCIA COMERCIAL (SIMULACIÓN DEMO)
+          </div>
+          <span class="badge badge-demo">CONTROL HUMANO ACTIVO</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+          <button type="button" class="crm-case-btn active" data-case="sin_respuesta" style="padding:0.85rem; border-radius:10px; border:1px solid var(--accent-cyan); background:rgba(0,240,255,0.12); color:#fff; text-align:left; cursor:pointer;">
+            <strong style="display:block; font-size:0.9rem;">Caso A · Sin respuesta (4 días)</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Sugerir follow-up suave</span>
+          </button>
+          <button type="button" class="crm-case-btn" data-case="respondio" style="padding:0.85rem; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.03); color:#fff; text-align:left; cursor:pointer;">
+            <strong style="display:block; font-size:0.9rem;">Caso B · Respuesta positiva</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Pasar a INTERESTED + agenda</span>
+          </button>
+          <button type="button" class="crm-case-btn" data-case="no_interesa" style="padding:0.85rem; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.03); color:#fff; text-align:left; cursor:pointer;">
+            <strong style="display:block; font-size:0.9rem;">Caso C · Opt-out / Baja</strong>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Proteger en DO_NOT_CONTACT</span>
+          </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1.15rem;">
+          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #fff;">1. Estado detectado en sincronización CRM</h4>
+            <div id="crm-state-box" style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent-cyan); line-height: 1.65;">
+              Empresa: Concesionaria Ejemplo Cuyo (DEMO)<br/>
+              Evento: Correo enviado hace 96h · Sin respuesta registrada<br/>
+              Acción CRM: Crear recomendación pendiente de seguimiento #1
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.42); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #fff;">2. Borrador propuesto (NUNCA enviado automáticamente)</h4>
+            <p id="crm-draft-box" style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.6; white-space: pre-line;">
+              Asunto: Re: Diagnóstico digital breve — Concesionaria Ejemplo Cuyo
+
+              Hola equipo, les comparto nuevamente el diagnóstico puntual de captura web y consultas de financiación para San Rafael. Si les resulta útil revisarlo en 10 minutos esta semana, quedo a disposición.
+            </p>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1.25rem;">
+          Nota DEMO: simulación client-side con ejemplos sintéticos. El sistema real solo guarda borradores para aprobación manual del responsable comercial.
+        </p>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          {WHATSAPP_ENABLED && (
+            <a href={getWhatsAppLink(WA_MESSAGES.servicios)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Quiero un CRM adaptado a mi empresa
+            </a>
+          )}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[VASTTO] Consulta DEMO CRM Inteligente')}`} class="btn btn-secondary btn-lg">
+            Consultar por email
+          </a>
+          <a href="/demos" class="btn btn-secondary btn-lg">Ver todas las DEMOs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cases = {
+      sin_respuesta: {
+        state: 'Empresa: Concesionaria Ejemplo Cuyo (DEMO)\nEvento: Correo enviado hace 96h · Sin respuesta registrada\nAcción CRM: Crear recomendación pendiente de seguimiento #1',
+        draft: 'Asunto: Re: Diagnóstico digital breve — Concesionaria Ejemplo Cuyo\n\nHola equipo, les comparto nuevamente el diagnóstico puntual de captura web y consultas de financiación para San Rafael. Si les resulta útil revisarlo en 10 minutos esta semana, quedo a disposición.',
+      },
+      respondio: {
+        state: 'Empresa: Inmobiliaria Sur Andino (DEMO)\nEvento: Respuesta positiva detectada en INBOX ("Pasame horarios para el jueves")\nAcción CRM: Actualizar a INTERESTED / MEETING_REQUESTED y pausar follow-ups',
+        draft: 'Asunto: Re: Propuesta de ordenamiento de consultas — Jueves\n\nPerfecto! Puedo acercarme o conectarnos el jueves a las 10:30 o 16:00 hs para revisar el flujo de calificación y su catálogo actual. ¿Qué horario te queda mejor?',
+      },
+      no_interesa: {
+        state: 'Empresa: Mayorista Demo Valle (DEMO)\nEvento: Respuesta solicitando no recibir más correos\nAcción CRM: Bloqueo inmediato en DO_NOT_CONTACT (Estado protegido)',
+        draft: 'SIN BORRADOR DE SEGUIMIENTO: El sistema bloquea futuros contactos comerciales de forma permanente y respeta el criterio de exclusión (Ley 25.326).',
+      },
+    };
+    const btns = document.querySelectorAll('.crm-case-btn');
+    const stEl = document.getElementById('crm-state-box');
+    const drEl = document.getElementById('crm-draft-box');
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const key = b.getAttribute('data-case');
+        const c = cases[key];
+        if (!c || !stEl || !drEl) return;
+        btns.forEach((other) => {
+          other.style.borderColor = 'var(--border-subtle)';
+          other.style.background = 'rgba(255,255,255,0.03)';
+        });
+        b.style.borderColor = 'var(--accent-cyan)';
+        b.style.background = 'rgba(0,240,255,0.12)';
+        stEl.innerHTML = c.state.replaceAll('\n', '<br/>');
+        drEl.textContent = c.draft;
+      });
+    });
+  });
+</script>
