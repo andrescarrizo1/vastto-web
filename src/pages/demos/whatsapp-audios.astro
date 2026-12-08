@@ -61,7 +61,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
         <!-- Derecha: Cerebro del Agente en Vivo (Speech-to-Text + Objeción + Estado de Venta) -->
         <div style="display:flex; flex-direction:column; gap:1.1rem;">
           <div class="card-depth" style="padding:1.35rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
               <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-cyan); font-weight:700;">PIPELINE INTERNO DEL BOT (EN VIVO)</span>
               <span id="wa-stage-badge" class="badge badge-demo" style="font-size:0.68rem;">ETAPA: DESCUBRIMIENTO</span>
             </div>
@@ -231,7 +231,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
   });
 </script>
 
-<style>
+<style is:global>
   .wa-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.25rem; align-items: start; }
   .wa-stream {
     background: #060910; border: 1px solid var(--border-subtle); border-radius: 12px;

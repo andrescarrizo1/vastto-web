@@ -1,73 +1,95 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
+import { Car, Calculator, CalendarCheck, BarChart3, ArrowRight, CheckCircle2 } from '@lucide/astro';
 ---
 
-<Layout 
-  title="Solución para Concesionarias y Agencias de Autos | VASTTO"
-  description="Especificación técnica de herramientas comerciales para agencias de autos 0km y usados en Mendoza: filtro de permutas y cálculo de cuotas."
+<Layout
+  title="Soluciones Tecnológicas para Concesionarias y Agencias de Autos | VASTTO"
+  description="Automatización comercial para concesionarias 0km y usados en Mendoza y Argentina: precualificación de permutas, simulador de cuotas, WhatsApp IA, CRM y Meta Ads CAPI."
 >
-  <section class="section" style="padding-top: 5rem;">
+  <section class="section bg-tech-grid" style="padding-top: 4.5rem;">
     <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 3.5rem;">
-        <span class="badge badge-indigo section-eyebrow">EN FASE DE ESPECIFICACIÓN • FASE 4</span>
-        <h1>Solución comercial para agencias de autos y concesionarias</h1>
-        <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 740px; margin: 1.25rem auto 0 auto; line-height: 1.65;">
-          Diseño de flujo para clasificar solicitudes de vehículos 0km y usados, calcular simulaciones de cuotas preliminares y evaluar permutas con datos estandarizados.
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="badge badge-cyan section-eyebrow">SOLUCIÓN VERTICAL • CONCESIONARIAS &amp; MULTIMARCA</span>
+        <h1 style="margin-top: 0.75rem;">Tecnología comercial para concesionarias y agencias de autos</h1>
+        <p style="font-size: 1.12rem; color: var(--text-secondary); max-width: 720px; margin: 1rem auto 0 auto; line-height: 1.65;">
+          Ayudamos a agencias de 0km y usados en Mendoza y toda Argentina a filtrar consultas sin intención real, estandarizar permutas y financiación desde el primer contacto y ordenar el seguimiento del equipo de ventas.
         </p>
       </div>
 
-      <div class="card-tech" style="padding: 3rem; margin-bottom: 3rem;">
-        <h3 style="color: #fff; margin-bottom: 1rem;">Alcance del Módulo en Desarrollo</h3>
-        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;">
-          Esta vertical está orientada a resolver las pérdidas de tiempo de los vendedores de autos atendiendo consultas sin intención real de compra o con expectativas de permuta inviables:
-        </p>
-
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem;">
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">1. Tasador Orientativo de Permutas</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Formulario guiado que solicita año, marca, modelo, kilometraje y estado general para estimar un valor orientativo antes de convocar al cliente a peritaje en salón.
-            </p>
+      <!-- 1. Dolores reales -->
+      <div class="card-depth" style="padding: 2rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">1. Qué frena hoy las ventas en una agencia</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Saturación de consultas "precio"</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Vendedores respondiendo cientos de mensajes repetitivos sin saber si el interesado tiene anticipo, usado para entregar o capacidad de financiación.</p>
           </div>
-
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">2. Simulador Financiero de Cuotas</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Cálculo estimativo de anticipo y cuotas en base a las líneas de financiación vigentes de la concesionaria.
-            </p>
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Permutas mal relevadas</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Horas perdidas pidiendo año, versión, kilometraje y fotos por partes antes de poder evaluar una toma.</p>
           </div>
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Pauta sin retorno medible</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Anuncios en Meta y Google que traen clics pero no informan al algoritmo qué consulta terminó en peritaje o reserva real.</p>
+          </div>
+        </div>
+      </div>
 
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">3. Coordinación de Test Drives</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Agenda conectada para que los interesados calificados reserven horario de prueba en la concesionaria.
-            </p>
+      <!-- 2. Módulos que implementamos -->
+      <div class="card-depth shimmer-ring" style="padding: 2rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size: 1.35rem; margin-bottom: 1.25rem;">2. Sistema modular que implementamos</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><Car size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Precualificador de Permutas</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Captura guiada de marca, modelo, año, km y estado antes de citar a peritaje físico en salón.</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><Calculator size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Simulador de Anticipo y Cuotas</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Cálculo orientativo de brecha financiera según tus líneas vigentes (12, 24 o 36 cuotas).</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><CalendarCheck size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">CRM + Agenda de Test-Drive</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Derivación al vendedor con ficha completa, recordatorios automáticos y alertas de seguimiento.</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><BarChart3 size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Meta Ads CAPI + Google Search</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Retroalimentación de leads calificados hacia Meta/Google para mejorar la calidad de cada consulta.</p>
           </div>
         </div>
 
-        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <ul style="list-style: none; padding: 0; margin: 1.5rem 0 0 0; display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.84rem; color: var(--text-primary);">
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Integrable con tu catálogo actual</li>
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Control humano en precios y tasación final</li>
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Implementación modular en etapas</li>
+        </ul>
+      </div>
+
+      <!-- 3. CTA + Demo -->
+      <div class="card-tech" style="padding: 2rem; text-align: center;">
+        <h2 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Probá el flujo interactivo antes de implementarlo</h2>
+        <p style="color: var(--text-secondary); max-width: 620px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">
+          Testea nuestro cotizador de stock, permutas y cuotas en vivo o coordiná una charla técnica de 15 minutos para revisar tu agencia.
+        </p>
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+          <a href="/demos/automotriz" class="btn btn-primary btn-lg">
+            <span>Probar DEMO Automotriz en vivo</span>
+            <ArrowRight size={18} />
+          </a>
           {WHATSAPP_ENABLED && (
-            <a 
-              href={getWhatsAppLink(WA_MESSAGES.automotriz)} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="btn btn-whatsapp"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
-              </svg>
-              <span>Consultar Solución por WhatsApp</span>
+            <a href={getWhatsAppLink(WA_MESSAGES.automotriz)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Consultar por WhatsApp
             </a>
           )}
-          <a href="/demos/automotriz" class="btn btn-primary">Ver Prototipo Simulador →</a>
-          <a href="/contacto" class="btn btn-secondary">Consultar por Proyecto Piloto</a>
+          <a href="/contacto" class="btn btn-secondary btn-lg">Solicitar Diagnóstico</a>
         </div>
-      </div>
-
-      <div class="card-tech" style="padding: 1.5rem; text-align: center; border-color: rgba(255, 255, 255, 0.08);">
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-          📌 <em>Estado: Esta solución se encuentra en fase de diseño técnico para la Fase 4 de VASTTO 2.0. Si eres propietario o gerente de una concesionaria en Mendoza y deseas colaborar en el piloto, escríbenos a {CONTACT_EMAIL}.</em>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.1rem; margin-bottom: 0;">
+          Contacto directo: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan);">{CONTACT_EMAIL}</a>
         </p>
       </div>
     </div>

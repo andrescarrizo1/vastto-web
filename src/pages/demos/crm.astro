@@ -150,10 +150,18 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
       { id: 'CLOSED', label: 'Cerrado / DNC', color: '#94a3b8' },
     ];
 
-    let capiSentCount = 1;
+    let capiSentCount = 2;
     let syncedOnce = false;
     let viewMode = 'kanban';
     let selectedId = 'l1';
+
+    const STAGE_LABEL = {
+      NEW: 'Entrante',
+      CONTACTED: 'Contactado',
+      INTERESTED: 'Interesado',
+      MEETING: 'Reunión / Visita',
+      CLOSED: 'Cerrado / DNC',
+    };
 
     const leads = [
       {
@@ -382,7 +390,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
 
       if (viewMode === 'table') {
         area.innerHTML = `
-          <div class="card-depth" style="padding:1rem; overflow-x:auto;">
+          <div class="card-depth" style="padding:1rem; overflow-x:auto; max-width:100%;">
             <table class="crm-table">
               <thead>
                 <tr><th>Prospecto / Oportunidad</th><th>Rubro</th><th>Etapa</th><th>Valor Est.</th><th>Estado</th></tr>
@@ -391,10 +399,10 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
                 ${items.map((l) => `
                   <tr class="crm-row ${l.id === selectedId ? 'active-row' : ''}" data-lead="${l.id}">
                     <td><strong>${l.name}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${l.company}</div></td>
-                    <td style="text-transform:capitalize;">${l.sector}</td>
-                    <td><code>${l.stage}</code></td>
-                    <td style="font-family:var(--font-mono);color:var(--accent-emerald);">USD ${l.valueUsd.toLocaleString('es-AR')}</td>
-                    <td><span style="font-size:0.74rem;">${l.dnc ? '🛑 DO_NOT_CONTACT' : l.badge}</span></td>
+                    <td style="text-transform:capitalize; white-space:nowrap;">${l.sector}</td>
+                    <td style="white-space:nowrap;"><span class="k-pill">${STAGE_LABEL[l.stage] || l.stage}</span></td>
+                    <td style="font-family:var(--font-mono);color:var(--accent-emerald); white-space:nowrap;">USD ${l.valueUsd.toLocaleString('es-AR')}</td>
+                    <td style="white-space:nowrap;"><span style="font-size:0.76rem;">${l.dnc ? '🛑 Exclusión DNC' : l.badge}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -551,7 +559,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
   });
 </script>
 
-<style>
+<style is:global>
   .crm-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
   .crm-kpi { padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.2rem; }
   .crm-kpi span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }

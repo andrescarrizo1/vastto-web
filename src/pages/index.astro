@@ -152,7 +152,7 @@ const demoCases = [
         </div>
 
         <h1 class="hero-title">
-          Tecnología comercial y automatización para conseguir <span class="text-gradient-cyan">más clientes y mejor gestión.</span>
+          Tecnología comercial y automatización para conseguir <span class="text-gradient-vastto">más clientes y mejor gestión.</span>
         </h1>
 
         <p class="hero-subtitle">
@@ -191,7 +191,7 @@ const demoCases = [
 
       <!-- Consola Interactiva Multi-Rubro (explícitamente DEMO) -->
       <div class="hero-visual">
-        <div class="terminal-window">
+        <div class="terminal-window shimmer-ring">
           <div class="terminal-header">
             <div class="terminal-buttons">
               <span class="terminal-dot dot-red"></span>
@@ -410,6 +410,7 @@ const demoCases = [
         </div>
 
         <form class="contact-form" id="home-contact-form">
+          <input type="text" name="website_hp" id="home-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
           <div class="form-row">
             <div class="form-group">
               <label for="nombre">Nombre y Apellido *</label>
@@ -429,29 +430,33 @@ const demoCases = [
             <div class="form-group">
               <label for="servicio">Área de Interés *</label>
               <select id="servicio" name="servicio" required class="form-input">
-                <option value="diagnostico">Diagnóstico digital y web comercial</option>
+                <option value="whatsapp_audios">Bot de WhatsApp con Audios IA</option>
                 <option value="crm">CRM y ordenamiento de seguimiento</option>
-                <option value="automatizacion">Automatización de consultas / pedidos</option>
-                <option value="seo_ads">SEO Local y Meta Ads medibles</option>
-                <option value="ia">Agentes de IA aplicada</option>
+                <option value="ads_mcp">Meta Ads &amp; Google Ads con MCP + CAPI</option>
+                <option value="diagnostico">Diagnóstico digital y web comercial</option>
+                <option value="automatizacion">Automatización de pedidos / turnos / presupuestos</option>
               </select>
             </div>
           </div>
 
           <div class="form-group">
             <label for="mensaje">¿Qué objetivo o cuello de botella querés resolver? *</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej: Recibimos consultas por WhatsApp pero cuesta hacer seguimiento y ordenar pedidos..." class="form-input"></textarea>
+            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej: Recibimos consultas y audios por WhatsApp pero cuesta responder a tiempo y hacer seguimiento..." class="form-input"></textarea>
           </div>
 
+          <label style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.82rem; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="home-consent" required checked style="margin-top:0.2rem;" />
+            <span>Acepto el tratamiento confidencial de esta consulta según la <a href="/privacidad" style="color:var(--accent-cyan); text-decoration:underline;">Política de Privacidad (Ley 25.326)</a>.</span>
+          </label>
+
+          <div id="home-form-feedback" style="display:none; padding:1rem; border-radius:10px; font-size:0.88rem;"></div>
+
           <div class="form-footer">
-            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-              Enviar Consulta vía Correo Directo
+            <button type="submit" id="home-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
+              Enviar Solicitud de Diagnóstico
             </button>
             <p style="text-align: center; margin-top: 1rem; font-size: 0.88rem; color: var(--text-secondary);">
               O escribí directo a: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">{CONTACT_EMAIL}</a>
-            </p>
-            <p class="form-privacy-note">
-              🔒 <strong>Privacidad (Ley 25.326):</strong> El envío se abre desde tu propio cliente de correo; no almacenamos los datos del formulario en servidores de terceros.
             </p>
           </div>
         </form>
@@ -553,20 +558,64 @@ const demoCases = [
 
     const form = document.getElementById('home-contact-form');
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = document.getElementById('home-submit-btn');
+        const fb = document.getElementById('home-form-feedback');
         const nombre = document.getElementById('nombre')?.value || '';
         const empresa = document.getElementById('empresa')?.value || '';
         const email = document.getElementById('email')?.value || '';
         const servicio = document.getElementById('servicio')?.value || '';
         const mensaje = document.getElementById('mensaje')?.value || '';
+        const website_hp = document.getElementById('home-hp')?.value || '';
 
-        const subject = `[Consulta VASTTO] ${empresa} - ${nombre}`;
-        const body = `Nombre: ${nombre}\nEmpresa: ${empresa}\nEmail: ${email}\nÁrea de Interés: ${servicio}\n\nDetalle:\n${mensaje}`;
-        window.location.href = `mailto:carrizo226@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud...'; }
+        const waText = encodeURIComponent(`Hola Andrés! Soy ${nombre} de ${empresa} (${email}). Interés: ${servicio}. Detalle: ${mensaje}`);
+        const mailSub = encodeURIComponent(`[Consulta VASTTO] ${empresa} - ${nombre}`);
+        const mailBody = encodeURIComponent(`Nombre: ${nombre}\nEmpresa: ${empresa}\nEmail: ${email}\nÁrea: ${servicio}\n\nDetalle:\n${mensaje}`);
+
+        try {
+          const res = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre, empresa, email, servicio, mensaje, website_hp, origen: '/', consentimiento: true }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Error al validar la solicitud.');
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.background = 'rgba(16,185,129,0.12)';
+            fb.style.border = '1px solid rgba(16,185,129,0.4)';
+            fb.style.color = '#6ee7b7';
+            fb.innerHTML = `<strong>✓ ${data.message}</strong> (Ref: <code>${data.lead_id || 'OK'}</code>)<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar también por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn-secondary btn-sm">Abrir en mi correo</a></div>`;
+          }
+          form.reset();
+        } catch (err) {
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.background = 'rgba(245,158,11,0.12)';
+            fb.style.border = '1px solid rgba(245,158,11,0.4)';
+            fb.style.color = '#fcd34d';
+            fb.innerHTML = `<strong>No se pudo conectar el endpoint automático (${err.message || 'offline'}).</strong> Podés enviar tu consulta en 1 clic:<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn-secondary btn-sm">Enviar por Email</a></div>`;
+          }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Enviar Solicitud de Diagnóstico'; }
+        }
       });
     }
   });
+</script>
+
+<script>
+  import { animate, inView, stagger } from 'motion';
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate('.hero-content > *', { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08) });
+    animate('.hero-visual', { opacity: [0, 1], y: [22, 0] }, { duration: 0.65, delay: 0.15 });
+    inView('.services-grid-8', () => {
+      animate('.srv-card-v2', { opacity: [0, 1], y: [16, 0] }, { duration: 0.45, delay: stagger(0.05) });
+    });
+  }
 </script>
 
 <style>

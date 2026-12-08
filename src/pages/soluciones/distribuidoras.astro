@@ -1,73 +1,95 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '../../consts';
+import { PackageCheck, FileSpreadsheet, MessageSquareText, ShieldCheck, ArrowRight, CheckCircle2 } from '@lucide/astro';
 ---
 
-<Layout 
-  title="Solución para Distribuidoras y Mayoristas B2B | VASTTO"
-  description="Especificación técnica de herramientas para distribuidoras y mayoristas en Cuyo: procesamiento de pedidos no estructurados y sincronización operativa."
+<Layout
+  title="Soluciones Tecnológicas para Distribuidoras y Mayoristas B2B | VASTTO"
+  description="Automatización comercial para distribuidoras y mayoristas en Mendoza y Argentina: captura de pedidos por WhatsApp, validación de stock, presupuestos PDF y CRM B2B."
 >
-  <section class="section" style="padding-top: 5rem;">
+  <section class="section bg-tech-grid" style="padding-top: 4.5rem;">
     <div class="container container-narrow">
-      <div style="text-align: center; margin-bottom: 3.5rem;">
-        <span class="badge badge-indigo section-eyebrow">EN FASE DE ESPECIFICACIÓN • FASE 4</span>
-        <h1>Solución operativa para distribuidoras y mayoristas</h1>
-        <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 740px; margin: 1.25rem auto 0 auto; line-height: 1.65;">
-          Diseño de flujos de automatización para recepción de pedidos recurrentes, extracción de datos desde mensajes no estructurados y sincronización administrativa.
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="badge badge-cyan section-eyebrow">SOLUCIÓN VERTICAL • DISTRIBUIDORAS &amp; MAYORISTAS B2B</span>
+        <h1 style="margin-top: 0.75rem;">Automatización de pedidos y ventas B2B para distribuidoras</h1>
+        <p style="font-size: 1.12rem; color: var(--text-secondary); max-width: 720px; margin: 1rem auto 0 auto; line-height: 1.65;">
+          Eliminamos la carga manual repetitiva entre WhatsApp, listas de precios y depósito. Diseñamos flujos claros para que tus clientes minoristas pidan rápido y tu equipo facture sin errores de transcripción.
         </p>
       </div>
 
-      <div class="card-tech" style="padding: 3rem; margin-bottom: 3rem;">
-        <h3 style="color: #fff; margin-bottom: 1rem;">Desafíos Operativos B2B en Cuyo</h3>
-        <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem;">
-          En distribuidoras de alimentos, bebidas, repuestos y materiales de construcción, gran parte de las horas comerciales se pierden transcribiendo pedidos que llegan por canales desordenados:
-        </p>
-
-        <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem;">
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">1. Ingesta de Pedidos No Estructurados</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Captura de listas de productos enviadas en mensajes de texto o fotos de remitos manuscritos, extrayendo ítems, cantidades y códigos para convertirlos en registros JSON válidos.
-            </p>
+      <!-- 1. Dolores reales -->
+      <div class="card-depth" style="padding: 2rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size: 1.35rem; margin-bottom: 1rem;">1. Cuellos de botella típicos en operación mayorista</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Pedidos desordenados por chat o audio</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Horas diarias transcribiendo mensajes informales de almacenes y comercios hacia planillas o el sistema de facturación.</p>
           </div>
-
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">2. Validación de Stock y Precios Vigentes</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Cruce automático con la base de datos de precios y stock actual para alertar de faltantes antes de enviar el pedido al depósito.
-            </p>
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Consultas constantes de listas de precios</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Clientes nuevos y recurrentes pidiendo listas actualizadas o stock disponible fuera del horario de oficina.</p>
           </div>
+          <div style="background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem;">
+            <strong style="color: #fff; display: block; margin-bottom: 0.35rem;">Sin seguimiento de clientes dormidos</strong>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0;">Comercios que dejan de reponer sin que el equipo comercial reciba alertas tempranas para reactivarlos.</p>
+          </div>
+        </div>
+      </div>
 
-          <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem;">
-            <h4 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">3. Recepción y Verificación de Comprobantes</h4>
-            <p style="font-size: 0.92rem; color: var(--text-secondary); margin: 0;">
-              Extracción de datos de transferencias bancarias enviadas por clientes (importe, CBU/CVU de origen, número de operación) para conciliar con cuentas corrientes.
-            </p>
+      <!-- 2. Módulos que implementamos -->
+      <div class="card-depth shimmer-ring" style="padding: 2rem; margin-bottom: 1.75rem;">
+        <h2 style="font-size: 1.35rem; margin-bottom: 1.25rem;">2. Qué implementamos para tu distribuidora</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><MessageSquareText size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Ingesta Inteligente WhatsApp</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Convierte mensajes y audios de clientes en borradores de orden con SKUs y cantidades estructuradas.</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><PackageCheck size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Validación de Stock y Listas</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Cruce inmediato contra tus precios vigentes, IVA Factura A/B y alertas de quiebre antes de depósito.</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><FileSpreadsheet size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">Presupuestos &amp; Exportación ERP</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Generación de remitos borrador, PDFs para el cliente y salida estructurada JSON/CSV para tu ERP.</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.38); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.2rem;">
+            <div style="color: var(--accent-cyan); margin-bottom: 0.5rem;"><ShieldCheck size={22} /></div>
+            <h3 style="font-size: 1.02rem; margin-bottom: 0.35rem;">CRM B2B &amp; Reactivación</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin: 0;">Historial por comercio, frecuencia de compra y recordatorios automáticos de reposición.</p>
           </div>
         </div>
 
-        <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <ul style="list-style: none; padding: 0; margin: 1.5rem 0 0 0; display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.84rem; color: var(--text-primary);">
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Sin obligar a cambiar tu ERP actual</li>
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Aprobación humana antes de emitir remito</li>
+          <li style="display:flex; align-items:center; gap:0.4rem;"><CheckCircle2 size={16} color="#10b981" /> Escala para alimentos, bebidas y materiales</li>
+        </ul>
+      </div>
+
+      <!-- 3. CTA + Demo -->
+      <div class="card-tech" style="padding: 2rem; text-align: center;">
+        <h2 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Probá la consola B2B de toma de pedidos</h2>
+        <p style="color: var(--text-secondary); max-width: 620px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">
+          Escribí un pedido informal en nuestra demo interactiva y mirá cómo se transforma en una orden editable con control de stock e IVA.
+        </p>
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+          <a href="/demos/distribuidoras" class="btn btn-primary btn-lg">
+            <span>Probar DEMO Distribuidoras B2B</span>
+            <ArrowRight size={18} />
+          </a>
           {WHATSAPP_ENABLED && (
-            <a 
-              href={getWhatsAppLink(WA_MESSAGES.distribuidoras)} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="btn btn-whatsapp"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
-              </svg>
-              <span>Consultar Solución por WhatsApp</span>
+            <a href={getWhatsAppLink(WA_MESSAGES.distribuidoras)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+              Consultar por WhatsApp
             </a>
           )}
-          <a href="/demos/automatizacion" class="btn btn-primary">Ver Demo de Flujo de Datos →</a>
-          <a href="/contacto" class="btn btn-secondary">Conversar sobre un Piloto</a>
+          <a href="/contacto" class="btn btn-secondary btn-lg">Solicitar Diagnóstico</a>
         </div>
-      </div>
-
-      <div class="card-tech" style="padding: 1.5rem; text-align: center; border-color: rgba(255, 255, 255, 0.08);">
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-          📌 <em>Estado: Esta solución forma parte del roadmap de la Fase 4 de VASTTO 2.0. Si gestionas una distribuidora en San Rafael o Mendoza y quieres evaluar un flujo a medida, contáctanos a {CONTACT_EMAIL}.</em>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.1rem; margin-bottom: 0;">
+          Contacto directo: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan);">{CONTACT_EMAIL}</a>
         </p>
       </div>
     </div>

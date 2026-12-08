@@ -122,7 +122,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
         </p>
         <div style="display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap;">
           {WHATSAPP_ENABLED && (
-            <a href={getWhatsAppLink(WA_MESSAGES.marketing)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+            <a href={getWhatsAppLink('Hola Andrés! Probé la DEMO de VASTTO Ads Guardian (Meta/Google Ads con MCP y CAPI) y quiero auditar mis campañas con este stack.')} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
               Quiero auditar mi pauta con este stack
             </a>
           )}
@@ -302,7 +302,7 @@ import { CONTACT_EMAIL, getWhatsAppLink, WA_MESSAGES, WHATSAPP_ENABLED } from '.
   });
 </script>
 
-<style>
+<style is:global>
   .ag-grid {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;

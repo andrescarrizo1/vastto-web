@@ -49,6 +49,7 @@ import { FOUNDER_NAME, FOUNDER_LOCATION, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL
         )}
 
         <form class="contact-form" id="contact-form">
+          <input type="text" name="website_hp" id="contact-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
           <div class="form-row">
             <div class="form-group">
               <label for="contact-nombre">Nombre y Apellido *</label>
@@ -87,24 +88,30 @@ import { FOUNDER_NAME, FOUNDER_LOCATION, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL
             <textarea id="contact-mensaje" name="mensaje" rows="5" required placeholder="Cuéntanos brevemente cuál es el proceso que más tiempo o dinero te hace perder hoy en tu empresa..." class="form-input"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-            Enviar Solicitud vía Correo Directo
+          <div id="contact-feedback" style="display:none; padding:1rem; border-radius:10px; font-size:0.88rem; margin-bottom:0.5rem;"></div>
+
+          <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
+            Enviar Solicitud de Diagnóstico
           </button>
 
           <p style="text-align: center; margin-top: 1rem; font-size: 0.88rem; color: var(--text-secondary);">
-            ¿Prefieres escribir directamente desde tu aplicación de correo? Escríbenos a: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">{CONTACT_EMAIL}</a>
+            ¿Prefieres escribir directamente desde tu correo? Escribinos a: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">{CONTACT_EMAIL}</a>
           </p>
 
           <p class="form-privacy-note" style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
-            🔒 Tratamiento confidencial de la información de acuerdo con la <a href="/privacidad" style="color: var(--text-muted); text-decoration: underline;">Ley 25.326</a>. No recopilamos datos en bases de datos intermedias; la consulta se envía directamente por email a {FOUNDER_NAME}.
+            🔒 Tratamiento confidencial conforme a la <a href="/privacidad" style="color: var(--text-muted); text-decoration: underline;">Ley 25.326</a>. Validación segura antispam sin cookies publicitarias.
           </p>
         </form>
 
         <script>
+          import { trackVasttoEvent } from '../utils/analytics';
+
           document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('contact-form') as HTMLFormElement | null;
+            const btn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+            const fb = document.getElementById('contact-feedback') as HTMLDivElement | null;
             if (form) {
-              form.addEventListener('submit', (e) => {
+              form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const nombre = (document.getElementById('contact-nombre') as HTMLInputElement)?.value || '';
                 const empresa = (document.getElementById('contact-empresa') as HTMLInputElement)?.value || '';
@@ -112,11 +119,41 @@ import { FOUNDER_NAME, FOUNDER_LOCATION, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL
                 const telefono = (document.getElementById('contact-telefono') as HTMLInputElement)?.value || '';
                 const servicio = (document.getElementById('contact-servicio') as HTMLSelectElement)?.value || '';
                 const mensaje = (document.getElementById('contact-mensaje') as HTMLTextAreaElement)?.value || '';
+                const website_hp = (document.getElementById('contact-hp') as HTMLInputElement)?.value || '';
 
-                const subject = `[Consulta VASTTO] ${empresa} - ${nombre}`;
-                const body = `Nombre: ${nombre}\nEmpresa: ${empresa}\nEmail: ${email}\nTeléfono: ${telefono}\nServicio de Interés: ${servicio}\n\nDetalle del Proyecto:\n${mensaje}`;
+                if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud...'; }
+                const waText = encodeURIComponent(`Hola Andrés! Soy ${nombre} de ${empresa} (${email}). Servicio: ${servicio}. Detalle: ${mensaje}`);
+                const subject = encodeURIComponent(`[Consulta VASTTO] ${empresa} - ${nombre}`);
+                const body = encodeURIComponent(`Nombre: ${nombre}\nEmpresa: ${empresa}\nEmail: ${email}\nTeléfono: ${telefono}\nServicio: ${servicio}\n\nDetalle:\n${mensaje}`);
 
-                window.location.href = `mailto:carrizo226@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                try {
+                  const res = await fetch('/api/lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, empresa, email, telefono, servicio, mensaje, website_hp, origen: '/contacto', consentimiento: true }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok || !data.ok) throw new Error(data.error || 'Error validando formulario.');
+                  trackVasttoEvent('vastto_form_submit', { service: servicio, origin: '/contacto' });
+                  if (fb) {
+                    fb.style.display = 'block';
+                    fb.style.background = 'rgba(16,185,129,0.12)';
+                    fb.style.border = '1px solid rgba(16,185,129,0.4)';
+                    fb.style.color = '#6ee7b7';
+                    fb.innerHTML = `<strong>✓ ${data.message}</strong> (Ref: <code>${data.lead_id || 'OK'}</code>)<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar también por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Abrir en mi correo</a></div>`;
+                  }
+                  form.reset();
+                } catch (err: any) {
+                  if (fb) {
+                    fb.style.display = 'block';
+                    fb.style.background = 'rgba(245,158,11,0.12)';
+                    fb.style.border = '1px solid rgba(245,158,11,0.4)';
+                    fb.style.color = '#fcd34d';
+                    fb.innerHTML = `<strong>No se pudo conectar el endpoint automático (${err?.message || 'offline'}).</strong> Enviá tu consulta en 1 clic:<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492406033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${subject}&body=${body}" class="btn btn-secondary btn-sm">Enviar por Email</a></div>`;
+                  }
+                } finally {
+                  if (btn) { btn.disabled = false; btn.textContent = 'Enviar Solicitud de Diagnóstico'; }
+                }
               });
             }
           });

@@ -1,23 +1,39 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, FOUNDER_NAME } from '../consts';
+import { SITE_NAME, SITE_DESCRIPTION, FOUNDER_NAME } from '../consts';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://vastto.com.ar');
-const { 
-  title, 
-  description = SITE_DESCRIPTION, 
-  image = '/og-vastto.jpg',
-  type = 'website'
+const pathname = Astro.url.pathname;
+const LEGACY_PREFIXES = [
+  '/auriculares',
+  '/celulares',
+  '/smartwatch',
+  '/guias',
+  '/ofertas-tecnologia-argentina',
+  '/accesorios',
+  '/herramientas',
+  '/sobre-nosotros',
+];
+const isLegacyAffiliate = LEGACY_PREFIXES.some((p) => pathname.startsWith(p));
+
+const canonicalURL = new URL(pathname, Astro.site || 'https://vastto.com.ar');
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image = '/og-vastto.png',
+  type = 'website',
+  noindex = isLegacyAffiliate,
 } = Astro.props;
 
 const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
+const ogImageUrl = new URL(image, Astro.site || 'https://vastto.com.ar');
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -25,14 +41,20 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
 <link rel="canonical" href={canonicalURL} />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="googlebot" content="index, follow" />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+  </>
+)}
 
-<!-- Geo-targeting San Rafael, Mendoza, Argentina -->
+<!-- Geo-targeting Mendoza, Argentina & LATAM -->
 <link rel="alternate" hreflang="es-AR" href={canonicalURL} />
 <link rel="alternate" hreflang="x-default" href={canonicalURL} />
 <meta name="geo.region" content="AR-M" />
-<meta name="geo.placename" content="San Rafael, Mendoza" />
+<meta name="geo.placename" content="San Rafael, Mendoza, Argentina" />
 <meta name="content-language" content="es-AR" />
 
 <!-- Open Graph / Redes Sociales -->
@@ -40,7 +62,9 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="es_AR" />
 
@@ -49,13 +73,13 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
 <meta name="twitter:url" content={canonicalURL} />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:image" content={ogImageUrl} />
 
 <!-- Preconexión de Fuentes -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<!-- Marcado Estructurado Schema.org para Estudio de Software e Ingeniería -->
+<!-- Marcado Estructurado Schema.org B2B -->
 <script type="application/ld+json" is:inline set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -65,8 +89,8 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
       "name": "VASTTO",
       "url": "https://vastto.com.ar",
       "logo": "https://vastto.com.ar/favicon.svg",
-      "image": "https://vastto.com.ar/og-vastto.jpg",
-      "description": "Estudio tecnológico especializado en desarrollo de software, automatización de procesos empresariales e inteligencia artificial aplicada.",
+      "image": "https://vastto.com.ar/og-vastto.png",
+      "description": "Estudio de ingeniería digital, automatización comercial, bots de WhatsApp con IA, CRM a medida y Meta/Google Ads con MCP y CAPI para empresas en Argentina.",
       "founder": {
         "@type": "Person",
         "name": FOUNDER_NAME,
@@ -89,11 +113,11 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
       ],
       "knowsAbout": [
         "Software Development",
-        "Process Automation",
-        "Artificial Intelligence Agents",
-        "FastAPI",
-        "Python",
-        "Astro Web Development",
+        "WhatsApp Business AI Automation",
+        "CRM Engineering",
+        "Model Context Protocol (MCP)",
+        "Meta Ads & Conversions API (CAPI)",
+        "Google Ads",
         "Technical SEO"
       ]
     },
@@ -101,9 +125,25 @@ const fullTitle = title.includes('VASTTO') ? title : `${title} | VASTTO`;
       "@type": "WebSite",
       "@id": "https://vastto.com.ar/#website",
       "url": "https://vastto.com.ar",
-      "name": "VASTTO",
-      "publisher": { "@id": "https://vastto.com.ar/#organization" },
-      "inLanguage": "es-AR"
+      "name": "VASTTO — Ingeniería Digital, Automatización e IA",
+      "inLanguage": "es-AR",
+      "publisher": { "@id": "https://vastto.com.ar/#organization" }
     }
   ]
 })} />
+
+<!-- Medición liviana de eventos de conversión sin cookies invasivas -->
+<script>
+  import { trackVasttoEvent } from '../utils/analytics';
+
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest('a');
+    if (!target) return;
+    const href = target.getAttribute('href') || '';
+    if (href.includes('wa.me')) {
+      trackVasttoEvent('vastto_whatsapp_click', { label: target.textContent?.trim().slice(0, 60) || 'whatsapp' });
+    } else if (href.startsWith('mailto:')) {
+      trackVasttoEvent('vastto_email_click', { label: href.replace('mailto:', '').split('?')[0] });
+    }
+  });
+</script>
