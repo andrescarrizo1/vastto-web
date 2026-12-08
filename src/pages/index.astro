@@ -6,6 +6,7 @@ import {
   CONTACT_EMAIL,
   FOUNDER_NAME,
   FOUNDER_ROLE,
+  FOUNDER_LOCATION,
   LINKEDIN_URL,
   GITHUB_URL,
   getWhatsAppLink,
@@ -14,466 +15,626 @@ import {
   WHATSAPP_ENABLED,
 } from '../consts';
 
-const outcomes = [
-  { num: '01', title: 'Conseguir oportunidades comerciales', desc: 'Captación digital estructurada orientada a consultas reales de compradores y empresas locales.' },
-  { num: '02', title: 'Captar consultas por canales claros', desc: 'WhatsApp contextual, formularios simples y velocidad móvil pensada para quien busca desde el teléfono.' },
-  { num: '03', title: 'Mejorar la presencia digital', desc: 'Sitios web profesionales, claros y ordenados que transmiten confianza desde el primer segundo.' },
-  { num: '04', title: 'Automatizar procesos repetitivos', desc: 'Menos transcripción manual de consultas, pedidos o presupuestos entre planillas y chats.' },
-  { num: '05', title: 'Ordenar la gestión con CRM', desc: 'Historial comercial unificado, seguimiento sin olvidos y visibilidad real de cada oportunidad.' },
-  { num: '06', title: 'Medir campañas con datos reales', desc: 'Configuración de Google Analytics (GA4) y Meta Pixel para saber qué canal genera consultas.' },
-  { num: '07', title: 'Aplicar IA donde genera valor', desc: 'Agentes y flujos asistidos para clasificar mensajes, resumir requerimientos y acelerar respuestas.' },
-];
-
-const services = [
+const capabilities = [
   {
-    code: '01',
-    title: 'Desarrollo Web a Medida',
-    tag: 'WEB & PRODUCTO',
-    problem: 'Sitios lentos, desactualizados o poco claros en celular que hacen perder consultas antes del primer contacto.',
-    deliverables: ['Arquitectura veloz y responsive (Astro / Python)', 'Catálogos, fichas o landings orientadas a consulta', 'Integración directa con WhatsApp y formularios'],
-    href: '/desarrollo',
-    cta: 'Ver desarrollo web →',
+    num: '01',
+    area: 'Captación y crecimiento digital',
+    tagline: 'Visibilidad medible y demanda calificada.',
+    summary:
+      'Alineamos arquitectura web, posicionamiento orgánico y pauta paga con medición real para que cada peso invertido genere consultas verificables.',
+    modules: [
+      'SEO técnico local y nacional (Schema.org, velocidad y sitemaps limpios)',
+      'Meta Ads & Google Ads asistidos vía MCP con borradores PAUSED y alertas 24/7',
+      'Retroalimentación Meta CAPI desde CRM y eventos reales en GA4',
+      'Email marketing B2B y secuencias de seguimiento sin spam',
+    ],
+    links: [
+      { label: 'SEO & Meta Ads', href: '/marketing-digital' },
+      { label: 'Demo Ads Guardian', href: '/demos/ads-guardian' },
+      { label: 'Ver servicios', href: '/servicios' },
+    ],
   },
   {
-    code: '02',
-    title: 'SEO Técnico y Posicionamiento Local',
-    tag: 'VISIBILIDAD ORGÁNICA',
-    problem: 'Empresas consolidadas en San Rafael y Mendoza que no aparecen cuando un potencial cliente busca su rubro en Google.',
-    deliverables: ['Auditoría técnica HTML, títulos y estructura local', 'Datos estructurados Schema.org y sitemap limpio', 'Optimización de velocidad y jerarquía de contenidos'],
-    href: '/marketing-digital',
-    cta: 'Ver SEO técnico →',
+    num: '02',
+    area: 'Automatización e inteligencia artificial',
+    tagline: 'Flujos autónomos con supervisión humana.',
+    summary:
+      'Eliminamos la transcripción manual entre chats, audios y planillas mediante agentes IA aplicados y pipelines que ordenan cada consulta en segundos.',
+    modules: [
+      'Bots de WhatsApp con IA que transcriben notas de voz y califican leads',
+      'Triaje semántico de consultas, turnos 24/7 y borradores de presupuestos',
+      'Automatización de pedidos B2B, alertas operativas e ingesta multicanal',
+      'Control humano obligatorio (Human-in-the-Loop) y privacidad por diseño',
+    ],
+    links: [
+      { label: 'Automatización', href: '/automatizacion' },
+      { label: 'Agentes IA', href: '/inteligencia-artificial' },
+      { label: 'Demo Audios IA', href: '/demos/whatsapp-audios' },
+    ],
   },
   {
-    code: '03',
-    title: 'Meta Ads & Google Ads con MCP',
-    tag: 'PAUTA + AGENTES 24/7',
-    problem: 'Presupuesto desperdiciado en anuncios fatigados o curiosos porque nadie vigila las cuentas a diario ni conecta la pauta con las ventas reales.',
-    deliverables: ['Gestión vía MCP / APIs oficiales siempre con borradores PAUSED', 'Reglas Guardián 24/7 para fatiga, CPL techo y redistribución ABO', 'Retroalimentación Meta CAPI desde CRM por consultas calificadas'],
-    href: '/demos/ads-guardian',
-    cta: 'Probar DEMO Ads Guardian →',
-  },
-  {
-    code: '04',
-    title: 'Email Marketing B2B & Seguimiento',
-    tag: 'COMUNICACIÓN DIRECTA',
-    problem: 'Contactos comerciales o clientes existentes que quedan olvidados por falta de seguimiento ordenado.',
-    deliverables: ['Secuencias de presentación y seguimiento B2B', 'Plantillas limpias sin spam y con trazabilidad', 'Sincronización ordenada con tu CRM comercial'],
-    href: '#contacto',
-    cta: 'Consultar alcance →',
-  },
-  {
-    code: '05',
-    title: 'CRM y Gestión Comercial',
-    tag: 'PIPELINE DE VENTAS',
-    problem: 'Oportunidades dispersas en chats, cuadernos o planillas sin saber a quién responder hoy ni qué quedó pendiente.',
-    deliverables: ['Pipeline visual de etapas comerciales adaptado a tu rubro', 'Registro centralizado de contactos, historial y tareas', 'Alertas inteligentes de seguimiento y sincronización'],
-    href: '/demos/crm',
-    cta: 'Probar DEMO CRM →',
-  },
-  {
-    code: '06',
-    title: 'Automatización de Procesos',
-    tag: 'EFICIENCIA OPERATIVA',
-    problem: 'Horas perdidas copiando pedidos, listados o consultas desde WhatsApp y correos hacia sistemas internos.',
-    deliverables: ['Flujos automáticos de ingesta y clasificación', 'Notificaciones estructuradas por WhatsApp, Email o CRM', 'Integración entre herramientas y APIs existentes'],
-    href: '/automatizacion',
-    cta: 'Ver automatizaciones →',
-  },
-  {
-    code: '07',
-    title: 'Agentes de IA Aplicada',
-    tag: 'INTELIGENCIA ARTIFICIAL',
-    problem: 'Consultas entrantes sin filtrar o tareas de análisis comercial repetitivas que consumen tiempo del equipo.',
-    deliverables: ['Triaje y clasificación de consultas por intención y rubro', 'Borradores asistidos con control humano obligatorio', 'Conexión segura con datos y catálogos propios'],
-    href: '/ia',
-    cta: 'Ver agentes de IA →',
-  },
-  {
-    code: '08',
-    title: 'Analítica y Optimización',
-    tag: 'MEDICIÓN REAL',
-    problem: 'Decisiones comerciales a ciegas por no contar con eventos de conversión ni métricas verificables.',
-    deliverables: ['Configuración de Google Analytics (GA4) y Meta Pixel', 'Medición de eventos clave (clics WhatsApp, formularios)', 'Tablero claro de métricas observables sin métricas infladas'],
-    href: '#contacto',
-    cta: 'Solicitar diagnóstico →',
+    num: '03',
+    area: 'Software y sistemas comerciales',
+    tagline: 'Infraestructura propia que acompaña tu operación.',
+    summary:
+      'Construimos sitios de alta conversión, paneles CRM a medida e integraciones entre APIs adaptadas a la dinámica real de tu industria.',
+    modules: [
+      'Desarrollo web rápido y responsive en Astro, TypeScript y Python / FastAPI',
+      'CRM comercial a medida con pipeline visual, historial y alertas sin olvidos',
+      'Integraciones con WhatsApp, correo corporativo, hojas de cálculo y webhooks',
+      'Soluciones especializadas para Inmobiliarias, Concesionarias y Distribuidoras',
+    ],
+    links: [
+      { label: 'Desarrollo a medida', href: '/desarrollo' },
+      { label: 'Demo CRM', href: '/demos/crm' },
+      { label: 'Inmobiliarias', href: '/soluciones/inmobiliarias' },
+      { label: 'Concesionarias', href: '/soluciones/automotrices' },
+      { label: 'Distribuidoras', href: '/soluciones/distribuidoras' },
+    ],
   },
 ];
 
-const demoCases = [
-  {
-    badge: 'DEMO INTERACTIVA · INMOBILIARIA',
-    title: 'Calificador de Consultas Inmobiliarias',
-    desc: 'Simulación con datos sintéticos de triaje de compradores por presupuesto USD, zona de San Rafael y tipo de operación.',
-    href: '/demos/inmobiliaria',
-  },
-  {
-    badge: 'DEMO INTERACTIVA · CONCESIONARIA',
-    title: 'Gestor de Consultas y Financiación',
-    desc: 'Prototipo visual de precualificación de interesados en vehículos 0km/usados, anticipo estimado y permutas.',
-    href: '/demos/automotriz',
-  },
-  {
-    badge: 'DEMO INTERACTIVA · DISTRIBUIDORAS',
-    title: 'Captura B2B de Pedidos y Listas',
-    desc: 'Simulación de toma de pedidos mayoristas, solicitud de lista de precios y estructuración para administración.',
-    href: '/demos/distribuidoras',
-  },
-  {
-    badge: 'DEMO INTERACTIVA · WHATSAPP AUDIOS IA',
-    title: 'Bot de Ventas WhatsApp con Audios',
-    desc: 'Simulación de agente que transcribe notas de voz, resuelve objeciones de cuotas o envíos y cierra ventas con link de pago y registro en CRM.',
-    href: '/demos/whatsapp-audios',
-  },
-  {
-    badge: 'DEMO INTERACTIVA · MCP + CAPI',
-    title: 'Ads Guardian: Meta & Google Ads 24/7',
-    desc: 'Simulación de agente conectado vía MCP detectando fatiga creativa, redistribuyendo presupuesto ABO con aprobación humana y disparando eventos CAPI.',
-    href: '/demos/ads-guardian',
-  },
-  {
-    badge: 'DEMO INTERACTIVA · CRM INTELIGENTE',
-    title: 'Priorización de Leads y Seguimientos',
-    desc: 'Simulación de clasificación automática de oportunidades, detección de respuestas y sugerencias de seguimiento.',
-    href: '/demos/crm',
-  },
+const processSteps = [
+  { num: '01', title: 'Diagnóstico', desc: 'Auditamos tu web, canales comerciales y cuellos de botella operativos reales.' },
+  { num: '02', title: 'Prototipo', desc: 'Validás el flujo o interfaz interactiva antes de escribir la integración final.' },
+  { num: '03', title: 'Implementación', desc: 'Construcción modular integrada a tu WhatsApp, correo, pauta o CRM.' },
+  { num: '04', title: 'Medición', desc: 'Analítica verificable configurada y código 100% propiedad de tu empresa.' },
 ];
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <!-- 1. HERO MINIMALISTA Y CONSOLA DEMO MULTI-RUBRO -->
-  <section class="hero-section bg-tech-grid">
-    <div class="container hero-container">
-      <div class="hero-content">
-        <div class="hero-badge-wrap">
-          <span class="badge badge-cyan">
+  <!-- =====================================================================
+       A. HERO IMPACTANTE — INDEPENDENT TECHNOLOGY STUDIO
+       ===================================================================== -->
+  <section class="hero-studio bg-tech-grid">
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-meta-row">
+          <span class="studio-pill">
             <span class="pulse-dot"></span>
-            VASTTO · MENDOZA &amp; TODA ARGENTINA
+            INDEPENDENT TECHNOLOGY STUDIO
           </span>
+          <span class="hero-geo">SAN RAFAEL, MENDOZA → ARGENTINA</span>
         </div>
 
-        <h1 class="hero-title">
-          Tecnología comercial y automatización para conseguir <span class="text-gradient-vastto">más clientes y mejor gestión.</span>
+        <h1 class="hero-headline">
+          Construimos tecnología que convierte <span class="headline-accent">oportunidades</span> en <span class="headline-lime">resultados.</span>
         </h1>
 
-        <p class="hero-subtitle">
-          Diseñamos sitios web orientados a conversión, bots de WhatsApp que entienden audios hasta el cierre, CRM a medida, Meta/Google Ads con agentes MCP y automatizaciones para empresas de San Rafael, Mendoza y toda Argentina.
+        <p class="hero-sub">
+          Automatización comercial, inteligencia artificial aplicada, desarrollo de software a medida y sistemas de crecimiento digital diseñados para operar sin fricción.
         </p>
 
-        <div class="hero-trust-pills">
-          <div class="trust-pill">
-            <span class="dot-tag"></span>
-            <span>Atención directa en San Rafael</span>
-          </div>
-          <div class="trust-pill">
-            <span class="dot-tag"></span>
-            <span>Software y flujos a medida</span>
-          </div>
-          <div class="trust-pill">
-            <span class="dot-tag"></span>
-            <span>Control humano y privacidad</span>
-          </div>
-        </div>
-
-        <div class="hero-actions">
+        <div class="hero-cta-row">
           {WHATSAPP_ENABLED && (
-            <a href={getWhatsAppLink(WA_MESSAGES.home)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">
+            <a
+              href={getWhatsAppLink(WA_MESSAGES.home)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-lg hero-primary-cta"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
+              </svg>
               <span>Conversar por WhatsApp</span>
             </a>
           )}
-          <a href="#contacto" class="btn btn-primary btn-lg">
-            <span>Solicitar Diagnóstico Inicial</span>
-          </a>
           <a href="/demos" class="btn btn-secondary btn-lg">
-            <span>Explorar Demos Interactivas</span>
+            <span>Explorar demos en vivo</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <span class="spec-k">ARQUITECTURA</span>
+            <span class="spec-v">Astro · Python · FastAPI</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">AUTOMATIZACIÓN</span>
+            <span class="spec-v">WhatsApp IA · CRM · MCP</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-k">PRINCIPIO</span>
+            <span class="spec-v">Control humano · Código propio</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Consola Interactiva Multi-Rubro (explícitamente DEMO) -->
-      <div class="hero-visual">
-        <div class="terminal-window shimmer-ring">
-          <div class="terminal-header">
-            <div class="terminal-buttons">
-              <span class="terminal-dot dot-red"></span>
-              <span class="terminal-dot dot-yellow"></span>
-              <span class="terminal-dot dot-green"></span>
+      <!-- Visual Central Animado: Sistema Comercial en Vivo -->
+      <div class="hero-engine-wrap">
+        <div class="engine-frame shimmer-ring" id="vastto-engine">
+          <div class="engine-topbar">
+            <div class="engine-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-            <div class="terminal-title">vastto-pipeline // simulacion-interactiva</div>
-            <span class="badge badge-demo" style="padding: 0.2rem 0.55rem; font-size: 0.68rem;">SIMULACIÓN DEMO</span>
+            <div class="engine-title">VASTTO_OS // COMMERCIAL_ENGINE</div>
+            <span class="engine-mode-tag">SIMULACIÓN EN VIVO</span>
           </div>
 
-          <div class="demo-tabs" role="tablist" aria-label="Rubros en simulación DEMO">
-            <button type="button" role="tab" aria-selected="true" class="demo-tab active" data-vertical="inmobiliaria">Inmobiliaria</button>
-            <button type="button" role="tab" aria-selected="false" class="demo-tab" data-vertical="concesionaria">Concesionaria</button>
-            <button type="button" role="tab" aria-selected="false" class="demo-tab" data-vertical="distribuidora">Distribuidora</button>
-            <button type="button" role="tab" aria-selected="false" class="demo-tab" data-vertical="materiales">Materiales</button>
+          <!-- Pipeline Stepper Interactivo -->
+          <div class="engine-pipeline" role="tablist" aria-label="Etapas del sistema comercial VASTTO">
+            <button type="button" role="tab" aria-selected="true" class="pipe-node active" data-stage="captacion">
+              <span class="pipe-num">01</span>
+              <span class="pipe-name">Captación</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="whatsapp">
+              <span class="pipe-num">02</span>
+              <span class="pipe-name">WhatsApp IA</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="crm">
+              <span class="pipe-num">03</span>
+              <span class="pipe-name">CRM Pipeline</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="pipe-node" data-stage="cierre">
+              <span class="pipe-num">04</span>
+              <span class="pipe-name">Cierre + CAPI</span>
+            </button>
           </div>
 
-          <div class="terminal-body" id="hero-demo-output">
-            <p class="term-line"><span class="t-muted">[SIMULACIÓN DEMO]</span> <span class="t-cyan">CANAL:</span> Consulta entrante vía WhatsApp Web</p>
-            <p class="term-line"><span class="t-muted">[ENTRADA]</span> <span class="t-text">"Hola, busco casa o lote en Las Paredes hasta USD 60.000, ¿tienen opciones?"</span></p>
-            <div class="terminal-code-block" id="hero-demo-json">{`{
-  "modo": "DEMO_DATOS_SINTETICOS",
-  "rubro": "Inmobiliaria",
-  "intencion": "COMPRA_PROPIEDAD",
-  "zona_detectada": "Las Paredes, San Rafael",
-  "presupuesto_estimado": "USD 60.000",
-  "siguiente_paso": "Registrar en CRM y derivar a asesor de ventas"
-}`}</div>
-            <p class="term-note" id="hero-demo-note">Prototipo visual con datos sintéticos. En producción se integra al CRM y canales reales de cada empresa.</p>
+          <!-- Progress Track -->
+          <div class="engine-progress-track" aria-hidden="true">
+            <div class="engine-progress-fill" id="engine-progress-fill"></div>
+          </div>
+
+          <!-- Stage Display -->
+          <div class="engine-viewport">
+            <div class="engine-status-row">
+              <span class="engine-channel" id="engine-channel">META ADS MCP + LANDING WEB</span>
+              <span class="engine-latency" id="engine-badge">SEÑAL ACTIVA</span>
+            </div>
+
+            <div class="engine-event-card" id="engine-event-card">
+              <div class="event-label" id="engine-input-label">EVENTO ENTRANTE</div>
+              <p class="event-quote" id="engine-input-text">
+                Consulta generada desde campaña local con formulario optimizado y botón contextual de WhatsApp.
+              </p>
+              <div class="engine-waveform" id="engine-waveform" hidden aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                <em class="wave-time">AUDIO 0:18 · TRANSCRIPCIÓN IA</em>
+              </div>
+            </div>
+
+            <div class="engine-telemetry" id="engine-telemetry">
+              <div class="tel-row">
+                <span class="tel-key">modulo_activo</span>
+                <span class="tel-val cyan">ads_guardian_mcp</span>
+              </div>
+              <div class="tel-row">
+                <span class="tel-key">regla_seguridad</span>
+                <span class="tel-val">borradores_PAUSED_control_humano</span>
+              </div>
+              <div class="tel-row">
+                <span class="tel-key">siguiente_accion</span>
+                <span class="tel-val lime">enrutar_consulta_whatsapp_ia</span>
+              </div>
+            </div>
+
+            <div class="engine-footer-bar">
+              <span class="engine-footnote">Flujo ilustrativo con datos sintéticos · Arquitectura integrable a tu operación.</span>
+              <a href="/demos" class="engine-open-link" id="engine-demo-link">Probar demo →</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. RESULTADOS QUE BUSCAMOS PARA TU EMPRESA (7 OBJETIVOS) -->
-  <section class="section section-alt">
+  <!-- =====================================================================
+       B. CAPACIDADES — 3 GRANDES ÁREAS UNIFICADAS
+       ===================================================================== -->
+  <section class="section studio-section-bordered" id="servicios">
     <div class="container">
-      <div class="section-title-wrap">
-        <span class="badge badge-indigo section-eyebrow">ENFOQUE EN RESULTADOS OPERATIVOS</span>
-        <h2>Siete frentes concretos donde ordenamos tu crecimiento digital</h2>
-        <p class="section-desc">
-          Cada implementación parte de un diagnóstico real de tu negocio. Priorizamos resolver cuellos de botella concretos antes que agregar herramientas innecesarias.
+      <div class="section-head-asymmetric v4-reveal">
+        <div>
+          <span class="studio-index">01 // CAPACIDADES</span>
+          <h2 class="section-display-title">Tres áreas de ingeniería.<br />Un mismo sistema comercial.</h2>
+        </div>
+        <p class="section-head-copy">
+          Unificamos captación, automatización e infraestructura de software para resolver cuellos de botella concretos sin sumar herramientas desconectadas.
         </p>
       </div>
 
-      <div class="outcomes-grid">
-        {outcomes.map((item) => (
-          <div class="card-depth outcome-card">
-            <span class="outcome-num">{item.num}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. PORTAFOLIO COMPLETO DE 8 SERVICIOS (PROBLEMA + ENTREGABLES) -->
-  <section class="section" id="servicios">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="badge badge-cyan section-eyebrow">SERVICIOS VASTTO B2B</span>
-        <h2>Ocho capacidades modulares: qué problema resuelven y qué entregamos</h2>
-        <p class="section-desc">
-          Podés implementar un módulo puntual o combinar varios en una hoja de ruta progresiva según la etapa de tu empresa.
-        </p>
-      </div>
-
-      <div class="services-grid-8">
-        {services.map((srv) => (
-          <article class="card-depth srv-card-v2">
-            <div class="srv-top">
-              <span class="srv-code">{srv.code}</span>
-              <span class="srv-tag">{srv.tag}</span>
+      <div class="pillars-stack">
+        {capabilities.map((cap) => (
+          <article class="pillar-row v4-reveal">
+            <div class="pillar-index-col">
+              <span class="pillar-num">{cap.num}</span>
+              <span class="pillar-tagline">{cap.tagline}</span>
             </div>
-            <h3>{srv.title}</h3>
-            <div class="srv-block">
-              <span class="srv-label">Problema que resuelve</span>
-              <p>{srv.problem}</p>
+
+            <div class="pillar-main-col">
+              <h3 class="pillar-title">{cap.area}</h3>
+              <p class="pillar-summary">{cap.summary}</p>
+              <div class="pillar-links">
+                {cap.links.map((lnk) => (
+                  <a href={lnk.href} class="pillar-chip-link">
+                    <span>{lnk.label}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
             </div>
-            <div class="srv-block">
-              <span class="srv-label">Entregables concretos</span>
-              <ul>
-                {srv.deliverables.map((deliv) => (
-                  <li>✓ {deliv}</li>
+
+            <div class="pillar-list-col">
+              <span class="pillar-list-label">ALCANCE TÉCNICO</span>
+              <ul class="pillar-ul">
+                {cap.modules.map((mod) => (
+                  <li>{mod}</li>
                 ))}
               </ul>
             </div>
-            <a href={srv.href} class="srv-link">{srv.cta}</a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 4. CASOS Y DEMOSTRACIONES INTERACTIVAS (TODAS MARCADAS DEMO) -->
-  <section class="section section-alt" id="demos">
+  <!-- =====================================================================
+       C. DEMOSTRACIONES — SHOWCASE PROTAGONISTA DE LAS 6 DEMOS EXISTENTES
+       ===================================================================== -->
+  <section class="section demos-showcase-section" id="demos">
     <div class="container">
-      <div class="section-title-wrap">
-        <span class="badge badge-demo section-eyebrow">PROTOTIPOS INTERACTIVOS EN NAVEGADOR • DEMO</span>
-        <h2>Probá el funcionamiento antes de implementar nada</h2>
-        <p class="section-desc">
-          Todas las demostraciones trabajan con <strong>datos sintéticos ilustrativos (DEMO)</strong> para que evalúes el flujo de captura, clasificación y seguimiento desde tu navegador.
-        </p>
+      <div class="section-head-asymmetric v4-reveal">
+        <div>
+          <span class="studio-index">02 // DEMOSTRACIONES EN VIVO</span>
+          <h2 class="section-display-title">Interfaces reales que podés<br />probar ahora en tu navegador.</h2>
+        </div>
+        <div class="section-head-right">
+          <p class="section-head-copy">
+            Seis prototipos interactivos con datos sintéticos (DEMO) para evaluar flujos de WhatsApp IA, pauta con MCP, CRM y verticales antes de implementar.
+          </p>
+          <a href="/demos" class="inline-studio-link">Abrir centro completo de demos →</a>
+        </div>
       </div>
 
-      <div class="grid-2-wide">
-        {demoCases.map((dc) => (
-          <div class="card-depth demo-card-v2">
-            <span class="badge badge-demo" style="font-size: 0.7rem; margin-bottom: 0.85rem;">{dc.badge}</span>
-            <h3>{dc.title}</h3>
-            <p>{dc.desc}</p>
-            <div class="demo-card-foot">
-              <a href={dc.href} class="btn btn-secondary btn-sm">Abrir simulación DEMO →</a>
+      <div class="demos-bento">
+        <!-- 1. WhatsApp Audios IA (Featured Wide) -->
+        <a href="/demos/whatsapp-audios" class="demo-tile demo-tile-wide v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 01 // WHATSAPP AUDIOS IA</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-whatsapp">
+            <div class="mini-audio-bar">
+              <span class="mini-play">▶</span>
+              <div class="mini-bars" aria-hidden="true">
+                <i style="--h:42%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:90%"></i><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i>
+              </div>
+              <span class="mini-dur">0:19</span>
+            </div>
+            <div class="mini-transcript">
+              <span class="mini-tag-lime">TRANSCRIPCIÓN + RESPUESTA IA</span>
+              <p>"¿Tienen cuotas sin interés y envío a Mendoza?" → Responde condiciones y genera link de cierre + registro CRM.</p>
             </div>
           </div>
-        ))}
-      </div>
+          <h3>Bot de Ventas WhatsApp con Audios</h3>
+          <p>Escucha notas de voz, resuelve objeciones comerciales y acompaña la consulta hasta el cierre.</p>
+        </a>
 
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="/demos" class="btn btn-primary">Ver centro completo de DEMOs (incluye Agente IA) →</a>
+        <!-- 2. Ads Guardian (Featured) -->
+        <a href="/demos/ads-guardian" class="demo-tile demo-tile-accent v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 02 // MCP + CAPI</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-ads">
+            <div class="mini-ads-row">
+              <span>ADSET_ABO_03</span>
+              <span class="mini-pill-amber">FATIGA DETECTADA</span>
+            </div>
+            <div class="mini-ads-row">
+              <span>ACCIÓN MCP</span>
+              <span class="mini-pill-cyan">BORRADOR PAUSED</span>
+            </div>
+            <div class="mini-ads-row">
+              <span>SEÑAL CAPI</span>
+              <span class="mini-pill-lime">LEAD CALIFICADO</span>
+            </div>
+          </div>
+          <h3>Ads Guardian 24/7</h3>
+          <p>Monitoreo de fatiga creativa, control de presupuesto ABO con aprobación humana y eventos CAPI.</p>
+        </a>
+
+        <!-- 3. CRM Inteligente (Wide) -->
+        <a href="/demos/crm" class="demo-tile demo-tile-crm v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 03 // CRM INTELIGENTE</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-kanban">
+            <div class="mini-col">
+              <span class="mini-col-h">NUEVO</span>
+              <div class="mini-card">Consulta Web</div>
+              <div class="mini-card">Audio WA</div>
+            </div>
+            <div class="mini-col">
+              <span class="mini-col-h cyan">CALIFICADO</span>
+              <div class="mini-card active">Presupuesto OK</div>
+            </div>
+            <div class="mini-col">
+              <span class="mini-col-h lime">CIERRE</span>
+              <div class="mini-card done">CAPI Enviado</div>
+            </div>
+          </div>
+          <h3>CRM &amp; Pipeline Comercial</h3>
+          <p>Tablero visual, priorización automática de oportunidades y alertas de seguimiento sin olvidos.</p>
+        </a>
+
+        <!-- 4. Inmobiliaria -->
+        <a href="/demos/inmobiliaria" class="demo-tile v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 04 // INMOBILIARIA</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-compact">
+            <div class="mini-kv"><span>OPERACIÓN</span><strong>Compra · Lote / Casa</strong></div>
+            <div class="mini-kv"><span>ZONA</span><strong>Las Paredes · USD 60k</strong></div>
+          </div>
+          <h3>Calificador Inmobiliario</h3>
+          <p>Triaje de interesados por operación, zona y presupuesto estimado antes de derivar a un asesor.</p>
+        </a>
+
+        <!-- 5. Concesionaria -->
+        <a href="/demos/automotriz" class="demo-tile v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 05 // CONCESIONARIA</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-compact">
+            <div class="mini-kv"><span>UNIDAD</span><strong>Pick-up 2021 · Usado</strong></div>
+            <div class="mini-kv"><span>PERMUTA</span><strong>Entrega 2016 + Saldo</strong></div>
+          </div>
+          <h3>Gestor Automotriz</h3>
+          <p>Precualificación de consultas de 0km, usados, permutas y financiación para agencias.</p>
+        </a>
+
+        <!-- 6. Distribuidoras -->
+        <a href="/demos/distribuidoras" class="demo-tile v4-reveal">
+          <div class="demo-tile-head">
+            <span class="demo-code">DEMO 06 // DISTRIBUIDORAS B2B</span>
+            <span class="demo-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="demo-preview-ui ui-compact">
+            <div class="mini-kv"><span>COMERCIO</span><strong>Pedido Mayorista SKU</strong></div>
+            <div class="mini-kv"><span>SALIDA</span><strong>Lista + Borrador ERP</strong></div>
+          </div>
+          <h3>Captura B2B de Pedidos</h3>
+          <p>Ordena solicitudes de listas de precios y pedidos mayoristas para administración y depósito.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. INGENIERÍA PROPIA VERIFICABLE (SIN CLIENTES NI MÉTRICAS INVENTADAS) -->
-  <section class="section" id="proyectos">
+  <!-- =====================================================================
+       D. PROYECTOS — INGENIERÍA PROPIA VERIFICABLE
+       ===================================================================== -->
+  <section class="section studio-section-bordered" id="proyectos">
     <div class="container">
-      <div class="section-title-wrap">
-        <span class="badge badge-indigo section-eyebrow">ARQUITECTURA Y DESARROLLO PROPIO</span>
-        <h2>Sistemas reales construidos con rigor técnico</h2>
-        <p class="section-desc">
-          No publicamos testimonios fabricados ni cifras comerciales infladas. Mostramos el software real que diseñamos, probamos y mantenemos.
-        </p>
+      <div class="section-head-asymmetric v4-reveal">
+        <div>
+          <span class="studio-index">03 // PROYECTOS PROPIOS</span>
+          <h2 class="section-display-title">Software real construido,<br />probado y en operación.</h2>
+        </div>
+        <div class="section-head-right">
+          <p class="section-head-copy">
+            No publicamos testimonios fabricados ni métricas inventadas. Mostramos la arquitectura y el software real que desarrollamos y mantenemos.
+          </p>
+          <a href="/proyectos" class="inline-studio-link">Ver fichas técnicas completas →</a>
+        </div>
       </div>
 
-      <div class="grid-3">
-        <div class="card-depth project-card">
-          <div class="project-tag">MOTOR B2B LOCAL-FIRST</div>
-          <h3>CUYOPROSPECT</h3>
-          <p class="project-summary">
-            Ecosistema interno de investigación OSINT ética, auditoría web observable, diagnósticos personalizados, sincronización Gmail y CRM asistido por agentes.
-          </p>
-          <div class="project-specs">
-            <div><strong>Stack:</strong> Python, FastAPI, SQLite WAL, Astro</div>
-            <div><strong>Seguridad:</strong> Control humano obligatorio y mitigación anti-SSRF</div>
-          </div>
-        </div>
-
-        <div class="card-depth project-card">
-          <div class="project-tag">PLATAFORMA PÚBLICA</div>
-          <h3>VASTTO Web &amp; Diagnósticos</h3>
-          <p class="project-summary">
-            Plataforma estática de ultra-baja latencia en Cloudflare Pages para presentar servicios B2B, prototipos interactivos y diagnósticos privados noindex por token.
-          </p>
-          <div class="project-specs">
-            <div><strong>Stack:</strong> Astro SSG, TypeScript, Cloudflare Pages</div>
-            <div><strong>Privacidad:</strong> Separación estricta frente a datos CRM internos</div>
-          </div>
-        </div>
-
-        <div class="card-depth project-card">
-          <div class="project-tag">PUBLICACIÓN EDITORIAL</div>
-          <h3>Razón y Asombro</h3>
-          <p class="project-summary">
-            Plataforma editorial optimizada para lectura prolongada, jerarquía tipográfica limpia, datos estructurados y SEO semántico.
-          </p>
-          <div class="project-specs">
-            <div><strong>Stack:</strong> Astro SSG, Markdown/MDX, CSS moderno</div>
-            <div><strong>Enfoque:</strong> Accesibilidad y carga instantánea en móviles</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. FUNDADOR & PROCESO TRANSPARENTE -->
-  <section class="section section-alt" id="sobre-mi">
-    <div class="container">
-      <div class="founder-card">
-        <div class="founder-info">
-          <span class="badge badge-cyan">ATENCIÓN DIRECTA EN SAN RAFAEL</span>
-          <h2>{FOUNDER_NAME}</h2>
-          <p class="founder-role-title">{FOUNDER_ROLE} · San Rafael, Mendoza</p>
-          <p class="founder-bio">
-            Trabajo codo a codo con empresas locales para diagnosticar qué les frena hoy la captación de consultas o el orden comercial interno, y construir la solución más práctica con Python, Astro, automatizaciones e IA aplicada.
-          </p>
-          <div class="founder-links">
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn</a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
-            <a href="/sobre-mi" class="btn btn-secondary btn-sm">Conocer más →</a>
-          </div>
-        </div>
-
-        <div class="process-mini-grid">
-          <div class="step-mini"><span>01</span><strong>Diagnóstico</strong><p>Revisamos tu web, canales actuales y cuello de botella comercial.</p></div>
-          <div class="step-mini"><span>02</span><strong>Prototipo</strong><p>Validás el flujo o interfaz antes de avanzar con la implementación.</p></div>
-          <div class="step-mini"><span>03</span><strong>Implementación</strong><p>Construcción modular integrada a tu WhatsApp, correo o CRM.</p></div>
-          <div class="step-mini"><span>04</span><strong>Medición</strong><p>Dejamos analítica real configurada y al equipo capacitado.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. CONTACTO -->
-  <section class="section" id="contacto">
-    <div class="container container-narrow">
-      <div class="contact-box">
-        <div class="contact-header">
-          <span class="badge badge-emerald">CONVERSACIÓN SIN COMPROMISO</span>
-          <h2>¿Revisamos qué necesita tu empresa hoy?</h2>
-          <p>
-            Contame brevemente tu rubro y qué querés mejorar (web, consultas, CRM, automatización o pauta). Te respondo personalmente en menos de 24 horas hábiles.
-          </p>
-        </div>
-
-        <form class="contact-form" id="home-contact-form">
-          <input type="text" name="website_hp" id="home-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
-          <div class="form-row">
-            <div class="form-group">
-              <label for="nombre">Nombre y Apellido *</label>
-              <input type="text" id="nombre" name="nombre" required placeholder="Ej: Martín Rossi" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label for="empresa">Empresa o Comercio *</label>
-              <input type="text" id="empresa" name="empresa" required placeholder="Ej: Distribuidora Sur SRL" class="form-input" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email Corporativo *</label>
-              <input type="email" id="email" name="email" required placeholder="tu@empresa.com.ar" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label for="servicio">Área de Interés *</label>
-              <select id="servicio" name="servicio" required class="form-input">
-                <option value="whatsapp_audios">Bot de WhatsApp con Audios IA</option>
-                <option value="crm">CRM y ordenamiento de seguimiento</option>
-                <option value="ads_mcp">Meta Ads &amp; Google Ads con MCP + CAPI</option>
-                <option value="diagnostico">Diagnóstico digital y web comercial</option>
-                <option value="automatizacion">Automatización de pedidos / turnos / presupuestos</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="mensaje">¿Qué objetivo o cuello de botella querés resolver? *</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej: Recibimos consultas y audios por WhatsApp pero cuesta responder a tiempo y hacer seguimiento..." class="form-input"></textarea>
-          </div>
-
-          <label style="display:flex; align-items:flex-start; gap:0.55rem; font-size:0.82rem; color:var(--text-secondary); cursor:pointer;">
-            <input type="checkbox" id="home-consent" required checked style="margin-top:0.2rem;" />
-            <span>Acepto el tratamiento confidencial de esta consulta según la <a href="/privacidad" style="color:var(--accent-cyan); text-decoration:underline;">Política de Privacidad (Ley 25.326)</a>.</span>
-          </label>
-
-          <div id="home-form-feedback" style="display:none; padding:1rem; border-radius:10px; font-size:0.88rem;"></div>
-
-          <div class="form-footer">
-            <button type="submit" id="home-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
-              Enviar Solicitud de Diagnóstico
-            </button>
-            <p style="text-align: center; margin-top: 1rem; font-size: 0.88rem; color: var(--text-secondary);">
-              O escribí directo a: <a href={`mailto:${CONTACT_EMAIL}`} style="color: var(--accent-cyan); font-weight: 600; text-decoration: underline;">{CONTACT_EMAIL}</a>
+      <div class="projects-editorial">
+        <!-- Proyecto Protagonista: CUYOPROSPECT -->
+        <article class="project-feature-card v4-reveal">
+          <div class="project-feature-copy">
+            <span class="badge badge-cyan">MOTOR B2B LOCAL-FIRST</span>
+            <h3>CUYOPROSPECT</h3>
+            <p>
+              Plataforma propia de investigación comercial ética, auditoría técnica de sitios web, diagnósticos personalizados en HTML/PDF, sincronización con Gmail y CRM asistido por agentes bajo control humano obligatorio.
             </p>
+            <div class="project-spec-grid">
+              <div>
+                <span class="spec-label">STACK VERIFICADO</span>
+                <span class="spec-value">Python 3.10 · FastAPI · SQLite WAL · Playwright · ReportLab</span>
+              </div>
+              <div>
+                <span class="spec-label">CALIDAD &amp; SEGURIDAD</span>
+                <span class="spec-value">Suite de pruebas automatizadas · Mitigación anti-SSRF · Ley 25.326</span>
+              </div>
+            </div>
           </div>
-        </form>
 
-        <div class="direct-channels-divider">
-          <span>Canales Directos en San Rafael</span>
+          <!-- Interfaz representativa de arquitectura CUYOPROSPECT -->
+          <div class="project-visual-mock" aria-hidden="true">
+            <div class="mock-header">
+              <span>cuyoprospect // pipeline_local_first</span>
+              <span class="mock-status">WAL · ACTIVE</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-line"><span class="m-dim">01</span> <strong>DISCOVERY</strong> <span class="m-cyan">robots.txt OK · dominio normalizado</span></div>
+              <div class="mock-line"><span class="m-dim">02</span> <strong>WEB_AUDIT</strong> <span class="m-text">SEO, formularios, WhatsApp, velocidad</span></div>
+              <div class="mock-line"><span class="m-dim">03</span> <strong>DIAGNOSTIC</strong> <span class="m-lime">HTML privado noindex + PDF ejecutivo</span></div>
+              <div class="mock-line"><span class="m-dim">04</span> <strong>CRM_HUMAN</strong> <span class="m-text">Borrador supervisado · 0 envíos sin aprobación</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyectos Secundarios en 2 Columnas -->
+        <div class="projects-secondary-grid">
+          <article class="project-sub-card v4-reveal">
+            <div class="project-sub-top">
+              <span class="badge badge-lime">EN PRODUCCIÓN</span>
+              <span class="project-stack-mini">Astro SSG · TypeScript · Cloudflare Pages</span>
+            </div>
+            <h3>VASTTO Web &amp; Diagnósticos</h3>
+            <p>
+              Plataforma pública de ultra-baja latencia en Cloudflare Pages y Pages Functions. Combina páginas comerciales B2B, 6 demos client-side interactivas, captura serverless <code>/api/lead</code> y diagnósticos privados <code>noindex</code> por token.
+            </p>
+            <div class="project-sub-foot">
+              <span>Dominio canónico www.vastto.com.ar · Separación estricta de datos CRM</span>
+            </div>
+          </article>
+
+          <article class="project-sub-card v4-reveal">
+            <div class="project-sub-top">
+              <span class="badge badge-cyan">PLATAFORMA EDITORIAL SSG</span>
+              <span class="project-stack-mini">Astro SSG · Markdown / MDX · Schema.org</span>
+            </div>
+            <h3>Razón y Asombro</h3>
+            <p>
+              Publicación editorial digital construida con generación estática pura para lectura prolongada sin distracciones. Cero JavaScript innecesario en el cliente, tipografía proporcional cuidada, SEO semántico y entrega global en CDN.
+            </p>
+            <div class="project-sub-foot">
+              <span>Optimización de lectura profunda · Carga instantánea en móviles</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       E. PRESENTACIÓN DEL ESTUDIO — INDEPENDENT STUDIO & PROCESO
+       ===================================================================== -->
+  <section class="section studio-manifesto-section" id="sobre-mi">
+    <div class="container">
+      <div class="studio-split v4-reveal">
+        <div class="studio-about-col">
+          <span class="studio-index">04 // EL ESTUDIO</span>
+          <h2 class="section-display-title">Un estudio independiente.<br />Trato directo con ingeniería.</h2>
+          <p class="studio-lead">
+            VASTTO es un estudio tecnológico independiente liderado por <strong>{FOUNDER_NAME}</strong>, {FOUNDER_ROLE.toLowerCase()} desde {FOUNDER_LOCATION}, trabajando con empresas locales y de toda Argentina.
+          </p>
+          <p class="studio-body-copy">
+            Sin intermediarios comerciales ni promesas infladas: trabajamos directo sobre el problema operativo real, construyendo software comprensible, automatizaciones auditables y sistemas que quedan 100% bajo control de tu empresa.
+          </p>
+
+          <div class="studio-principles">
+            <div class="principle-item">
+              <span class="p-mark">+</span>
+              <span><strong>Sin afirmaciones infladas:</strong> solvencia demostrable en código y prototipos reales.</span>
+            </div>
+            <div class="principle-item">
+              <span class="p-mark">+</span>
+              <span><strong>Propiedad total del cliente:</strong> sin dependencias cautivas ni licencias opacas.</span>
+            </div>
+            <div class="principle-item">
+              <span class="p-mark">+</span>
+              <span><strong>Pragmatismo técnico:</strong> la arquitectura más simple que resuelva el cuello de botella.</span>
+            </div>
+          </div>
+
+          <div class="studio-links-row">
+            <a href="/sobre-mi" class="btn btn-secondary btn-sm">Perfil técnico completo →</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn ↗</a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
+          </div>
         </div>
 
-        <div class="direct-channels">
-          {WHATSAPP_ENABLED && (
-            <a href={getWhatsAppLink(WA_MESSAGES.home)} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
-              <span>WhatsApp Directo ({WHATSAPP_DISPLAY})</span>
+        <div class="studio-process-col">
+          <div class="process-header-label">MÉTODO DE TRABAJO // 4 FASES</div>
+          <div class="process-grid-4">
+            {processSteps.map((step) => (
+              <div class="process-cell">
+                <span class="process-num">{step.num}</span>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       F. CTA FINAL + SOLICITUD DE DIAGNÓSTICO
+       ===================================================================== -->
+  <section class="section final-cta-section" id="contacto">
+    <div class="container">
+      <div class="final-cta-grid v4-reveal">
+        <div class="final-cta-copy">
+          <span class="studio-index">05 // INICIAR CONVERSACIÓN</span>
+          <h2 class="final-cta-title">¿Ordenamos el sistema comercial de tu empresa?</h2>
+          <p class="final-cta-desc">
+            Contame brevemente tu rubro y qué cuello de botella querés resolver (web, WhatsApp con audios IA, CRM, automatización o pauta). Te respondo personalmente en menos de 24 horas hábiles.
+          </p>
+
+          <div class="final-direct-stack">
+            {WHATSAPP_ENABLED && (
+              <a
+                href={getWhatsAppLink(WA_MESSAGES.home)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-lg"
+                style="width: 100%;"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.782-.395-1.294-.528-2.186-1.849-2.251-1.936-.064-.087-.528-.702-.528-1.341 0-.638.334-.952.453-1.077.12-.125.26-.156.347-.156.087 0 .173.001.248.006.079.004.185-.03.288.218.106.255.361.881.393.946.032.065.053.142.011.226-.043.084-.064.137-.128.213-.064.075-.134.168-.192.226-.064.064-.131.134-.056.263.075.129.333.549.715.889.492.438.906.574 1.035.638.129.064.205.054.281-.033.076-.087.325-.379.412-.508.087-.13.173-.109.29-.065.118.043.748.353.877.417.129.065.216.098.248.152.032.054.032.315-.112.72z"/>
+                </svg>
+                <span>Conversar por WhatsApp ({WHATSAPP_DISPLAY})</span>
+              </a>
+            )}
+            <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-secondary" style="width: 100%;">
+              <span>Escribir a {CONTACT_EMAIL}</span>
             </a>
-          )}
-          <a href={`mailto:${CONTACT_EMAIL}`} class="btn btn-secondary" style="width: 100%; justify-content: center;">
-            <span>{CONTACT_EMAIL}</span>
-          </a>
+          </div>
+        </div>
+
+        <div class="final-form-panel">
+          <div class="form-panel-head">
+            <span class="mono-tag" style="color: var(--accent-cyan);">SOLICITUD DE DIAGNÓSTICO</span>
+            <span class="mono-tag" style="color: var(--text-muted);">SIN COMPROMISO</span>
+          </div>
+
+          <form class="contact-form" id="home-contact-form">
+            <input type="text" name="website_hp" id="home-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre y Apellido *</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Martín Rossi" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="empresa">Empresa o Comercio *</label>
+                <input type="text" id="empresa" name="empresa" required placeholder="Ej: Distribuidora Sur SRL" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Corporativo *</label>
+                <input type="email" id="email" name="email" required placeholder="tu@empresa.com.ar" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label for="servicio">Área de Interés *</label>
+                <select id="servicio" name="servicio" required class="form-input">
+                  <option value="whatsapp_audios">Bot de WhatsApp con Audios IA</option>
+                  <option value="crm">CRM y ordenamiento comercial</option>
+                  <option value="ads_mcp">Meta Ads &amp; Google Ads con MCP + CAPI</option>
+                  <option value="diagnostico">Diagnóstico digital y web comercial</option>
+                  <option value="automatizacion">Automatización de pedidos / turnos / presupuestos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">¿Qué objetivo o cuello de botella querés resolver? *</label>
+              <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Ej: Recibimos consultas y audios por WhatsApp pero cuesta responder a tiempo y hacer seguimiento..." class="form-input"></textarea>
+            </div>
+
+            <label class="consent-label">
+              <input type="checkbox" id="home-consent" required checked />
+              <span>Acepto el tratamiento confidencial de esta consulta según la <a href="/privacidad">Política de Privacidad (Ley 25.326)</a>.</span>
+            </label>
+
+            <div id="home-form-feedback" style="display:none; padding:0.9rem 1rem; border-radius:6px; font-size:0.86rem;"></div>
+
+            <button type="submit" id="home-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
+              Solicitar Diagnóstico Inicial →
+            </button>
+          </form>
         </div>
       </div>
     </div>
@@ -482,340 +643,1540 @@ const demoCases = [
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    const scenarios = {
-      inmobiliaria: {
-        channel: 'Consulta entrante vía WhatsApp Web',
-        input: '"Hola, busco casa o lote en Las Paredes hasta USD 60.000, ¿tienen opciones?"',
-        json: {
-          modo: 'DEMO_DATOS_SINTETICOS',
-          rubro: 'Inmobiliaria',
-          intencion: 'COMPRA_PROPIEDAD',
-          zona_detectada: 'Las Paredes, San Rafael',
-          presupuesto_estimado: 'USD 60.000',
-          siguiente_paso: 'Registrar en CRM y derivar a asesor de ventas',
-        },
-        note: 'Prototipo visual con datos sintéticos. En producción se integra al CRM y canales reales de cada empresa.',
+    const stages = {
+      captacion: {
+        progress: '25%',
+        channel: 'META ADS MCP + LANDING WEB',
+        badge: 'SEÑAL ACTIVA',
+        label: 'EVENTO ENTRANTE',
+        quote: 'Consulta generada desde campaña local con formulario optimizado y acceso directo a WhatsApp.',
+        waveform: false,
+        demoHref: '/demos/ads-guardian',
+        demoText: 'Probar Ads Guardian →',
+        telemetry: [
+          ['modulo_activo', 'ads_guardian_mcp', 'cyan'],
+          ['regla_seguridad', 'borradores_PAUSED_control_humano', ''],
+          ['siguiente_accion', 'enrutar_consulta_whatsapp_ia', 'lime'],
+        ],
       },
-      concesionaria: {
-        channel: 'Formulario web de financiación',
-        input: '"Quiero consultar por una camioneta usada 2021, entrego auto 2016 y financio saldo."',
-        json: {
-          modo: 'DEMO_DATOS_SINTETICOS',
-          rubro: 'Concesionaria',
-          intencion: 'FINANCIACION_Y_PERMUTA',
-          vehiculo_interes: 'Pick-up usada 2021',
-          entrega_usado: true,
-          siguiente_paso: 'Solicitar tasación preliminar y asignar vendedor',
-        },
-        note: 'Ejemplo ilustrativo de precualificación automotriz (DEMO). No realiza tasaciones automáticas vinculantes.',
+      whatsapp: {
+        progress: '50%',
+        channel: 'WHATSAPP BUSINESS · AUDIOS IA',
+        badge: 'TRANSCRIBIENDO',
+        label: 'NOTA DE VOZ DETECTADA',
+        quote: '"Hola, busco financiar una camioneta 2021 entregando mi auto 2016, ¿qué anticipo necesitan?"',
+        waveform: true,
+        demoHref: '/demos/whatsapp-audios',
+        demoText: 'Probar Audios IA →',
+        telemetry: [
+          ['intencion_detectada', 'FINANCIACION_Y_PERMUTA', 'cyan'],
+          ['respuesta_asistida', 'condiciones_enviadas_en_segundos', ''],
+          ['siguiente_accion', 'crear_oportunidad_en_crm', 'lime'],
+        ],
       },
-      distribuidora: {
-        channel: 'Mensaje B2B de comercio minorista',
-        input: '"Buen día, soy de Almacén El Sur, necesito lista de precios vigente y stock de aceite x12."',
-        json: {
-          modo: 'DEMO_DATOS_SINTETICOS',
-          rubro: 'Distribuidora Mayorista',
-          intencion: 'SOLICITUD_LISTA_Y_PEDIDO_B2B',
-          cliente_tipo: 'Comercio minorista',
-          sku_solicitado: 'Aceite caja x12',
-          siguiente_paso: 'Enviar catálogo vigente y cargar pedido en borrador',
-        },
-        note: 'Simulación DEMO de captura B2B para reducir transcripción manual entre chats y depósito.',
+      crm: {
+        progress: '75%',
+        channel: 'CRM INTELIGENTE · PIPELINE',
+        badge: 'PRIORIDAD ALTA',
+        label: 'OPORTUNIDAD ESTRUCTURADA',
+        quote: 'Ficha creada con historial completo, presupuesto estimado, vehículo de interés y recordatorio automático.',
+        waveform: false,
+        demoHref: '/demos/crm',
+        demoText: 'Probar CRM →',
+        telemetry: [
+          ['etapa_pipeline', 'CALIFICADO_PARA_ASESOR', 'cyan'],
+          ['seguimiento', 'alerta_automatica_sin_olvidos', ''],
+          ['siguiente_accion', 'asignar_vendedor_y_registrar_cierre', 'lime'],
+        ],
       },
-      materiales: {
-        channel: 'Solicitud de presupuesto de obra',
-        input: '"Necesito cotizar 80 bolsas de cemento, hierro del 8 y placas para envío a Cuadro Nacional."',
-        json: {
-          modo: 'DEMO_DATOS_SINTETICOS',
-          rubro: 'Materiales de Construcción',
-          intencion: 'COTIZACION_OBRA_CON_FLETE',
-          zona_entrega: 'Cuadro Nacional, San Rafael',
-          items_detectados: 3,
-          siguiente_paso: 'Generar borrador de presupuesto + cálculo de flete',
-        },
-        note: 'Simulación DEMO para corralones y materiales de construcción.',
+      cierre: {
+        progress: '100%',
+        channel: 'CIERRE COMERCIAL + META CAPI',
+        badge: 'CONVERSIÓN REAL',
+        label: 'RETROALIMENTACIÓN ALGORÍTMICA',
+        quote: 'Cuando la consulta se califica o cierra en el CRM, el sistema dispara la señal CAPI para optimizar futuras campañas.',
+        waveform: false,
+        demoHref: '/demos',
+        demoText: 'Ver todas las demos →',
+        telemetry: [
+          ['evento_capi', 'QualifiedLead_enviado_server_side', 'cyan'],
+          ['atribucion', 'campana_origen_verificada', ''],
+          ['resultado', 'ciclo_comercial_medible_y_escalable', 'lime'],
+        ],
       },
     };
 
-    const tabs = document.querySelectorAll('.demo-tab');
-    const outWrap = document.getElementById('hero-demo-output');
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-vertical');
-        const sc = scenarios[key];
-        if (!sc || !outWrap) return;
-        tabs.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const lines = outWrap.querySelectorAll('.term-line');
-        if (lines[0]) lines[0].innerHTML = `<span class="t-muted">[SIMULACIÓN DEMO]</span> <span class="t-cyan">CANAL:</span> ${sc.channel}`;
-        if (lines[1]) lines[1].innerHTML = `<span class="t-muted">[ENTRADA]</span> <span class="t-text">${sc.input}</span>`;
-        const jsonEl = document.getElementById('hero-demo-json');
-        const noteEl = document.getElementById('hero-demo-note');
-        if (jsonEl) jsonEl.textContent = JSON.stringify(sc.json, null, 2);
-        if (noteEl) noteEl.textContent = sc.note;
+    const order = ['captacion', 'whatsapp', 'crm', 'cierre'];
+    const nodes = document.querySelectorAll('.pipe-node');
+    const progressEl = document.getElementById('engine-progress-fill');
+    const channelEl = document.getElementById('engine-channel');
+    const badgeEl = document.getElementById('engine-badge');
+    const labelEl = document.getElementById('engine-input-label');
+    const quoteEl = document.getElementById('engine-input-text');
+    const waveEl = document.getElementById('engine-waveform');
+    const telEl = document.getElementById('engine-telemetry');
+    const linkEl = document.getElementById('engine-demo-link');
+    const engineFrame = document.getElementById('vastto-engine');
+
+    let currentIdx = 0;
+    let paused = false;
+
+    function renderStage(key) {
+      const s = stages[key];
+      if (!s) return;
+      nodes.forEach((n) => {
+        const active = n.getAttribute('data-stage') === key;
+        n.classList.toggle('active', active);
+        n.setAttribute('aria-selected', String(active));
+      });
+      if (progressEl) progressEl.style.width = s.progress;
+      if (channelEl) channelEl.textContent = s.channel;
+      if (badgeEl) badgeEl.textContent = s.badge;
+      if (labelEl) labelEl.textContent = s.label;
+      if (quoteEl) quoteEl.textContent = s.quote;
+      if (waveEl) waveEl.hidden = !s.waveform;
+      if (linkEl) {
+        linkEl.setAttribute('href', s.demoHref);
+        linkEl.textContent = s.demoText;
+      }
+      if (telEl) {
+        const rows = telEl.querySelectorAll('.tel-row');
+        s.telemetry.forEach(([k, v, cls], idx) => {
+          const row = rows[idx];
+          if (!row) return;
+          const keyNode = row.querySelector('.tel-key');
+          const valNode = row.querySelector('.tel-val');
+          if (keyNode) keyNode.textContent = k;
+          if (valNode) {
+            valNode.textContent = v;
+            valNode.className = cls ? `tel-val ${cls}` : 'tel-val';
+          }
+        });
+      }
+    }
+
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        const key = node.getAttribute('data-stage');
+        if (!key) return;
+        currentIdx = order.indexOf(key);
+        paused = true;
+        renderStage(key);
       });
     });
 
-    const form = document.getElementById('home-contact-form');
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = document.getElementById('home-submit-btn');
-        const fb = document.getElementById('home-form-feedback');
-        const nombre = document.getElementById('nombre')?.value || '';
-        const empresa = document.getElementById('empresa')?.value || '';
-        const email = document.getElementById('email')?.value || '';
-        const servicio = document.getElementById('servicio')?.value || '';
-        const mensaje = document.getElementById('mensaje')?.value || '';
-        const website_hp = document.getElementById('home-hp')?.value || '';
+    if (engineFrame) {
+      engineFrame.addEventListener('mouseenter', () => { paused = true; });
+      engineFrame.addEventListener('mouseleave', () => { paused = false; });
+    }
 
-        if (btn) { btn.disabled = true; btn.textContent = 'Enviando solicitud...'; }
-        const waText = encodeURIComponent(`Hola Andrés! Soy ${nombre} de ${empresa} (${email}). Interés: ${servicio}. Detalle: ${mensaje}`);
-        const mailSub = encodeURIComponent(`[Consulta VASTTO] ${empresa} - ${nombre}`);
-        const mailBody = encodeURIComponent(`Nombre: ${nombre}\nEmpresa: ${empresa}\nEmail: ${email}\nÁrea: ${servicio}\n\nDetalle:\n${mensaje}`);
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      setInterval(() => {
+        if (paused) return;
+        currentIdx = (currentIdx + 1) % order.length;
+        renderStage(order[currentIdx]);
+      }, 4600);
+    }
+
+    // Real Serverless Lead Capture (/api/lead)
+    const homeForm = document.getElementById('home-contact-form');
+    const homeFeedback = document.getElementById('home-form-feedback');
+    const homeBtn = document.getElementById('home-submit-btn');
+
+    if (homeForm) {
+      homeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre')?.value?.trim() || '';
+        const empresa = document.getElementById('empresa')?.value?.trim() || '';
+        const email = document.getElementById('email')?.value?.trim() || '';
+        const servicio = document.getElementById('servicio')?.value || 'diagnostico';
+        const mensaje = document.getElementById('mensaje')?.value?.trim() || '';
+        const consentimiento = Boolean(document.getElementById('home-consent')?.checked);
+        const website = document.getElementById('home-hp')?.value || '';
+
+        if (homeBtn) {
+          homeBtn.setAttribute('disabled', 'true');
+          homeBtn.textContent = 'Enviando solicitud...';
+        }
 
         try {
           const res = await fetch('/api/lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nombre, empresa, email, servicio, mensaje, website_hp, origen: '/', consentimiento: true }),
+            body: JSON.stringify({
+              nombre,
+              empresa,
+              email,
+              servicio,
+              mensaje,
+              consentimiento,
+              website,
+              source: 'home_form',
+            }),
           });
           const data = await res.json();
-          if (!res.ok || !data.ok) throw new Error(data.error || 'Error al validar la solicitud.');
-          if (fb) {
-            fb.style.display = 'block';
-            fb.style.background = 'rgba(16,185,129,0.12)';
-            fb.style.border = '1px solid rgba(16,185,129,0.4)';
-            fb.style.color = '#6ee7b7';
-            fb.innerHTML = `<strong>✓ ${data.message}</strong> (Ref: <code>${data.lead_id || 'OK'}</code>)<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492604033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar también por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn-secondary btn-sm">Abrir en mi correo</a></div>`;
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'No se pudo procesar la solicitud.');
           }
-          form.reset();
+          const waText = encodeURIComponent(
+            `Hola Andrés, acabo de enviar una consulta desde VASTTO (ID ${data.lead_id}). Soy ${nombre} de ${empresa}. Área: ${servicio}.`
+          );
+          if (homeFeedback) {
+            homeFeedback.style.display = 'block';
+            homeFeedback.style.background = 'rgba(184, 255, 44, 0.08)';
+            homeFeedback.style.border = '1px solid rgba(184, 255, 44, 0.35)';
+            homeFeedback.style.color = '#e6ffb3';
+            homeFeedback.innerHTML = `<strong>Solicitud registrada (${data.lead_id})</strong><br/>${data.message}<div style="margin-top:0.75rem;"><a href="https://wa.me/5492604033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Confirmar en 1 clic por WhatsApp →</a></div>`;
+          }
+          homeForm.reset();
         } catch (err) {
-          if (fb) {
-            fb.style.display = 'block';
-            fb.style.background = 'rgba(245,158,11,0.12)';
-            fb.style.border = '1px solid rgba(245,158,11,0.4)';
-            fb.style.color = '#fcd34d';
-            fb.innerHTML = `<strong>No se pudo conectar el endpoint automático (${err.message || 'offline'}).</strong> Podés enviar tu consulta en 1 clic:<div style="margin-top:0.65rem;display:flex;gap:0.5rem;flex-wrap:wrap;"><a href="https://wa.me/5492604033660?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar por WhatsApp</a><a href="mailto:carrizo226@gmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn-secondary btn-sm">Enviar por Email</a></div>`;
+          const waFallback = encodeURIComponent(
+            `Hola Andrés, te escribo desde VASTTO. Soy ${nombre} de ${empresa} (${email}). Consulta: ${mensaje}`
+          );
+          if (homeFeedback) {
+            homeFeedback.style.display = 'block';
+            homeFeedback.style.background = 'rgba(245, 158, 11, 0.12)';
+            homeFeedback.style.border = '1px solid rgba(245, 158, 11, 0.35)';
+            homeFeedback.style.color = '#fde68a';
+            homeFeedback.innerHTML = `<strong>${err.message || 'No pudimos conectar con el servidor.'}</strong><div style="margin-top:0.7rem;"><a href="https://wa.me/5492604033660?text=${waFallback}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Enviar consulta directo por WhatsApp →</a></div>`;
           }
         } finally {
-          if (btn) { btn.disabled = false; btn.textContent = 'Enviar Solicitud de Diagnóstico'; }
+          if (homeBtn) {
+            homeBtn.removeAttribute('disabled');
+            homeBtn.textContent = 'Solicitar Diagnóstico Inicial →';
+          }
         }
       });
     }
   });
 </script>
 
-<script>
-  import { animate, inView, stagger } from 'motion';
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = document.querySelectorAll('.v4-reveal');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    animate('.hero-content > *', { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08) });
-    animate('.hero-visual', { opacity: [0, 1], y: [22, 0] }, { duration: 0.65, delay: 0.15 });
-    inView('.services-grid-8', () => {
-      animate('.srv-card-v2', { opacity: [0, 1], y: [16, 0] }, { duration: 0.45, delay: stagger(0.05) });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+    );
+
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        el.classList.add('is-visible');
+      } else {
+        el.classList.add('v4-will-reveal');
+        observer.observe(el);
+      }
     });
-  }
+  });
 </script>
 
 <style>
-  .hero-section {
-    padding: 4.5rem 0 5.5rem 0;
-    background-image:
-      radial-gradient(circle at 82% 18%, rgba(0, 240, 255, 0.08), transparent 44%),
-      radial-gradient(circle at 12% 80%, rgba(99, 102, 241, 0.08), transparent 40%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-    background-size: auto, auto, 44px 44px, 44px 44px;
+  /* =====================================================================
+     A. HERO STUDIO
+     ===================================================================== */
+  .hero-studio {
+    position: relative;
+    padding: 5.5rem 0 6rem 0;
     border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
   }
-  .hero-container {
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 55% at 78% 18%, rgba(0, 229, 255, 0.085), transparent 65%),
+      radial-gradient(ellipse 40% 45% at 12% 85%, rgba(184, 255, 44, 0.045), transparent 60%),
+      linear-gradient(180deg, rgba(6, 7, 9, 0.25) 0%, rgba(6, 7, 9, 0.92) 100%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 3.5rem;
     align-items: center;
   }
-  .hero-badge-wrap { margin-bottom: 1.25rem; }
-  .hero-title { margin-bottom: 1.25rem; font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.12; }
-  .hero-subtitle { font-size: 1.08rem; color: var(--text-secondary); line-height: 1.68; margin-bottom: 1.75rem; max-width: 600px; }
-  .hero-trust-pills { display: flex; flex-wrap: wrap; gap: 1.15rem; margin-bottom: 2rem; }
-  .trust-pill { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--text-primary); font-weight: 500; }
-  .dot-tag { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
-  .demo-tabs {
+  .hero-copy,
+  .hero-engine-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-meta-row {
     display: flex;
+    align-items: center;
+    gap: 1rem;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    padding: 0.65rem 1rem;
-    background: #0d1018;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 1.65rem;
   }
-  .demo-tab {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-secondary);
+
+  .studio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 0.35rem 0.7rem;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-medium);
+    padding: 0.34rem 0.72rem;
+    border-radius: var(--radius-xs);
   }
-  .demo-tab:hover { border-color: var(--accent-cyan); color: #fff; }
-  .demo-tab.active { background: rgba(0, 240, 255, 0.14); border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: 700; }
 
-  .term-line { margin: 0 0 0.5rem 0; font-size: 0.84rem; }
-  .t-muted { color: #64748b; }
-  .t-cyan { color: #00f0ff; }
-  .t-text { color: #e2e8f0; }
-  .terminal-code-block {
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 2px solid var(--accent-cyan);
-    padding: 0.8rem 1rem;
-    margin: 0.7rem 0;
-    border-radius: 0 6px 6px 0;
-    white-space: pre-wrap;
-    font-size: 0.8rem;
-    color: #93c5fd;
+  .hero-geo {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
   }
-  .term-note { font-size: 0.74rem; color: var(--text-muted); margin: 0.4rem 0 0 0; }
 
-  .section-alt {
-    background: rgba(12, 16, 24, 0.55);
+  .hero-headline {
+    font-size: clamp(2.65rem, 5.1vw, 4.45rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+  }
+
+  .headline-accent {
+    color: var(--accent-cyan);
+  }
+
+  .headline-lime {
+    color: var(--accent-lime);
+  }
+
+  .hero-sub {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 2.15rem;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.75rem;
+  }
+
+  .hero-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 1.75rem;
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .spec-k {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .spec-v {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* HERO LIVE ENGINE */
+  .engine-frame {
+    background: #0a0c11;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.95);
+  }
+
+  .engine-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: #0f121a;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .outcomes-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.15rem;
+  .engine-dots {
+    display: flex;
+    gap: 5px;
   }
-  .outcome-card { padding: 1.45rem; }
-  .outcome-num {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--accent-cyan);
-    margin-bottom: 0.55rem;
-    font-weight: 700;
-  }
-  .outcome-card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
-  .outcome-card p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.55; }
 
-  .services-grid-8 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.25rem;
+  .engine-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
   }
-  .srv-card-v2 { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.85rem; }
-  .srv-top { display: flex; justify-content: space-between; align-items: center; }
-  .srv-code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
-  .srv-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: #a5b4fc;
-    background: rgba(99, 102, 241, 0.14);
-    border: 1px solid rgba(99, 102, 241, 0.25);
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
+
+  .engine-dots span:first-child {
+    background: var(--accent-lime);
   }
-  .srv-card-v2 h3 { font-size: 1.18rem; margin: 0; }
-  .srv-block { border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 0.65rem; }
-  .srv-label {
-    display: block;
+
+  .engine-title {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .engine-mode-tag {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-soft);
+    border: 1px solid var(--accent-cyan-border);
+    padding: 0.16rem 0.45rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .engine-pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--border-subtle);
+    background: #0c0f16;
+  }
+
+  .pipe-node {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-subtle);
+    padding: 0.75rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--transition-fast);
+  }
+
+  .pipe-node:last-child {
+    border-right: none;
+  }
+
+  .pipe-node:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .pipe-node.active {
+    background: rgba(0, 229, 255, 0.07);
+  }
+
+  .pipe-num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+  }
+
+  .pipe-node.active .pipe-num {
+    color: var(--accent-lime);
+    font-weight: 700;
+  }
+
+  .pipe-name {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .pipe-node.active .pipe-name {
+    color: #ffffff;
+  }
+
+  .engine-progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    width: 100%;
+  }
+
+  .engine-progress-fill {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-lime));
+    transition: width 420ms var(--ease-out-expo);
+  }
+
+  .engine-viewport {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .engine-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .engine-channel {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    letter-spacing: 0.06em;
+  }
+
+  .engine-latency {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent-lime);
+    background: var(--accent-lime-soft);
+    border: 1px solid var(--accent-lime-border);
+    padding: 0.16rem 0.48rem;
+    border-radius: 3px;
+  }
+
+  .engine-event-card {
+    background: #10141d;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  .event-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .event-quote {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .engine-waveform[hidden] {
+    display: none !important;
+  }
+
+  .engine-waveform {
+    margin-top: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .engine-waveform span {
+    width: 3px;
+    height: 16px;
+    background: var(--accent-lime);
+    border-radius: 2px;
+    animation: eq-bounce 1.1s ease-in-out infinite alternate;
+  }
+
+  .engine-waveform span:nth-child(2n) { animation-delay: 0.18s; height: 22px; background: var(--accent-cyan); }
+  .engine-waveform span:nth-child(3n) { animation-delay: 0.35s; height: 11px; }
+  .engine-waveform span:nth-child(5n) { animation-delay: 0.52s; height: 20px; }
+
+  .wave-time {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 0.66rem;
+    color: var(--accent-cyan);
+  }
+
+  @keyframes eq-bounce {
+    from { transform: scaleY(0.35); }
+    to { transform: scaleY(1); }
+  }
+
+  .engine-telemetry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background: #07090d;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .tel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .tel-key {
+    color: var(--text-muted);
+  }
+
+  .tel-val {
+    color: var(--text-primary);
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .tel-val.cyan { color: var(--accent-cyan); }
+  .tel-val.lime { color: var(--accent-lime); }
+
+  .engine-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+  }
+
+  .engine-footnote {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .engine-open-link {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+  }
+
+  .engine-open-link:hover {
+    color: var(--accent-lime);
+  }
+
+  /* =====================================================================
+     SECTION HEADERS (ASYMMETRIC EDITORIAL)
+     ===================================================================== */
+  .studio-section-bordered {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-head-asymmetric {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-display-title {
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .section-head-copy {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .section-head-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .inline-studio-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-lime);
+    letter-spacing: 0.04em;
+  }
+
+  .inline-studio-link:hover {
+    color: var(--accent-cyan);
+  }
+
+  /* =====================================================================
+     B. CAPACIDADES — 3 PILLARS
+     ===================================================================== */
+  .pillars-stack {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-medium);
+  }
+
+  .pillar-row {
+    display: grid;
+    grid-template-columns: 0.75fr 1.35fr 1.25fr;
+    gap: 2.5rem;
+    padding: 2.75rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: start;
+    transition: background var(--transition-fast);
+  }
+
+  .pillar-index-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent-cyan);
+    letter-spacing: -0.04em;
+  }
+
+  .pillar-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .pillar-title {
+    font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+  }
+
+  .pillar-summary {
+    font-size: 0.98rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .pillar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pillar-chip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-medium);
+    padding: 0.36rem 0.7rem;
+    border-radius: var(--radius-xs);
+  }
+
+  .pillar-chip-link:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+    background: var(--accent-lime-soft);
+  }
+
+  .pillar-list-col {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+  }
+
+  .pillar-list-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-lime);
+    margin-bottom: 0.85rem;
+  }
+
+  .pillar-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .pillar-ul li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .pillar-ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+  }
+
+  /* =====================================================================
+     C. DEMOSTRACIONES — BENTO PROTAGONISTA
+     ===================================================================== */
+  .demos-showcase-section {
+    background: #080a0f;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .demos-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .demo-tile {
+    grid-column: span 4;
+    background: #0d1017;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: border-color var(--transition-normal), transform var(--transition-normal), background-color var(--transition-normal);
+  }
+
+  .demo-tile-wide {
+    grid-column: span 7;
+  }
+
+  .demo-tile-accent {
+    grid-column: span 5;
+  }
+
+  .demo-tile-crm {
+    grid-column: span 12;
+  }
+
+  .demo-tile:hover {
+    border-color: var(--accent-cyan);
+    transform: translateY(-3px);
+    background: #111621;
+  }
+
+  .demo-tile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .demo-code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+  }
+
+  .demo-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .demo-tile:hover .demo-arrow {
+    color: var(--accent-lime);
+    transform: translate(2px, -2px);
+  }
+
+  .demo-tile h3 {
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+
+  .demo-tile > p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Mini UI Previews inside Demo Cards */
+  .demo-preview-ui {
+    background: #07090e;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem;
+  }
+
+  .ui-whatsapp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mini-audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #101521;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid rgba(184, 255, 44, 0.2);
+  }
+
+  .mini-play {
+    font-size: 0.72rem;
+    color: #060709;
+    background: var(--accent-lime);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .mini-bars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    flex: 1;
+  }
+
+  .mini-bars i {
+    display: block;
+    width: 3px;
+    height: var(--h);
+    background: var(--accent-cyan);
+    border-radius: 2px;
+  }
+
+  .mini-dur {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .mini-transcript {
+    font-size: 0.82rem;
+  }
+
+  .mini-tag-lime {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--accent-lime);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .mini-transcript p {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .ui-ads {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .mini-ads-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.42rem 0.6rem;
+    background: #10141e;
+    border-radius: var(--radius-xs);
+    color: var(--text-secondary);
+  }
+
+  .mini-pill-amber { color: #fcd34d; }
+  .mini-pill-cyan { color: var(--accent-cyan); }
+  .mini-pill-lime { color: var(--accent-lime); }
+
+  .ui-kanban {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .mini-col {
+    background: #0c1018;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .mini-col-h {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .mini-col-h.cyan { color: var(--accent-cyan); }
+  .mini-col-h.lime { color: var(--accent-lime); }
+
+  .mini-card {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: #131926;
+    border: 1px solid var(--border-subtle);
+    padding: 0.4rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  .mini-card.active {
+    border-color: var(--accent-cyan-border);
+    color: #ffffff;
+  }
+
+  .mini-card.done {
+    border-color: var(--accent-lime-border);
+    color: var(--accent-lime);
+  }
+
+  .ui-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .mini-kv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .mini-kv span {
+    color: var(--text-muted);
+  }
+
+  .mini-kv strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* =====================================================================
+     D. PROYECTOS PROPIOS
+     ===================================================================== */
+  .projects-editorial {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .project-feature-card {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+    background: #0c0f16;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    padding: 2.5rem;
+  }
+
+  .project-feature-copy h3 {
+    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+    margin: 0.9rem 0 0.85rem 0;
+    color: #ffffff;
+  }
+
+  .project-feature-copy p {
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .spec-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
     color: var(--accent-cyan);
     margin-bottom: 0.3rem;
   }
-  .srv-block p { font-size: 0.88rem; color: var(--text-secondary); margin: 0; line-height: 1.5; }
-  .srv-block ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-primary); }
-  .srv-link { margin-top: auto; padding-top: 0.6rem; font-size: 0.88rem; font-weight: 600; color: var(--accent-cyan); }
 
-  .grid-2-wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-  .demo-card-v2 { padding: 1.7rem; display: flex; flex-direction: column; align-items: flex-start; }
-  .demo-card-v2 h3 { font-size: 1.22rem; margin-bottom: 0.5rem; }
-  .demo-card-v2 p { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.25rem; flex: 1; }
-
-  .project-card { padding: 1.75rem; display: flex; flex-direction: column; }
-  .project-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); margin-bottom: 0.5rem; font-weight: 700; }
-  .project-summary { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
-  .project-specs {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 0.8rem 1rem;
-    font-size: 0.82rem;
+  .spec-value {
+    font-size: 0.84rem;
     color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .project-visual-mock {
+    background: #07090d;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .mock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.95rem;
+    background: #0f131c;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+
+  .mock-status {
+    color: var(--accent-lime);
+    font-weight: 700;
+  }
+
+  .mock-body {
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mock-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.65rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+
+  .m-dim { color: var(--text-muted); }
+  .mock-line strong { color: #ffffff; min-width: 96px; }
+  .m-cyan { color: var(--accent-cyan); }
+  .m-lime { color: var(--accent-lime); }
+  .m-text { color: var(--text-secondary); }
+
+  .projects-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-sub-card {
+    background: #0b0e14;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .project-sub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .project-stack-mini {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .project-sub-card h3 {
+    font-size: 1.45rem;
+    color: #ffffff;
+  }
+
+  .project-sub-card p {
+    font-size: 0.94rem;
+    margin: 0;
+    flex: 1;
+  }
+
+  .project-sub-card code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.08);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+  }
+
+  .project-sub-foot {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* =====================================================================
+     E. PRESENTACIÓN DEL ESTUDIO
+     ===================================================================== */
+  .studio-manifesto-section {
+    background: #080a0f;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .studio-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .studio-lead {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin: 1.25rem 0 0.85rem 0;
+  }
+
+  .studio-body-copy {
+    font-size: 0.96rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .studio-principles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .principle-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .principle-item strong {
+    color: #ffffff;
+  }
+
+  .p-mark {
+    font-family: var(--font-mono);
+    color: var(--accent-lime);
+    font-weight: 700;
+  }
+
+  .studio-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .process-header-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+  }
+
+  .process-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .process-cell {
+    background: #0d1017;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+  }
+
+  .process-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .process-cell h4 {
+    font-size: 1.08rem;
+    color: #ffffff;
+    margin-bottom: 0.45rem;
+  }
+
+  .process-cell p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* =====================================================================
+     F. CTA FINAL + FORMULARIO
+     ===================================================================== */
+  .final-cta-section {
+    background: radial-gradient(ellipse 65% 55% at 15% 50%, rgba(0, 229, 255, 0.06), transparent 65%);
+  }
+
+  .final-cta-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .final-cta-title {
+    margin-top: 0.8rem;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.06;
+    margin-bottom: 1rem;
+  }
+
+  .final-cta-desc {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .final-direct-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 420px;
+  }
+
+  .final-form-panel {
+    background: #0c0f16;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+  }
+
+  .form-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
   }
-  .project-specs strong { color: #fff; }
 
-  .founder-card {
-    background: var(--bg-surface-card);
-    border: 1px solid var(--border-medium);
-    border-radius: 16px;
-    padding: 2.5rem;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 2.25rem;
-    align-items: center;
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
   }
-  .founder-info h2 { font-size: 2rem; margin: 0.65rem 0 0.25rem 0; }
-  .founder-role-title { font-family: var(--font-mono); color: var(--accent-cyan); font-size: 0.9rem; margin-bottom: 1rem; }
-  .founder-bio { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.68; margin-bottom: 1.25rem; }
-  .founder-links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
-  .process-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
-  .step-mini {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 1rem;
-  }
-  .step-mini span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); font-weight: 700; display: block; margin-bottom: 0.2rem; }
-  .step-mini strong { font-size: 0.96rem; color: #fff; display: block; margin-bottom: 0.25rem; }
-  .step-mini p { font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
-
-  .contact-box {
-    background: var(--bg-surface-card);
-    border: 1px solid var(--border-medium);
-    border-radius: 18px;
-    padding: 2.5rem;
-  }
-  .contact-header { text-align: center; margin-bottom: 2rem; }
-  .contact-header h2 { margin-top: 0.85rem; margin-bottom: 0.65rem; }
-  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
-  .form-group label { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
   .form-input {
-    background: #080a10;
+    width: 100%;
+    background: #07090e;
     border: 1px solid var(--border-medium);
-    border-radius: 8px;
-    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-xs);
+    padding: 0.72rem 0.85rem;
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-size: 0.94rem;
-    width: 100%;
+    font-size: 0.92rem;
+    transition: border-color var(--transition-fast);
   }
-  .form-input:focus { outline: none; border-color: var(--accent-cyan); }
-  .form-privacy-note { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 0.75rem; }
-  .direct-channels-divider { display: flex; align-items: center; text-align: center; margin: 2rem 0 1.25rem 0; color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
-  .direct-channels-divider::before, .direct-channels-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-subtle); }
-  .direct-channels-divider span { padding: 0 1rem; }
-  .direct-channels { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
 
-  @media (max-width: 992px) {
-    .hero-container, .founder-card { grid-template-columns: 1fr; }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
   }
+
+  .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.45;
+  }
+
+  .consent-label input {
+    margin-top: 0.2rem;
+  }
+
+  .consent-label a {
+    color: var(--accent-cyan);
+    text-decoration: underline;
+  }
+
+  /* =====================================================================
+     RESPONSIVE BREAKPOINTS (1024px / 768px / 390px / 375px)
+     ===================================================================== */
+  @media (max-width: 1080px) {
+    .hero-grid,
+    .section-head-asymmetric,
+    .project-feature-card,
+    .studio-split,
+    .final-cta-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .pillar-row {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .demo-tile,
+    .demo-tile-wide,
+    .demo-tile-accent,
+    .demo-tile-crm {
+      grid-column: span 6;
+    }
+  }
+
+  .v4-will-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+  }
+
+  .v4-will-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   @media (max-width: 768px) {
-    .form-row, .process-mini-grid { grid-template-columns: 1fr; }
-    .contact-box, .founder-card { padding: 1.65rem; }
+    .hero-studio {
+      padding: 2.75rem 0 3.75rem 0;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.1rem, 8.2vw, 2.85rem);
+      line-height: 1.05;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      max-width: 100%;
+    }
+
+    .hero-cta-row {
+      flex-direction: column;
+      align-items: stretch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-row .btn {
+      width: 100%;
+    }
+
+    .hero-specs {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .engine-pipeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pipe-node {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .demos-bento {
+      grid-template-columns: 1fr;
+    }
+
+    .demo-tile,
+    .demo-tile-wide,
+    .demo-tile-accent,
+    .demo-tile-crm {
+      grid-column: span 1;
+    }
+
+    .ui-kanban {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-secondary-grid,
+    .project-spec-grid,
+    .process-grid-4,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .project-feature-card,
+    .final-form-panel {
+      padding: 1.5rem;
+    }
   }
 </style>
